@@ -1,6 +1,7 @@
 import pages from "@/data/legacy-pages.json";
 import { trimFontRequest } from "@/components/Common/fonts";
 import { withSiteContact } from "@/lib/siteContact";
+import { buttonHTML } from "@/components/Common/buttonMarkup";
 
 /**
  * The guided AI intro, exactly as the original homepage (legacy/index.html) defines it.
@@ -13,10 +14,29 @@ const SITE_START = '<!-- The rest of the site stays hidden until the visitor fin
 const DROP_SCRIPTS = /gsap|ScrollTrigger|lenis|site\.js/i;
 const THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
 // Bump when public/app.js changes so browsers fetch the new engine
-const APP_VERSION = 42;
-const STYLES_VERSION = 41;
+const APP_VERSION = 44;
+const STYLES_VERSION = 43;
 const LOGO_TEXT = '<span class="logo-text">THE&nbsp;LINCOLN<span>MEDIA</span></span>';
 const LOGO_IMG = '<img class="logo-img" src="/images/logo.png" alt="The Lincoln Media" width="200" height="50" decoding="async" fetchpriority="high">';
+
+// The guide's action buttons, re-rendered as the site's global button (Common/Button via buttonHTML: same
+// DOM, classes, letter roll, disc and flood). Ids and data-* stay exactly as app.js binds them; the
+// answer cards (.choices) keep their own option-box structure.
+const BUTTONS = [
+  ['<button class="cta" id="enterSound">Enter with sound <span class="mono">↵</span></button>', buttonHTML({ button: true, attrs: 'id="enterSound"', label: "Enter with sound", icon: "right" })],
+  ['<button class="ghost" id="enterSilent">Enter in silence</button>', buttonHTML({ button: true, attrs: 'id="enterSilent"', label: "Enter in silence", variant: "outline", icon: "right", extra: "intro-ghost" })],
+  [`<button class="cta" data-begin>Let's begin <span class="mono">PRESS ENTER ↵</span></button>`, buttonHTML({ button: true, attrs: "data-begin", label: "Let's begin", icon: "right", extra: "intro-act" }) + '<p class="mono gate-note">Or press Enter ↵</p>'],
+  ['<a class="cta" href="#contact">Start this project</a>', buttonHTML({ href: "#contact", label: "Start this project" })],
+  ['<button class="ghost" id="restartBtn">Retake</button>', buttonHTML({ button: true, attrs: 'id="restartBtn"', label: "Retake", variant: "outline", icon: "right", extra: "intro-ghost" })],
+  // (app.js changes this label between steps through its data-roll spans)
+  ['<button class="mono skip-intro" id="skipIntro">SKIP INTRO →</button>', buttonHTML({ button: true, attrs: 'id="skipIntro"', label: "Skip intro", variant: "outline", icon: "right", extra: "skip-intro intro-ghost" })],
+];
+function withSiteButtons(html) {
+  return BUTTONS.reduce((out, [from, to]) => {
+    if (!out.includes(from)) throw new Error(`Intro markup: button not found — ${from.slice(0, 48)}`);
+    return out.replace(from, to);
+  }, html);
+}
 
 function cut(str, from, to, label) {
   const a = str.indexOf(from);
@@ -41,7 +61,7 @@ export function introParts() {
 
   // The question-by-question experience, up to where the old studio site began
   const [expAt, siteAt] = cut(body, '<section class="experience"', SITE_START, "the experience section");
-  const experience = body.slice(expAt, siteAt).trim();
+  const experience = withSiteButtons(body.slice(expAt, siteAt).trim());
 
   // Scripts after </main>, in their original order (three.js r128 → voice lines → app.js)
   const tail = body.slice(body.lastIndexOf("</main>"));

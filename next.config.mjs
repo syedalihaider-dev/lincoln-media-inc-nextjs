@@ -28,6 +28,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/services/whatsapp-business-integration", destination: "/services/whatsapp-web-integration", permanent: true },
+      // the Sybrid launches are listed in their homepage chapter; each launch has its own page at /launches/<slug>
+      { source: "/launches", destination: "/#launches", permanent: false },
       // the live site spells the CRO page "conversation-rate-optimization"; the older spelling forwards there
       { source: "/services/conversion-rate-optimization", destination: "/services/conversation-rate-optimization", permanent: true },
       // the e-commerce platform pages are at the live site's direct slugs; the older nested routes forward there

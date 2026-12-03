@@ -1,72 +1,110 @@
-/* Signal world: the whole chapter in the AI guide's cyan, set in ink */
+/* Sybrid launches — an exhibition on the homepage's own navy. One quiet light falls on the stage;
+   the launch visuals (white product renders) are the only bright things in the room. */
 .section {
   position: relative;
-  background: var(--lm-accent);
-  color: var(--lm-ink);
   padding: 18vh var(--lm-gutter) 16vh;
-  overflow: hidden;
-  clip-path: inset(0 0 0 0);
+  background: var(--lm-ink-2);
+  color: var(--lm-paper);
+  border-top: 1px solid var(--lm-line);
+  overflow: clip;
 }
-.section::before {
-  /* Instrument grid, as on the intro's HUD */
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(3, 5, 11, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(3, 5, 11, 0.07) 1px, transparent 1px);
-  background-size: 8.33vw 8.33vw;
-  mask-image: linear-gradient(180deg, #000, transparent 70%);
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
-}
-.head { position: relative; display: grid; gap: 28px; margin-bottom: 9vh; }
-.title { max-width: 20ch; font: 800 clamp(30px, 4vw, 76px)/0.98 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
-.title em { color: rgba(3, 5, 11, 0.42); }
 
-.list { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid rgba(3, 5, 11, 0.3); }
-.list li { border-bottom: 1px solid rgba(3, 5, 11, 0.3); }
-.row {
+/* ---------- Head: the brand, stated plainly ---------- */
+.head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr); align-items: end; gap: 40px 6vw; margin-bottom: 10vh; }
+.headMain { display: grid; gap: 30px; }
+.title { max-width: 26ch; font: 800 clamp(30px, 3.3vw, 62px)/1 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.title em { font-style: normal; color: rgba(238, 241, 247, 0.34); }
+.headAside { display: grid; gap: 20px; justify-items: start; padding-bottom: 6px; }
+/* white on navy, as on Sybrid's own dark footer */
+.logo { display: block; width: 108px; height: auto; filter: brightness(0) invert(1); opacity: 0.92; }
+.lead { font: 300 15px/1.65 var(--lm-light); color: var(--lm-mute); max-width: 38ch; }
+
+/* ---------- The viewer ---------- */
+.viewer { position: relative; display: grid; grid-template-columns: minmax(270px, 0.36fr) minmax(0, 1fr); gap: 5vw; align-items: start; }
+/* the one light in the room, over the stage */
+.viewer::before { content: ""; position: absolute; z-index: 0; right: 0; top: -10%; width: 70%; height: 90%; pointer-events: none; background: radial-gradient(closest-side, rgba(238, 241, 247, 0.05), transparent); }
+
+/* Index: the launches as a typographic list */
+.index { position: relative; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lm-line); }
+.index li { border-bottom: 1px solid var(--lm-line); }
+.entry {
   position: relative;
+  width: 100%;
   display: grid;
-  grid-template-columns: 60px minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.1fr) 40px;
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: baseline;
-  gap: 24px;
-  padding: 3.4vh 0;
-  color: var(--lm-ink);
-  transition: opacity 0.5s var(--lm-ease), padding 0.6s var(--lm-ease);
+  row-gap: 8px;
+  padding: 24px 0 22px;
+  text-align: left;
+  color: rgba(238, 241, 247, 0.34);
+  transition: color 0.5s var(--lm-ease);
 }
-.row:hover, .row:focus-visible { padding-left: 20px; }
-.dim { opacity: 0.28; }
-.no { font: 500 10px var(--lm-mono); letter-spacing: 0.2em; color: var(--lm-ink); }
-.name { font: 800 clamp(30px, 4.2vw, 80px)/0.95 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
-.kind { font: 500 15px var(--lm-body); color: var(--lm-ink); }
-.tags { font: 500 10px/1.6 var(--lm-mono); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(3, 5, 11, 0.62); }
-.go { justify-self: end; font-size: 20px; transition: transform 0.5s var(--lm-ease), color 0.3s; }
-.row:hover .go { transform: rotate(45deg); color: var(--lm-violet); }
-.thumb { display: none; }
+.entry::after { content: ""; position: absolute; left: 40px; right: 0; bottom: -1px; height: 1px; background: var(--lm-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--lm-ease-in-out); }
+.entryNo { font: 500 11px/1 var(--lm-mono); letter-spacing: 0.16em; transition: color 0.5s; }
+.entryName { font: 800 clamp(24px, 2.3vw, 42px)/1 var(--lm-display); letter-spacing: -0.04em; text-transform: uppercase; transition: transform 0.6s var(--lm-ease); }
+.entryKind { grid-column: 2; font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--lm-mute); opacity: 0; transform: translateY(-4px); transition: opacity 0.5s, transform 0.6s var(--lm-ease); }
+.entry:hover { color: rgba(238, 241, 247, 0.7); }
+.entry:hover .entryName { transform: translateX(6px); }
+.on { color: var(--lm-paper); }
+.on .entryNo { color: var(--lm-accent); }
+.on .entryKind { opacity: 1; transform: none; }
+.on::after { transform: scaleX(1); }
+.entry:focus-visible { outline: 1px solid var(--lm-accent); outline-offset: 4px; }
 
-.preview { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
-.frame {
-  position: absolute;
-  left: -220px;
-  top: -140px;
-  width: 440px;
-  height: 275px;
-  margin: 0;
-  overflow: hidden;
-  box-shadow: 0 40px 80px -20px rgba(3, 5, 11, 0.55);
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+/* Stage: every exhibit in one cell; the chosen one wipes in over the last, which stays beneath until
+   the wipe is done (visibility waits out the transition) */
+.stage { position: relative; z-index: 1; display: grid; }
+.exhibit { grid-area: 1 / 1; display: grid; gap: 30px; visibility: hidden; pointer-events: none; transition: visibility 0s 0.95s; }
+.shown { z-index: 2; visibility: visible; pointer-events: auto; transition: visibility 0s 0s; }
+
+/* the complete visual at its native 16:10 — no crop, no backdrop: the render's own white is the plate */
+.visual { position: relative; display: block; width: min(100%, 92vh); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.08), 0 60px 110px -60px rgba(0, 0, 0, 0.95);
+  clip-path: inset(0% 0% 0% 100% round 14px); transition: clip-path 0.95s var(--lm-ease-in-out); }
+.visual img { object-fit: contain; transform: scale(1.04); transition: transform 1.4s var(--lm-ease); }
+.shown .visual { clip-path: inset(0% 0% 0% 0% round 14px); }
+.shown .visual img { transform: none; }
+
+.caption { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "meta meta" "main sum" "main cta"; align-items: start; gap: 14px 4vw;
+  opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.5s var(--lm-ease); }
+.shown .caption { opacity: 1; transform: none; transition: opacity 0.6s 0.35s, transform 0.8s 0.35s var(--lm-ease); }
+.meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: 8px 18px; font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-mute); }
+.meta span:first-child { color: var(--lm-accent); }
+.captionMain { grid-area: main; display: grid; gap: 10px; }
+.name { font: 800 clamp(22px, 1.8vw, 32px)/1 var(--lm-display); letter-spacing: -0.035em; text-transform: uppercase; }
+.headline { font: 500 clamp(16px, 1.25vw, 20px)/1.35 var(--lm-body); color: var(--lm-paper); max-width: 24ch; }
+.summary { grid-area: sum; font: 300 15px/1.65 var(--lm-light); color: rgba(238, 241, 247, 0.72); max-width: 52ch; }
+.cta { grid-area: cta; justify-self: start; margin-top: 6px; }
+
+.swipe { display: none; }
+
+/* ---------- Laptops ---------- */
+@media (max-width: 1280px) and (min-width: 1025px) {
+  .viewer { grid-template-columns: minmax(240px, 0.34fr) minmax(0, 1fr); gap: 4vw; }
+  .entry { padding: 20px 0 18px; }
+  .caption { grid-template-columns: 1fr; grid-template-areas: "meta" "main" "sum" "cta"; gap: 12px; }
 }
-.frame img { object-fit: cover; }
 
-.foot { margin-top: 36px; font: 500 10px var(--lm-mono); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(3, 5, 11, 0.62); }
-.foot a { color: var(--lm-ink); border-bottom: 1px solid var(--lm-ink); }
-
-@media (hover: none), (max-width: 900px) {
-  .preview { display: none; }
-  .row { grid-template-columns: 40px 1fr 30px; row-gap: 10px; }
-  .kind, .tags { grid-column: 2 / 3; }
-  .go { grid-row: 1; grid-column: 3; }
-  .thumb { display: block; position: relative; grid-column: 2 / 3; aspect-ratio: 16 / 10; margin-top: 10px; overflow: hidden; }
-  .thumb img { object-fit: cover; }
-  .row:hover { padding-left: 0; }
+/* ---------- Tablets & phones: swipe through the exhibits ---------- */
+@media (max-width: 1024px) {
+  .section { padding: 14vh 0 12vh; }
+  .head { grid-template-columns: 1fr; margin-bottom: 7vh; padding: 0 var(--lm-gutter); }
+  .viewer { grid-template-columns: 1fr; }
+  .viewer::before { display: none; }
+  .index { display: none; }
+  .stage { display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lm-gutter); padding: 0 var(--lm-gutter) 8px; scrollbar-width: none; }
+  .stage::-webkit-scrollbar { display: none; }
+  .exhibit { flex: 0 0 min(72vw, 620px); scroll-snap-align: start; visibility: visible; pointer-events: auto; gap: 22px; }
+  .visual { clip-path: none; transition: none; border-radius: 12px; }
+  .visual img { transform: none; }
+  .caption { opacity: 1; transform: none; grid-template-columns: 1fr; grid-template-areas: "meta" "main" "sum" "cta"; gap: 12px; }
+  .swipe { display: block; margin-top: 26px; padding: 0 var(--lm-gutter); font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-mute); }
+}
+@media (max-width: 600px) {
+  .exhibit { flex-basis: 86vw; }
+  .visual { border-radius: 10px; }
+  .summary { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual, .visual img, .caption, .exhibit { transition: none; }
 }

@@ -780,7 +780,32 @@
     scrollTo(0, 0);
     setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); if (window.LMSite) window.LMSite.scrollTo(0, true); }, 300);
   });
-  function paintSkip() { $("#skipIntro").textContent = stepName === "gate" || stepName === "intro" ? "SKIP INTRO →" : "SKIP TO WEBSITE →"; }
+  function paintSkip() { setLabel($("#skipIntro"), stepName === "gate" || stepName === "intro" ? "Skip intro" : "Skip to website"); placeSkip(); }
+  // The skip control is the site's global button: its label lives in two letter rolls ([data-roll]),
+  // so the text is swapped inside them (same letter spans) instead of replacing the button's content
+  function setLabel(btn, text) {
+    const rolls = btn.querySelectorAll("[data-roll]");
+    if (!rolls.length) { btn.textContent = text; return; }
+    const ch = rolls[0].firstElementChild ? rolls[0].firstElementChild.className : "";
+    const html = [...text].map((c, i) => `<span class="${ch}" style="--i:${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+    rolls.forEach((r) => { r.innerHTML = html; });
+  }
+  // Placement only (what the control does is above): on the opening gate it sits centred directly under
+  // "Headphones recommended"; on later steps it returns to its corner, clear of the question UI.
+  // offsetTop ignores the steps' entrance transforms, so the spot is the settled one.
+  function placeSkip() {
+    const btn = $("#skipIntro"), note = $('[data-step="gate"] .gate-note'), box = btn.offsetParent;
+    const atGate = stepName === "gate" && !!note && !!box;
+    if (atGate) {
+      let y = note.offsetHeight, el = note;
+      while (el && el !== box) { y += el.offsetTop; el = el.offsetParent; }
+      btn.style.setProperty("--skip-top", `${Math.round(y)}px`);
+    }
+    btn.classList.toggle("at-gate", atGate);
+    btn.classList.add("placed");
+  }
+  placeSkip();
+  if ("ResizeObserver" in window) new ResizeObserver(() => stepName === "gate" && placeSkip()).observe($('[data-step="gate"]'));
   $("[data-begin]").addEventListener("click", () => enter("name"));
 
   // Start voicing "Nice to meet you, <name>" as soon as the visitor pauses typing

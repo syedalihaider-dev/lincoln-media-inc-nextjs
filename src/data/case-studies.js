@@ -64,7 +64,7 @@ export const CS_PAGE = {
   index: {
     kicker: "The full collection",
     title: "Every room, at a glance",
-    launchesTitle: "Launched with our partner Sybrid",
+    launchesTitle: "Sybrid launches",
   },
   finale: {
     kicker: "Start a project",

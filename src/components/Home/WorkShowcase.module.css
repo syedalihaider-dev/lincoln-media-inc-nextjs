@@ -1,6 +1,36 @@
 /* Cinema: smoke-filled title card, then a film strip of projects travelling sideways */
 .section { position: relative; background: var(--lm-ink); --wp: 0; }
 
+/* ---------- The track's opening frame: Canvas Digital ----------
+   A full first frame of the film strip (84vw + the track's 8vw lead-in + its 8vw gap = one screen),
+   so the first case study arrives from the right edge as the track starts to move. */
+.brand { position: relative; flex: 0 0 auto; width: 84vw; height: 100%; display: grid; align-items: center; isolation: isolate; }
+/* the icon, anchored to the frame's right side and fading toward the floor, like a monogram on a wall */
+/* (the glyph fills the middle of the file's 539×246 viewBox: right -40vh puts its right edge on the frame's) */
+.brandMark { position: absolute; z-index: -1; right: -40vh; top: 50%; height: 76vh; margin-top: -38vh; aspect-ratio: 539 / 246; pointer-events: none; }
+/* The icon's own shape (the SVG as a mask) with light falling through it: a touch of Canvas yellow at
+   the top edge, cooling to paper and dissolving into the navy — a lit monogram, not a flat watermark */
+.brandMark span { display: block; width: 100%; height: 100%; will-change: transform;
+  background: linear-gradient(165deg, rgba(249, 226, 0, 0.16) 0%, rgba(238, 241, 247, 0.07) 38%, rgba(238, 241, 247, 0.015) 78%, transparent 100%);
+  -webkit-mask: url("/images/canvas-digital/logo-icon.svg") center / contain no-repeat; mask: url("/images/canvas-digital/logo-icon.svg") center / contain no-repeat; }
+.brandInner { position: relative; max-width: 640px; display: grid; justify-items: start; gap: 28px; will-change: transform, opacity; }
+.brandEyebrow { display: inline-flex; align-items: center; gap: 14px; font: 500 11px/1 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-paper); }
+.brandEyebrow span { color: var(--lm-accent); }
+.brandEyebrow i { display: block; width: 44px; height: 1px; background: currentColor; opacity: 0.5; }
+.brandLogo { margin: 0; width: clamp(260px, 30vw, 500px); line-height: 0; }
+.brandLogo img { display: block; width: 100%; height: auto; }
+.brandRule { display: block; width: min(420px, 70%); height: 1px; background: linear-gradient(90deg, var(--lm-accent), rgba(54, 228, 208, 0)); transform-origin: left; }
+.brandLead { font: 300 clamp(17px, 1.45vw, 23px)/1.55 var(--lm-light); color: var(--lm-paper); max-width: 42ch; }
+.brandNote { font: 300 15px/1.65 var(--lm-light); color: var(--lm-mute); max-width: 48ch; margin-top: -6px; }
+.brandActs { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 8px; }
+.brandCount { font: 500 10px var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-mute); }
+.brandCount b { font: 800 22px var(--lm-display); letter-spacing: -0.02em; color: var(--lm-accent); margin-right: 8px; vertical-align: -3px; }
+@media (max-height: 760px) and (min-width: 901px) {
+  .brandInner { gap: 20px; }
+  .brandLogo { width: clamp(220px, 24vw, 380px); }
+  .brandNote { display: none; }
+}
+
 /* ---------- Title card ---------- */
 .intro { position: relative; min-height: 110vh; display: grid; align-items: center; overflow: hidden; }
 .smoke { opacity: 0.75; mix-blend-mode: screen; }
@@ -87,9 +117,15 @@
   .card::after { display: none; }
   .card::before { top: 16px; right: 16px; width: 52px; height: 52px; }
   .outro { width: auto; padding: 0; }
+  /* the introduction leads the vertical sequence; the icon sits up behind the logo */
+  .brand { width: 100%; height: auto; padding: 4vh 0 2vh; }
+  .brandMark { top: 0; right: -30vw; height: auto; width: 130vw; margin-top: 0; }
+  .brandMark span { opacity: 0.8; }
+  .brandLogo { width: min(78vw, 380px); }
   .hud { display: none; }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 901px) {
   .track { display: grid; grid-template-columns: 1fr 1fr; gap: 10vh 6vw; }
+  .brand { grid-column: 1 / -1; }
   .media { aspect-ratio: 16 / 11; }
 }

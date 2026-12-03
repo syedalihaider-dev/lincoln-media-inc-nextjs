@@ -13,14 +13,28 @@ import styles from "./WorkShowcase.module.css";
 const pad = (n) => String(n).padStart(2, "0");
 
 /**
- * Chapter IV — Selected work. A smoke-filled title card, then a pinned horizontal gallery:
- * each project's photograph settles from a zoom as it slides in, names overlap the frames,
- * a counter keeps place. Phones get a vertical sequence of masked reveals.
+ * Chapter IV — Selected work. A smoke-filled title card, then a pinned horizontal gallery (the track).
+ * The track opens on the studio behind the work — the Canvas Digital logo, a short introduction and a
+ * way in, over the brand's icon at architectural scale — then each project's photograph settles from
+ * a zoom as it slides in, names overlap the frames, a counter keeps place. Phones get a vertical
+ * sequence: the same introduction first, then masked reveals.
  */
 export default function WorkShowcase() {
   const ref = useRef(null);
-  const { ready } = useSiteMotion();
+  const { ready, scrollTo } = useSiteMotion();
   const total = CASE_STUDIES.length;
+  const tweenRef = useRef(null);
+
+  // "Explore the work": on the pinned desktop track, glide to the scroll position where the first case
+  // study arrives (the track moves 1px per scrolled px); elsewhere the plain #work-first anchor does it
+  const explore = (e) => {
+    const st = tweenRef.current?.scrollTrigger;
+    const first = ref.current?.querySelector("[data-card]");
+    if (!st || !first) return;
+    e.preventDefault();
+    e.stopPropagation();
+    scrollTo(st.start + first.offsetLeft - innerWidth * 0.08);
+  };
 
   useGSAP(() => {
     if (!ready) return;
@@ -28,6 +42,16 @@ export default function WorkShowcase() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Canvas Digital opening of the track: the logo wipes in, the copy follows, the icon fades up behind
+      const brand = q("[data-brand]")[0];
+      gsap.timeline({ scrollTrigger: { trigger: brand, start: "top 70%", once: true } })
+        .fromTo(q("[data-brand-logo]"), { clipPath: "inset(0% 100% 0% 0%)", x: -24 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 1.5, ease: "expo.inOut" })
+        .from(q("[data-brand-eyebrow]"), { y: 14, opacity: 0, duration: 0.9 }, 0.15)
+        .from(q("[data-brand-rule]"), { scaleX: 0, duration: 1.2, ease: "expo.inOut" }, 0.55)
+        .from(q("[data-brand-copy]"), { y: 34, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.8)
+        .from(q("[data-brand-act]"), { y: 24, opacity: 0, duration: 1 }, 1.05)
+        .from(q("[data-brand-mark]"), { opacity: 0, scale: 0.94, duration: 2.2, ease: "power2.out" }, 0);
+
       // Title card: the words separate as you pass through them
       const tl = gsap.timeline({ scrollTrigger: { trigger: q("[data-intro]")[0], start: "top top", end: "bottom top", scrub: 0.6 } });
       tl.to(q("[data-big='a']"), { xPercent: -14, ease: "none" }, 0)
@@ -39,20 +63,31 @@ export default function WorkShowcase() {
     mm.add(DESKTOP_MOTION, () => {
       const wrap = q("[data-pin]")[0], track = q("[data-track]")[0], bar = q("[data-bar]")[0];
       const dist = () => track.scrollWidth - innerWidth;
+      const cards = q("[data-card]");
+      let lefts = [];
+      const measure = () => { lefts = cards.map((c) => c.offsetLeft); };
       const tween = gsap.to(track, {
         x: () => -dist(),
         ease: "none",
         scrollTrigger: {
           trigger: wrap, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
+          onRefresh: measure,
           onUpdate: (st) => {
             // only the progress bar reads --wp: set it there, not on the section (which would restyle the
             // whole gallery every scroll frame)
             bar?.style.setProperty("--wp", st.progress.toFixed(4));
             const n = q("[data-count]")[0];
-            if (n) n.textContent = pad(Math.min(total, 1 + Math.floor(st.progress * total * 0.999)));
+            // the case study whose left edge has passed the middle of the screen (01 while the introduction shows)
+            const edge = st.progress * dist() + innerWidth * 0.5;
+            if (n) n.textContent = pad(Math.max(1, lefts.filter((l) => l < edge).length));
           },
         },
       });
+      tweenRef.current = tween;
+      measure();
+      // the introduction: its copy recedes as the track carries it away, the icon behind lags at its own depth
+      gsap.to(q("[data-brand-inner]"), { xPercent: -10, opacity: 0.15, ease: "none", scrollTrigger: { trigger: q("[data-brand]")[0], containerAnimation: tween, start: "left left", end: "right 30%", scrub: true } });
+      gsap.fromTo(q("[data-brand-mark] span"), { xPercent: 0 }, { xPercent: 28, ease: "none", scrollTrigger: { trigger: q("[data-brand]")[0], containerAnimation: tween, start: "left left", end: "right left", scrub: true } });
       q("[data-card]").forEach((card) => {
         const img = card.querySelector("img");
         gsap.fromTo(img, { scale: 1.35, xPercent: -8 }, { scale: 1, xPercent: 8, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
@@ -65,7 +100,7 @@ export default function WorkShowcase() {
         gsap.fromTo(f, { clipPath: "inset(14% 8% 14% 8%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: f, start: "top 95%", end: "top 45%", scrub: 0.5 } })
       );
     });
-    return () => mm.revert();
+    return () => { tweenRef.current = null; mm.revert(); };
   }, { dependencies: [ready], scope: ref });
 
   return (
@@ -86,8 +121,33 @@ export default function WorkShowcase() {
 
       <div className={styles.pin} data-pin>
         <div className={styles.track} data-track>
+          {/* The track opens on the studio behind the work */}
+          <div className={styles.brand} data-brand>
+            <div className={styles.brandMark} data-brand-mark aria-hidden="true">
+              {/* decorative: the Canvas Digital icon (logo-icon.svg, 1 kB) at architectural scale, used as a
+                  mask so light falls through its shape (CSS) */}
+              <span />
+            </div>
+            <div className={styles.brandInner} data-brand-inner>
+              <p className={styles.brandEyebrow} data-brand-eyebrow><span>Presented by</span><i aria-hidden="true" />The studio behind the work</p>
+              <h3 className={styles.brandLogo} data-brand-logo>
+                <Image src="/images/canvas-digital/logo.svg" alt="Canvas Digital" width={539} height={246} sizes="(max-width: 600px) 80vw, 520px" />
+              </h3>
+              <span className={styles.brandRule} data-brand-rule aria-hidden="true" />
+              <p className={styles.brandLead} data-brand-copy>
+                Canvas Digital is the creative and digital studio behind every project in this reel — identities, websites, platforms and storefronts for brands in property, fintech, retail, SaaS, food and recruitment.
+              </p>
+              <p className={styles.brandNote} data-brand-copy>
+                Strategy, design and engineering under one roof, so each brand is built around its own problem rather than a template.
+              </p>
+              <div className={styles.brandActs} data-brand-act>
+                <Button href="#work-first" icon="right" onClick={explore}>Explore the work</Button>
+                <span className={styles.brandCount}><b>{pad(total)}</b> case studies</span>
+              </div>
+            </div>
+          </div>
           {CASE_STUDIES.map((c, i) => (
-            <a key={c.slug} href={`/work/${c.slug}`} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-label={`${c.name} — ${c.sector}, ${c.year}. View case study`}>
+            <a key={c.slug} id={i ? undefined : "work-first"} href={`/work/${c.slug}`} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-label={`${c.name} — ${c.sector}, ${c.year}. View case study`}>
               <figure className={styles.media}>
                 <Image src={c.image} alt={c.alt} fill sizes="(max-width: 900px) 92vw, 58vw" quality={80} placeholder="blur" />
               </figure>

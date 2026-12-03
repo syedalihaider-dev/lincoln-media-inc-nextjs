@@ -27,7 +27,7 @@ const Letters = ({ text }) => {
  * The collection — every room on one wall, as a typographic index. On a mouse, the photograph of
  * whichever name you point at follows the cursor, swapping with a short wipe; the name rolls its
  * letters and slides forward while the others step back. Keyboard focus shows the same preview.
- * Below: the product launches the studio shipped with Sybrid (external links).
+ * Below: Sybrid's product launches, each linking to its page under /launches.
  * Touch screens: each row carries its own thumbnail.
  */
 export default function Index() {
@@ -45,8 +45,8 @@ export default function Index() {
     return () => io.disconnect();
   }, []);
   const items = [
-    ...ROOMS.map((r) => ({ key: r.slug, name: r.name, a: r.sector, b: r.year, c: r.services, href: r.href, image: r.image, alt: r.alt, ext: false })),
-    ...LAUNCHES.map((l) => ({ key: l.name, name: l.name, a: l.kind, b: "Sybrid", c: l.tags, href: l.href, image: l.image, alt: `${l.name} — ${l.kind}`, ext: true })),
+    ...ROOMS.map((r) => ({ key: r.slug, name: r.name, a: r.sector, b: r.year, c: r.services, href: r.href, image: r.image, alt: r.alt, launch: false })),
+    ...LAUNCHES.map((l) => ({ key: l.name, name: l.name, a: l.kind, b: "Sybrid", c: l.tags, href: l.href, image: l.image, alt: `${l.name} — ${l.kind}`, launch: true })),
   ];
 
   useScene(ref, (mm, root) => {
@@ -83,17 +83,16 @@ export default function Index() {
       <a
         href={it.href}
         className={s.link}
-        {...(it.ext ? { target: "_blank", rel: "noopener" } : {})}
-        onPointerEnter={(e) => e.pointerType === "mouse" && show(it.key)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && show(it.key)}
         onFocus={(e) => show(it.key, focusAt(e))}
         onBlur={() => show(null)}
-        aria-label={`${it.name} — ${it.a}${it.ext ? " (opens sybrid.com)" : ", view the case study"}`}
+        aria-label={`${it.name} — ${it.a}${it.launch ? ", view the Sybrid launch" : ", view the case study"}`}
       >
         <span className={s.thumb} aria-hidden="true"><Image src={it.image} alt="" fill sizes="96px" /></span>
         <span className={`${c.name} ${s.name}`}><span className={s.nameIn} data-name><Letters text={it.name} /></span></span>
         <span className={s.meta}><span>{it.a}</span><span>{it.b}</span></span>
         <span className={s.services}>{it.c}</span>
-        <span className={s.arrow} aria-hidden="true">{it.ext ? "↗" : "→"}</span>
+        <span className={s.arrow} aria-hidden="true">→</span>
       </a>
       <i className={s.rule} data-rule aria-hidden="true" />
     </li>
@@ -106,10 +105,10 @@ export default function Index() {
         <h2 id="collection-title" className={`${c.name} ${s.title}`}>{d.title}</h2>
       </header>
 
-      <ul className={s.list} onPointerLeave={() => show(null)}>{rows(items.filter((i) => !i.ext))}</ul>
+      <ul className={s.list} onPointerLeave={() => show(null)}>{rows(items.filter((i) => !i.launch))}</ul>
 
       <h3 className={s.sub}>{d.launchesTitle}</h3>
-      <ul className={`${s.list} ${s.small}`} onPointerLeave={() => show(null)}>{rows(items.filter((i) => i.ext))}</ul>
+      <ul className={`${s.list} ${s.small}`} onPointerLeave={() => show(null)}>{rows(items.filter((i) => i.launch))}</ul>
 
       <div ref={pv} className={s.preview} aria-hidden="true">
         {near && items.map((it) => (

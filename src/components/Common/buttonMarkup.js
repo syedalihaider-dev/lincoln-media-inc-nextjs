@@ -11,17 +11,24 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const letters = (t) => [...t].map((c, i) => `<span class="${styles.ch}" style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
 
 const CHAT = '<path d="M4 5.5h16v10H9.5L5 19.5V15.5H4z" />';
+// the same icon set as <Button icon="…">
+const ICONS = { arrow: ARROW, right: '<path d="M4 12h15M13 6l6 6-6 6" />', down: '<path d="M12 4v15M6 13l6 6 6-6" />', chat: CHAT };
 
-// href → a link; chat → a Live Chat <button data-chat> (opened by Common/Chat/ZendeskChat's listener)
-export function buttonHTML({ href, label, variant = "solid", size = "md", extra = "", chat = false }) {
+// href → a link; chat → a Live Chat <button data-chat> (opened by Common/Chat/ZendeskChat's listener);
+// button → a plain <button> carrying `attrs` (ids / data-* that a script binds to, e.g. the guided intro).
+// The two label rolls carry data-roll so a script can change the label (public/app.js setLabel).
+export function buttonHTML({ href, label, variant = "solid", size = "md", extra = "", chat = false, button = false, attrs = "", icon }) {
   const cls = [styles.btn, styles[variant], styles[size], extra].filter(Boolean).join(" ");
-  const icon = chat ? CHAT : ARROW;
+  const glyph = ICONS[icon] || (chat ? CHAT : ARROW);
+  const more = attrs ? ` ${attrs}` : "";
   const [open, close] = chat
-    ? [`<button type="button" class="${cls}" data-chat="open" aria-haspopup="dialog">`, "</button>"]
-    : [`<a class="${cls}" href="${esc(href)}">`, "</a>"];
+    ? [`<button type="button" class="${cls}" data-chat="open" aria-haspopup="dialog"${more}>`, "</button>"]
+    : button
+      ? [`<button type="button" class="${cls}"${more}>`, "</button>"]
+      : [`<a class="${cls}" href="${esc(href)}"${more}>`, "</a>"];
   return open
-    + `<span class="${styles.label}"><span class="${styles.rollA}">${letters(label)}</span><span class="${styles.rollB}" aria-hidden="true">${letters(label)}</span></span>`
-    + `<span class="${styles.disc}" aria-hidden="true"><svg viewBox="0 0 24 24" class="${styles.iconA}">${icon}</svg><svg viewBox="0 0 24 24" class="${styles.iconB}">${icon}</svg></span>`
+    + `<span class="${styles.label}"><span class="${styles.rollA}" data-roll>${letters(label)}</span><span class="${styles.rollB}" data-roll aria-hidden="true">${letters(label)}</span></span>`
+    + `<span class="${styles.disc}" aria-hidden="true"><svg viewBox="0 0 24 24" class="${styles.iconA}">${glyph}</svg><svg viewBox="0 0 24 24" class="${styles.iconB}">${glyph}</svg></span>`
     + `<span class="${styles.flood}" aria-hidden="true"></span>`
     + (variant === "outline" ? `<span class="${styles.ring}" aria-hidden="true"><i></i></span>` : "")
     + close;

@@ -103,8 +103,18 @@ main { position: relative; z-index: 2; }
 .gate-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 44px; }
 .gate-actions .cta { margin-top: 0; }
 .gate-note { margin-top: 22px; color: var(--mute); }
-.skip-intro { position: absolute; bottom: var(--pad); right: var(--pad); color: var(--mute); transition: color .3s; }
-.skip-intro:hover { color: var(--accent); }
+/* The guide's action buttons are the site's global button (Common/Button.module.css, rendered by
+   introParts via buttonHTML) — only their placement lives here. */
+.intro-act { margin-top: 44px; }
+/* outline buttons sit over the particle orb: the same dark underlay the old ghost buttons had keeps the
+   label legible (the outline design itself is unchanged) */
+.experience .intro-ghost { background-color: rgba(3, 5, 11, .7); }
+.result-actions { align-items: center; }
+/* Skip: the global outline button. On the gate it sits centred under "Headphones recommended" (app.js
+   placeSkip sets --skip-top); on later steps it rests in the corner. #id outranks the module's .btn. */
+#skipIntro { position: absolute; z-index: 5; bottom: var(--pad); right: var(--pad); }
+#skipIntro:not(.placed) { opacity: 0; }
+#skipIntro.at-gate { bottom: auto; right: auto; left: 50%; top: calc(var(--skip-top, 0px) + clamp(24px, 4vh, 38px)); translate: -50% 0; }
 /* Name field: wide framed box, corner ticks, enter hint below */
 .field { display: block; width: min(580px, 100%); margin: clamp(70px, 16vh, 180px) auto 0; text-align: left; }
 .field-box { --c: rgba(238,241,247,.7); --t: 7px; position: relative; display: block; border: 1px solid var(--line); background-color: rgba(3,5,11,.45); backdrop-filter: blur(6px); transition: border-color .4s, box-shadow .4s;
@@ -291,7 +301,7 @@ main { position: relative; z-index: 2; }
   .result-stats { grid-template-columns: 1fr 1fr; } .rstat-cost { grid-column: 1 / -1; }
   .service { grid-template-columns: 1fr; gap: 8px; }
   .disclaimer { top: 92px; font-size: 10px; }
-  .skip-intro { right: 50%; transform: translateX(50%); bottom: 56px; }
+  #skipIntro { right: 50%; translate: 50% 0; bottom: 56px; }
   .progress i { width: 48px; }
   .frame span { display: none; }
 }

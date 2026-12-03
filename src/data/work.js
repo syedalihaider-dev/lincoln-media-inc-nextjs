@@ -1,4 +1,4 @@
-// Case studies (pages under /work) and recent product launches (external, by Sybrid).
+// Case studies (pages under /work) and Sybrid's product launches (internal pages under /launches — src/data/sybrid.js).
 // Copy comes from the existing case-study pages; images are sector photography, not product screenshots.
 import aureum from "@public/images/work/aureum.jpg";
 import belgravia from "@public/images/work/belgravia-london.jpg";
@@ -8,11 +8,7 @@ import crypto from "@public/images/work/cryptosouk.jpg";
 import polly from "@public/images/work/polly.jpg";
 import bagel from "@public/images/work/the-bagel-shak.jpg";
 import upmatch from "@public/images/work/upmatch.jpg";
-import syvox from "@public/assets/work/syvox.jpg";
-import syhox from "@public/assets/work/syhox.jpg";
-import sydesk from "@public/assets/work/sydesk.jpg";
-import syforce from "@public/assets/work/syforce.jpg";
-import syshield from "@public/assets/work/syshield.jpg";
+import { SYBRID_LAUNCHES } from "./sybrid";
 
 export const CASE_STUDIES = [
   { slug: "belgravia-london", name: "Belgravia London", sector: "Luxury Real Estate", year: 2025, services: "Web Design · Development · SEO", brief: "A cinematic digital home for prime London property — where architecture leads and the interface steps aside.", image: belgravia, alt: "Aerial view of London and the Thames at dusk" },
@@ -25,10 +21,5 @@ export const CASE_STUDIES = [
   { slug: "aureum", name: "Aureum", sector: "Fine Jewellery", year: 2023, services: "Shopify Plus · Art Direction · Email", brief: "Quiet luxury, loud results. A Shopify Plus flagship for handcrafted fine jewellery.", image: aureum, alt: "A diamond ring resting on black velvet" },
 ];
 
-export const LAUNCHES = [
-  { name: "SYVOX 2.0", kind: "Unified communications", tags: "Contact Center · Omni-channel · AI Automation", href: "https://sybrid.com/syvox", image: syvox },
-  { name: "SYHOX", kind: "Cloud IP PBX", tags: "IP PBX · Secure Cloud · Call Centers", href: "https://sybrid.com/syhox", image: syhox },
-  { name: "SYDESK", kind: "Helpdesk & CRM", tags: "Helpdesk · Asset Management · Complaints", href: "https://sybrid.com/sydesk", image: sydesk },
-  { name: "SyForce", kind: "AI human capital management", tags: "HCM · Hiring · Performance", href: "https://sybrid.com/syforce", image: syforce },
-  { name: "SyShield", kind: "AI compliance readiness", tags: "Risk · Compliance · Governance", href: "https://sybrid.com/syshield", image: syshield },
-];
+// Every launch links to its own page on this site, never to Sybrid's external site
+export const LAUNCHES = SYBRID_LAUNCHES.map((l) => ({ name: l.name, kind: l.kind, tags: l.tags.join(" · "), href: l.path, image: l.image }));
