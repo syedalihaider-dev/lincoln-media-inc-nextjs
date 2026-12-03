@@ -7,6 +7,7 @@ import { CASE_STUDIES } from "@/data/work";
 import SectionLabel from "@/components/Common/SectionLabel";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
+import { StartButton } from "@/components/Common/CtaButtons";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -100,7 +101,11 @@ export default function WorkShowcase() {
           ))}
           <div className={styles.outro}>
             <p className={styles.outroText}>Eight brands, eight different problems. <em>Yours could be next.</em></p>
-            <Button href="/contact-us#contact-form">Start a project</Button>
+            {/* the next step for a new brief, and the full portfolio for anyone still looking */}
+            <div className={styles.outroActs}>
+              <StartButton>Start a project</StartButton>
+              <Button href="/case-studies" variant="text" icon="right">View case studies</Button>
+            </div>
           </div>
         </div>
         <div className={styles.hud} aria-hidden="true">

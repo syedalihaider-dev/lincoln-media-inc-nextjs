@@ -1,7 +1,7 @@
 import { Poppins } from "next/font/google";
 import { SITE } from "@/data/site";
 import { ROBOTS } from "@/config/site";
-import ZendeskScript from "@/components/Common/Chat/ZendeskScript";
+import ZendeskChat from "@/components/Common/Chat/ZendeskChat";
 import MotionFeatures from "@/components/Common/MotionFeatures";
 import "./globals.css";
 
@@ -41,8 +41,8 @@ export default function RootLayout({ children }) {
       {/* Each page sets its own body class (e.g. "locked") and the scripts change it at runtime */}
       <body suppressHydrationWarning>
         <MotionFeatures>{children}</MotionFeatures>
-        {/* Live chat (Zendesk), once for every page, after the page is idle */}
-        <ZendeskScript />
+        {/* Live chat (Zendesk): loaded once for every page and kept across navigation; opens for any [data-chat] button */}
+        <ZendeskChat />
       </body>
     </html>
   );

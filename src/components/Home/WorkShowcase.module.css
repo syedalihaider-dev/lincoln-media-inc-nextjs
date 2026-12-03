@@ -64,7 +64,9 @@
 }
 .card:hover::before, .card:focus-visible::before { background: var(--lm-accent); color: var(--lm-ink); }
 
-.outro { flex: 0 0 auto; width: 34vw; display: grid; gap: 34px; align-content: center; padding-right: 6vw; }
+/* justify-items: start — the buttons keep their own width instead of stretching across the column */
+.outro { flex: 0 0 auto; width: 34vw; display: grid; gap: 34px; align-content: center; justify-items: start; padding-right: 6vw; }
+.outroActs { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .outroText { font: 800 clamp(26px, 2.6vw, 50px)/1.02 var(--lm-display); letter-spacing: -0.035em; text-transform: uppercase; }
 .outroText em { color: var(--lm-accent); }
 

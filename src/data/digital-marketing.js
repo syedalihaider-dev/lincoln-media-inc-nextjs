@@ -202,7 +202,7 @@ export const DM_PAGE = {
     kicker: "Grow with purpose",
     title: ["Ready to turn attention", "into growth?"],
     text: "Tell us where you want to grow. Reach out to our team and we'll get back to you within a day.", // (live CTA)
-    primary: { label: "Start a project", href: "/contact-us#contact-form" },
+    primary: { label: "Grow your business", href: "/contact-us#contact-form" },
     image: imgLaptop,
   },
 };

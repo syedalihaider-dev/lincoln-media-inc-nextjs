@@ -109,6 +109,8 @@ export default {
   },
 
   cta: {
+    button: "Start your packaging",
+    chat: "Discuss your packaging",
     title: ["Let's design a pack", "people keep."],
     text: "Tell us about your products and where they're sold. We'll come back with a plan and a timeline.",
     artefact: "label",

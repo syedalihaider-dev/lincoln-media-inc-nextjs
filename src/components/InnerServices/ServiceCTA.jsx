@@ -6,6 +6,7 @@ import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Label from "@/components/About/Label";
 import ServiceButton from "./ServiceButton";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./ServiceCTA.module.css";
 
 /**
@@ -64,6 +65,7 @@ export default function ServiceCTA({ data }) {
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
           <ServiceButton href={data.primary.href} size="lg">{data.primary.label}</ServiceButton>
+          <ChatButton size="lg">Discuss your website project</ChatButton>
           <ServiceButton href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</ServiceButton>
         </div>
         <p className={styles.mail} data-rise>or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>

@@ -5,6 +5,7 @@ import { gsap, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion, sfx } from "@/lib/motion";
 import { SERVICE_CATEGORIES, categoryHref, visibleItems } from "@/data/service-categories";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import RevealText from "@/components/Common/RevealText";
 import Label from "@/components/About/Label";
 import styles from "./ServiceIndex.module.css";
@@ -90,7 +91,7 @@ export default function ServiceIndex() {
             <div className={styles.copy}>
               <h3 className={styles.name} data-pt>{c.name}</h3>
               <p className={styles.text} data-pt>{c.text}</p>
-              <div data-pt><Button href={categoryHref(c)} variant="outline" size="sm">Explore {c.short}</Button></div>
+              <div data-pt className={styles.acts}><Button href={categoryHref(c)} variant="outline" size="sm">Explore {c.short}</Button><ChatButton size="sm" variant="text">{`Ask about ${c.short}`}</ChatButton></div>
             </div>
           </div>
           <ul className={styles.list} aria-label={`${c.name} services`}>

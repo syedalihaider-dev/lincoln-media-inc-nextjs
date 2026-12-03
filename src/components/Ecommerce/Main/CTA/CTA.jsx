@@ -4,6 +4,7 @@ import { gsap, SplitText, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import VideoBackground from "@/components/Common/VideoBackground";
 import styles from "./CTA.module.css";
 
@@ -41,7 +42,8 @@ export default function CTA({ data, links }) {
         <h2 id="ecom-cta" className={styles.title} data-title>{data.title.map((l, i) => <span key={l} className={i === data.title.length - 1 ? styles.accent : undefined}>{l} </span>)}</h2>
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
-          <Button href="/contact-us#contact-form" size="lg">Start a project</Button>
+          <Button href="/contact-us#contact-form" size="lg">Start your store</Button>
+          <ChatButton size="lg">Discuss your store</ChatButton>
           <Button href={`mailto:${SITE.email}`} variant="outline" icon="mail">{SITE.email}</Button>
         </div>
         <nav className={styles.links} aria-label="E-commerce platforms" data-rise>

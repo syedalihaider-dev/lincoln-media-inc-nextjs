@@ -10,14 +10,21 @@ const ARROW = '<path d="M6 18 18 6M9 6h9v9" />';
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const letters = (t) => [...t].map((c, i) => `<span class="${styles.ch}" style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
 
-export function buttonHTML({ href, label, variant = "solid", size = "md", extra = "" }) {
+const CHAT = '<path d="M4 5.5h16v10H9.5L5 19.5V15.5H4z" />';
+
+// href → a link; chat → a Live Chat <button data-chat> (opened by Common/Chat/ZendeskChat's listener)
+export function buttonHTML({ href, label, variant = "solid", size = "md", extra = "", chat = false }) {
   const cls = [styles.btn, styles[variant], styles[size], extra].filter(Boolean).join(" ");
-  return `<a class="${cls}" href="${esc(href)}">`
+  const icon = chat ? CHAT : ARROW;
+  const [open, close] = chat
+    ? [`<button type="button" class="${cls}" data-chat="open" aria-haspopup="dialog">`, "</button>"]
+    : [`<a class="${cls}" href="${esc(href)}">`, "</a>"];
+  return open
     + `<span class="${styles.label}"><span class="${styles.rollA}">${letters(label)}</span><span class="${styles.rollB}" aria-hidden="true">${letters(label)}</span></span>`
-    + `<span class="${styles.disc}" aria-hidden="true"><svg viewBox="0 0 24 24" class="${styles.iconA}">${ARROW}</svg><svg viewBox="0 0 24 24" class="${styles.iconB}">${ARROW}</svg></span>`
+    + `<span class="${styles.disc}" aria-hidden="true"><svg viewBox="0 0 24 24" class="${styles.iconA}">${icon}</svg><svg viewBox="0 0 24 24" class="${styles.iconB}">${icon}</svg></span>`
     + `<span class="${styles.flood}" aria-hidden="true"></span>`
     + (variant === "outline" ? `<span class="${styles.ring}" aria-hidden="true"><i></i></span>` : "")
-    + `</a>`;
+    + close;
 }
 
 // Rewrites the legacy site's buttons — <a class="btn btn-red|btn-ghost [btn-sm] [extras]" href="…"><span>Label</span>[<i>↗</i>]</a> —

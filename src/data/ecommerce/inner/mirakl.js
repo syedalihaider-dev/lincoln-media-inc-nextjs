@@ -145,6 +145,7 @@ export default {
   },
 
   cta: {
+    button: "Start your Mirakl marketplace",
     title: ["Let's launch your", "marketplace."],
     text: "Tell us about your categories and the sellers you want to attract. We'll come back with a Mirakl plan.",
     img: IMG.boxesOpen,

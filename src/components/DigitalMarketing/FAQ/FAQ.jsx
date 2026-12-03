@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { sfx } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Head from "../Head";
 import { useScene, MOTION } from "../shared";
 import styles from "./FAQ.module.css";
@@ -50,7 +51,7 @@ export default function FAQ({ data }) {
         <Head kicker={data.kicker} title={data.title} id="faq-title" />
         <div className={styles.ask}>
           <p>{data.ask || "Something else about your marketing?"}</p>
-          <Button href="/contact-us#contact-form" size="sm">Ask a question</Button>
+          <ChatButton size="sm" variant="solid">Ask in live chat</ChatButton>
           <Button href={SITE.phoneHref} size="sm" variant="text" icon="phone">{SITE.phone}</Button>
         </div>
       </div>

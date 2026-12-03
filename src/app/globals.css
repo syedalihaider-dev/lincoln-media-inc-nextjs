@@ -152,3 +152,8 @@ body[data-page="home"].in-site .cursor { mix-blend-mode: difference; border-colo
   transition: transform 0.3s;
 }
 .lm-skip:focus { transform: none; }
+
+/* Zendesk's own launcher (iframe#launcher, src/lib/chat.js) stays off the homepage's guided AI intro —
+   which is frozen and has its own corner readouts — exactly as long as the "Let's talk" button does:
+   until the visitor is in the studio site (body.in-site). Everywhere else Zendesk decides when it shows. */
+body:has(#skipIntro):not(.in-site) iframe#launcher { visibility: hidden !important; }

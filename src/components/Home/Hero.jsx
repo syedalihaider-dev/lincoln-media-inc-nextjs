@@ -6,6 +6,7 @@ import { useMediaQuery, useReducedMotion, useSiteMotion } from "@/lib/motion";
 import { HERO } from "@/data/home";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import { gatesOpened } from "@/components/Common/HydrateGate";
 import styles from "./Hero.module.css";
 
@@ -130,6 +131,7 @@ export default function Hero() {
         <div className={styles.ctas} data-fade>
           <Button href="/contact-us#contact-form">Start a project</Button>
           <Button href="#work" variant="outline" icon="down">View work</Button>
+          <ChatButton variant="text">Let&apos;s discuss your project</ChatButton>
         </div>
         <div className={styles.hud} data-fade aria-hidden="true">
           <span className={styles.depth}>Scroll to enter <b ref={counter}>000</b></span>

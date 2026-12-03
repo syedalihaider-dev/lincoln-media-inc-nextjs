@@ -4,6 +4,7 @@ import { gsap, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion, sfx } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Head from "../Head";
 import styles from "./FAQ.module.css";
 
@@ -31,7 +32,7 @@ export default function FAQ({ data }) {
         <Head kicker={data.kicker} title={data.title} id="afaq-title" />
         <p>Can't see your question?</p>
         <div className={styles.ask}>
-          <Button href="/contact-us#contact-form" size="sm">Ask us</Button>
+          <ChatButton size="sm" variant="solid">Ask in live chat</ChatButton>
           <Button href={SITE.phoneHref} size="sm" variant="text" icon="phone">{SITE.phone}</Button>
         </div>
       </div>

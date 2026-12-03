@@ -66,7 +66,7 @@ export default function EcomServicePage({ service: s }) {
         <Technology data={s.technology} platform={platform} />
         <Experience data={s.experience} store={s.store} platform={platform} />
         <Faq data={s.faq} variant="inner" prompt={`Something else about ${platform}?`} head={<Head platform={platform} kicker={s.faq.kicker} title={s.faq.title} id="eci-faq" tone="ink" />} />
-        <CTA data={s.cta} siblings={s.siblings} />
+        <CTA data={s.cta} siblings={s.siblings} platform={platform} />
         <ScrollSync />
       </PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

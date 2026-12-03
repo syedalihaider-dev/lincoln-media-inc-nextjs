@@ -12,6 +12,7 @@ const ICONS = {
   down: <path d="M12 4v15M6 13l6 6 6-6" />,
   phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
   mail: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
+  chat: <path d="M4 5.5h16v10H9.5L5 19.5V15.5H4z" />,
 };
 
 // The label, letter by letter, so it can roll over in a wave

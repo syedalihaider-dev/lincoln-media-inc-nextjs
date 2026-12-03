@@ -6,6 +6,7 @@ import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Label from "@/components/About/Label";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./ChildCTA.module.css";
 
 /**
@@ -51,6 +52,7 @@ export default function ChildCTA({ data, siblings = [], parent }) {
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
           <Button href={data.primary.href} size="lg">{data.primary.label}</Button>
+          <ChatButton size="lg">{data.chat || "Chat with our team"}</ChatButton>
           <Button href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</Button>
         </div>
         <p className={styles.mail} data-rise>or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>

@@ -109,6 +109,8 @@ export default {
   },
 
   cta: {
+    button: "Start your brochure",
+    chat: "Discuss your brochure",
     title: ["Let's tell your", "story well."],
     text: "Tell us who the document is for and what it needs to achieve. We'll come back with an outline and a timeline.",
     artefact: "spread",

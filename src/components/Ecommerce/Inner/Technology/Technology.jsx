@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { gsap, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Head from "../Head";
 import styles from "./Technology.module.css";
 
@@ -45,7 +46,7 @@ export default function Technology({ data, platform }) {
       </div>
       <div className={styles.end}>
         <p>Not sure which of these your store needs?</p>
-        <Button href="/contact-us#contact-form" size="md">Ask our {platform} team</Button>
+        <ChatButton size="md" variant="solid">{`Ask our ${platform} team`}</ChatButton>
       </div>
     </section>
   );

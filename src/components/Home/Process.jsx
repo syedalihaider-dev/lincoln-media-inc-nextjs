@@ -5,6 +5,7 @@ import { useSiteMotion, sfx } from "@/lib/motion";
 import { PROCESS } from "@/data/home";
 import SectionLabel from "@/components/Common/SectionLabel";
 import RevealText from "@/components/Common/RevealText";
+import { StartButton } from "@/components/Common/CtaButtons";
 import styles from "./Process.module.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -59,6 +60,8 @@ export default function Process() {
           <RevealText id="process-title" className={styles.title}>
             Five moves. <em>No wasted ones.</em>
           </RevealText>
+          {/* The first move is a conversation: the method leads straight into the brief */}
+          <StartButton variant="outline" className={styles.cta}>Discuss your project</StartButton>
         </header>
 
         <div className={styles.stage}>

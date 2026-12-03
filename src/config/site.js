@@ -35,8 +35,12 @@ export const siteConfig = {
     { key: "quora", label: "Quora", href: "https://www.quora.com/profile/The-Lincoln-Media" },
   ],
 
-  // Live chat: the official Zendesk snippet, loaded once site-wide (Common/Chat/ZendeskScript)
+  // Live chat: the official Zendesk snippet (Classic Web Widget), loaded once site-wide by
+  // Common/Chat/ZendeskChat; every Live Chat button goes through src/lib/chat.js
   chat: { provider: "zendesk", key: "4338bf84-3cf8-46ef-9cd1-996399dc7b9d" },
+
+  // Where every "Get started" / "Start your project" CTA goes: the existing inquiry form on /contact-us
+  routes: { contactForm: "/contact-us#contact-form" },
 
   seo: {
     // Development / staging phase: the whole site is NOINDEX + NOFOLLOW (meta robots, X-Robots-Tag

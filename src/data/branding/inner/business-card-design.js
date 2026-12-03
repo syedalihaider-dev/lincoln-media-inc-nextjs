@@ -109,6 +109,8 @@ export default {
   },
 
   cta: {
+    button: "Start your business cards",
+    chat: "Discuss your cards",
     title: ["Let's design cards", "worth keeping."],
     text: "Tell us about your team and your brand. We'll come back with options, stocks and a timeline.",
     artefact: "cards",

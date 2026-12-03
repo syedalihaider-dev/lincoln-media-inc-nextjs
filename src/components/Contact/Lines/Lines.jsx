@@ -9,13 +9,15 @@ import s from "./Lines.module.css";
 const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.street}, ${SITE.locality}`)}`;
 const LINES = [
   { verb: "Call", value: SITE.phone, href: SITE.phoneHref, note: "Speak to the team" },
+  { verb: "Chat", value: "Live chat", chat: true, note: "Talk to the team now" },
   { verb: "Write", value: SITE.email, href: `mailto:${SITE.email}`, note: "Send a brief any time" },
   { verb: "Message", value: "WhatsApp", href: SITE.whatsapp, note: "Opens WhatsApp", ext: true },
   { verb: "Visit", value: `${SITE.street}, ${SITE.locality}`, href: MAPS, note: "Opens Google Maps", ext: true },
 ];
 
 /**
- * Four direct lines, set as type rather than icon cards. Each row slides out from behind its own
+ * The direct lines, set as type rather than icon cards ("Chat" opens the Zendesk window through
+ * Common/Chat/ZendeskChat). Each row slides out from behind its own
  * edge as it scrolls in, its rule drawing across; on hover the value fills with light from the left
  * and the arrow steps forward.
  */
@@ -43,14 +45,21 @@ export default function Lines() {
       <ul className={s.list}>
         {LINES.map((l) => (
           <li key={l.verb} className={s.row} data-row>
-            <a href={l.href} className={s.link} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={`${l.verb}: ${l.value}${l.ext ? " (opens in a new tab)" : ""}`}>
-              <span className={s.slide} data-slide>
-                <span className={s.verb}>{l.verb}</span>
-                <span className={s.value}><span className={s.fill} data-text={l.value}>{l.value}</span></span>
-                <span className={s.note}>{l.note}</span>
-                <span className={s.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={l.ext ? "M6 18 18 6M9 6h9v9" : "M4 12h15M13 6l6 6-6 6"} /></svg></span>
-              </span>
-            </a>
+            {(() => {
+              const inner = (
+                <span className={s.slide} data-slide>
+                  <span className={s.verb}>{l.verb}</span>
+                  <span className={s.value}><span className={s.fill} data-text={l.value}>{l.value}</span></span>
+                  <span className={s.note}>{l.note}</span>
+                  <span className={s.arrow} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={l.ext ? "M6 18 18 6M9 6h9v9" : "M4 12h15M13 6l6 6-6 6"} /></svg></span>
+                </span>
+              );
+              return l.chat ? (
+                <button type="button" className={`${s.link} ${s.chat}`} data-chat="open" aria-haspopup="dialog" aria-label={`${l.verb}: ${l.value}`}>{inner}</button>
+              ) : (
+                <a href={l.href} className={s.link} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={`${l.verb}: ${l.value}${l.ext ? " (opens in a new tab)" : ""}`}>{inner}</a>
+              );
+            })()}
             <i className={s.rule} data-rule aria-hidden="true" />
           </li>
         ))}

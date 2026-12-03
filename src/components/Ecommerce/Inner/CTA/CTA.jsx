@@ -5,6 +5,7 @@ import { gsap, SplitText, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./CTA.module.css";
 
 /**
@@ -12,7 +13,7 @@ import styles from "./CTA.module.css";
  * a slit to its full shape as you arrive, beside the heavy capitals of the invitation; the other five
  * platforms follow as an index to keep exploring.
  */
-export default function CTA({ data, siblings }) {
+export default function CTA({ data, siblings, platform }) {
   const ref = useRef(null);
   const { ready } = useSiteMotion();
 
@@ -42,7 +43,8 @@ export default function CTA({ data, siblings }) {
           <h2 id="eci-cta" className={styles.title} data-title>{data.title.map((l, i) => <span key={l} className={i === data.title.length - 1 ? styles.accent : undefined}>{l} </span>)}</h2>
           <p className={styles.text} data-rise>{data.text}</p>
           <div className={styles.actions} data-rise>
-            <Button href="/contact-us#contact-form" size="lg">Start a project</Button>
+            <Button href="/contact-us#contact-form" size="lg">{data.button || `Start your ${platform} store`}</Button>
+            <ChatButton size="lg">{`Chat with our ${platform} team`}</ChatButton>
             <Button href={`mailto:${SITE.email}`} variant="text" icon="mail">{SITE.email}</Button>
           </div>
         </div>

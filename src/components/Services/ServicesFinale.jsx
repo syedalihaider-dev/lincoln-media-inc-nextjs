@@ -6,6 +6,7 @@ import { SERVICES_PAGE } from "@/data/service-categories";
 import { SITE } from "@/data/site";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Label from "@/components/About/Label";
 import styles from "./ServicesFinale.module.css";
 
@@ -70,6 +71,7 @@ export default function ServicesFinale() {
           <p className={styles.promise} data-rise>{SERVICES_PAGE.promise}</p>
           <div className={styles.buttons} data-rise>
             <Button href="/contact-us#contact-form" size="lg">{SERVICES_PAGE.expert}</Button>
+            <ChatButton size="lg">Chat with a specialist</ChatButton>
             <Button href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</Button>
           </div>
           <div data-rise><Button href={`mailto:${SITE.email}`} variant="text">{SITE.email}</Button></div>

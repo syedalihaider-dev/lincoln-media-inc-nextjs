@@ -4,6 +4,7 @@ import { gsap, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion, sfx } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./Faq.module.css";
 
 /**
@@ -44,7 +45,7 @@ export default function Faq({ data, head, variant = "paper", prompt = "Something
         {head}
         <div className={styles.ask}>
           <p>{prompt}</p>
-          <Button href="/contact-us#contact-form" size="sm">Ask a question</Button>
+          <ChatButton size="sm" variant="solid">Ask in live chat</ChatButton>
           <Button href={SITE.phoneHref} size="sm" variant="text" icon="phone">{SITE.phone}</Button>
         </div>
       </div>

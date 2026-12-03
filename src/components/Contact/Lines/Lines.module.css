@@ -10,6 +10,9 @@
 .row:first-child::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(238, 241, 247, 0.16); }
 
 .link { display: block; padding: 30px 0; outline: none; }
+/* The Live Chat line is a button (it opens the chat window), laid out exactly like the links */
+.chat { width: 100%; text-align: left; }
+.chat[aria-busy="true"] { cursor: progress; }
 .slide {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr) auto 52px;

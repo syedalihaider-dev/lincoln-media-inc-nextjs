@@ -10,7 +10,10 @@
 .pin { display: grid; grid-template-rows: auto 1fr auto; gap: 4vh; padding: calc(var(--lm-header-h) + 4vh) var(--lm-gutter) 7vh; }
 @media (min-width: 901px) { .pin { height: 100vh; min-height: 620px; } }
 
-.head { display: grid; gap: 22px; }
+/* the title and, level with its last line, the one call to action (same row, so the pinned frame keeps its height) */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px 40px; }
+.head > p { grid-column: 1 / -1; }
+.cta { justify-self: end; }
 .title { font: 800 clamp(30px, 3.8vw, 72px)/0.96 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
 .title em { color: var(--lm-accent); }
 
@@ -54,4 +57,6 @@
   .steps { gap: 0; counter-reset: s; }
   .step { grid-area: auto; opacity: 1; visibility: visible; transform: none; padding: 34px 0; border-top: 1px solid var(--lm-line); }
   .stepTitle { font-size: clamp(28px, 8.4vw, 56px); }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .cta { justify-self: start; }
 }

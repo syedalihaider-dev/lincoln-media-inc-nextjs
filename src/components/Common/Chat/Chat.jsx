@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
-import { SITE, CHAT } from "@/data/site";
+import { SITE } from "@/data/site";
 import Social from "@/components/Common/Social";
-import { openLiveChat, hasLiveChat } from "./providers";
+import { CHAT_ENABLED, CHAT_UNAVAILABLE_EVENT, openChat } from "@/lib/chat";
 import styles from "./Chat.module.css";
 
 const ICON = {
@@ -17,7 +17,7 @@ const ICON = {
 /**
  * "Let's talk" — the site's contact desk. A floating button (bottom right) opens a small branded panel
  * that asks what the visitor wants to discuss and routes them to a real channel: live chat (the
- * provider in src/data/site.js → CHAT, loaded only on request), the project form, an emailed quote
+ * Zendesk widget via src/lib/chat.js, loaded on request), the project form, an emailed quote
  * request, a call, or WhatsApp. No simulated chat: if live chat can't load, the panel says so and
  * offers the other channels.
  */
@@ -67,14 +67,25 @@ export default function Chat() {
 
   const startLive = async () => {
     setLive("loading");
-    const ok = await openLiveChat(CHAT);
-    setLive(ok ? "open" : "failed");
-    if (ok) setOpen(false);
+    const ok = await openChat();
+    if (ok) { setLive("open"); setOpen(false); }
   };
+
+  // Any Live Chat button on the page whose window Zendesk couldn't show (script blocked, account
+  // offline, domain not accepted) lands here: the panel opens and offers the other channels instead.
+  useEffect(() => {
+    const onUnavailable = (e) => {
+      e.preventDefault();
+      setLive("failed");
+      setOpen(true);
+    };
+    window.addEventListener(CHAT_UNAVAILABLE_EVENT, onUnavailable);
+    return () => window.removeEventListener(CHAT_UNAVAILABLE_EVENT, onUnavailable);
+  }, []);
 
   const close = () => setOpen(false);
   const options = [
-    hasLiveChat(CHAT) && { key: "chat", icon: "chat", label: "Start a conversation", sub: live === "loading" ? "Connecting you to live chat…" : "Live chat with our team", onClick: startLive, busy: live === "loading" },
+    CHAT_ENABLED && { key: "chat", icon: "chat", label: "Start a conversation", sub: live === "loading" ? "Connecting you to live chat…" : "Live chat with our team", onClick: startLive, busy: live === "loading" },
     { key: "project", icon: "brief", label: "Discuss a project", sub: "Tell us what you're building", href: "/contact-us#contact-form", onClick: close },
     { key: "quote", icon: "quote", label: "Request a quote", sub: "Email your brief — we reply within a day", href: `mailto:${SITE.email}?subject=${encodeURIComponent("Quote request")}` },
     { key: "call", icon: "phone", label: "Call us", sub: SITE.phone, href: SITE.phoneHref },

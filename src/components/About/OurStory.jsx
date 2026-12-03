@@ -7,6 +7,7 @@ import { useSiteMotion, sfx } from "@/lib/motion";
 import { ABOUT_STORY } from "@/data/about";
 import { CASE_STUDIES } from "@/data/work";
 import Label from "./Label";
+import { StartButton, ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./OurStory.module.css";
 
 const EASE = [0.77, 0, 0.18, 1];
@@ -108,6 +109,10 @@ export default function OurStory() {
                 ))}
               </ul>
               <p className={styles.text}>{disciplines.text}</p>
+              <div className={styles.acts}>
+                <StartButton size="sm">Start your project</StartButton>
+                <ChatButton size="sm" variant="text">Talk to our team</ChatButton>
+              </div>
             </div>
             <figure className={styles.c2Fig} data-reveal aria-hidden="true">
               <AnimatePresence initial={false}>

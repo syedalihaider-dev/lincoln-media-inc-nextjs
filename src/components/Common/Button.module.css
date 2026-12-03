@@ -118,7 +118,14 @@
 .text:hover { color: var(--lm-accent); }
 
 .btn:focus-visible { outline: 1px solid var(--lm-accent); outline-offset: 4px; }
+
+/* A chat button while the chat connects (lib/chat sets aria-busy): the disc breathes. Transform only. */
+.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-busy="true"] .disc { animation: busy 0.9s var(--lm-ease) infinite alternate; }
+@keyframes busy { to { transform: scale(0.86); } }
+
 @media (prefers-reduced-motion: reduce) {
   .ring i { animation: none; }
   .ch, .disc svg, .flood { transition: none; }
+  .btn[aria-busy="true"] .disc { animation: none; }
 }

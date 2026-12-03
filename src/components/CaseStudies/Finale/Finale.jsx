@@ -4,6 +4,7 @@ import { gsap } from "@/lib/gsap";
 import { useScene, MOTION } from "@/components/ServicePage/scene";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import { CS_PAGE } from "@/data/case-studies";
 import c from "../common.module.css";
 import s from "./Finale.module.css";
@@ -44,6 +45,7 @@ export default function Finale() {
         <p className={s.text} data-after>{f.text}</p>
         <div className={s.actions} data-after>
           <Button href={f.primary.href} size="lg">{f.primary.label}</Button>
+          <ChatButton size="lg">Discuss your project</ChatButton>
           <Button href={f.secondary.href} variant="outline" size="lg">{f.secondary.label}</Button>
         </div>
       </div>

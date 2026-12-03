@@ -4,6 +4,7 @@ import { gsap, SplitText, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Clip from "../../kit/Clip";
 import styles from "./CTA.module.css";
 
@@ -41,6 +42,7 @@ export default function CTA({ data, siblings }) {
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
           <Button href="/contact-us#contact-form" size="lg">Start your video</Button>
+          <ChatButton size="lg">Discuss your video</ChatButton>
           <Button href={SITE.phoneHref} variant="text" icon="phone">{SITE.phone}</Button>
         </div>
         <nav className={styles.more} aria-label="More from Video & Animation" data-rise>

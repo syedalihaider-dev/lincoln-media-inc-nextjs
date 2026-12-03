@@ -5,6 +5,7 @@ import { gsap, SplitText } from "@/lib/gsap";
 import { SITE } from "@/data/site";
 import Label from "@/components/About/Label";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import { Ui } from "../ui/Frames";
 import { useScene, MOTION, PIN } from "../shared";
 import styles from "./CTA.module.css";
@@ -52,6 +53,7 @@ export default function CTA({ data, links = [] }) {
           <p className={styles.text} data-rise>{data.text}</p>
           <div className={styles.actions}>
             <div data-button><Button href={data.primary.href} size="lg">{data.primary.label}</Button></div>
+            <div data-rise><ChatButton size="lg">Discuss your marketing strategy</ChatButton></div>
             <div data-rise><Button href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</Button></div>
           </div>
           <address className={styles.contact} data-rise>

@@ -1,5 +1,5 @@
 import pages from "@/data/legacy-pages.json";
-import { upgradeLegacyButtons } from "@/components/Common/buttonMarkup";
+import { upgradeLegacyButtons, buttonHTML } from "@/components/Common/buttonMarkup";
 import { trimFontRequest } from "@/components/Common/fonts";
 import { withSiteContact } from "@/lib/siteContact";
 import { ROBOTS } from "@/config/site";
@@ -27,6 +27,11 @@ const OLD_OVERVIEW = '<li><a href="/about-us">About Us</a></li><li><a href="/ser
 const NEW_OVERVIEW = '<li><a href="/">Home</a></li><li><a href="/about-us">About</a></li><li><a href="/services">Services</a></li><li><a href="/case-studies">Case Studies</a></li><li><a href="/contact-us">Contact Us</a></li>';
 const tidyFooter = (html) => html.replace(OLD_OVERVIEW, NEW_OVERVIEW).replace(/\s*<span>New York · Est\. 2012<\/span>/, "");
 
+// The case-study pages' closing call to action ("Yours could be next.") gets the Live Chat option
+// beside "Start a project", like every closing CTA on the site
+const CHAT_CTA = buttonHTML({ label: "Discuss your project", variant: "outline", extra: "magnetic", chat: true });
+const withChatCta = (html) => html.replace(/(<section class="p-cta"[\s\S]*?<div class="hero-ctas">[\s\S]*?<a class="btn btn-red[^"]*" href="[^"]*">[\s\S]*?<\/a>)/, `$1 ${CHAT_CTA}`);
+
 const render = (html) => withSiteContact(toContactForm(tidyFooter(html)));
 
 export default function LegacyPage({ route }) {
@@ -35,5 +40,5 @@ export default function LegacyPage({ route }) {
   const boot = `<script>document.body.className=${JSON.stringify(p.bodyClass)};document.body.setAttribute("data-page",${JSON.stringify(p.dataPage)});</script>`;
   // The page's own scripts edit this markup while it parses (year, menus…), so the DOM React finds
   // differs from the string by design — React leaves it alone either way; don't warn about it.
-  return <div id="lm-page" style={{ display: "contents" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: boot + render(trimFontRequest(p.head)) + render(upgradeLegacyButtons(p.body)) }} />;
+  return <div id="lm-page" style={{ display: "contents" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: boot + render(trimFontRequest(p.head)) + render(upgradeLegacyButtons(withChatCta(p.body))) }} />;
 }

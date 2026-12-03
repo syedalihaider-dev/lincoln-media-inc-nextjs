@@ -237,6 +237,7 @@ const WORDPRESS = {
     title: ["Let's create something", "exceptional."],
     text: "Reach out to our team and we'll get back to you within a day.", // (live)
     primary: { label: "Speak to an Expert", href: "/contact-us#contact-form" }, // (live)
+    chat: "Discuss your WordPress project",
     image: imgStudio, // (old site's UI/UX hero: a designer at work in the studio)
   },
 };

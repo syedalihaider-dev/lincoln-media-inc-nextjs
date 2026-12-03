@@ -1,6 +1,6 @@
 "use client";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { useAdaptiveDpr } from "@/components/Common/AdaptiveDpr";
@@ -104,6 +104,22 @@ function Ring({ images, state }) {
   );
 }
 
+// The camera's field of view is vertical, so on screens narrower than 16:10 (1024×768, 1180×820…) the
+// ring grew to the full width and its side panels slid under the index and the details. Below 16:10 the
+// camera steps back along its own line of sight, so the ring keeps the share of the width it has on wide
+// screens (where nothing changes) and the content beside it stays clear.
+const EYE = new THREE.Vector3(0, 0.85, 9.6); // camera offset from the point it looks at
+const LOOK = new THREE.Vector3(0, -0.15, R);
+function CameraFit() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const k = Math.max(1, 1.6 / (size.width / size.height || 1.6));
+    camera.position.copy(LOOK).addScaledVector(EYE, k);
+    camera.lookAt(LOOK);
+  }, [camera, size.width, size.height]);
+  return null;
+}
+
 /**
  * Services carousel. `state` is a ref Services.jsx writes into:
  *   turn (fractional index the ring faces, follows the scroll), active (integer index), px/py pointer
@@ -129,6 +145,7 @@ export default function ServicesRing({ images, state }) {
         aria-hidden="true"
       >
         {monitor}
+        <CameraFit />
         <Suspense fallback={null}>
           <Ring images={images} state={state} />
         </Suspense>

@@ -4,6 +4,7 @@ import { gsap, SplitText, useGSAP, ANY_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Social from "@/components/Common/Social";
 import Clip from "../../kit/Clip";
 import styles from "./CTA.module.css";
@@ -48,6 +49,7 @@ export default function CTA({ data, links = [], kicker }) {
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
           <Button href="/contact-us#contact-form" size="lg">Start your film</Button>
+          <ChatButton size="lg">Discuss your film</ChatButton>
           <Button href={SITE.phoneHref} variant="outline" icon="phone">{SITE.phone}</Button>
         </div>
 

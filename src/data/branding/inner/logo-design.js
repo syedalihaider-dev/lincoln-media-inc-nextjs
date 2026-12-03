@@ -109,6 +109,8 @@ export default {
   },
 
   cta: {
+    button: "Start your logo",
+    chat: "Discuss your logo",
     title: ["Let's draw your", "mark."],
     text: "Tell us about your business and what you want to be known for. We'll come back with a plan and a timeline.",
     artefact: "logo",

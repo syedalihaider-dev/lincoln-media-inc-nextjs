@@ -3,6 +3,7 @@ import { useState } from "react";
 import { sfx } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import ServiceButton from "./ServiceButton";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import SectionHead from "./SectionHead";
 import styles from "./ServiceFAQ.module.css";
 
@@ -21,7 +22,7 @@ export default function ServiceFAQ({ data }) {
         <SectionHead kicker={data.kicker} title={data.title} id="faq-title" />
         <p className={styles.ask}>Something else on your mind? Speak to an expert.</p>
         <div className={styles.sideActions}>
-          <ServiceButton href="/contact-us#contact-form">Ask a question</ServiceButton>
+          <ChatButton variant="solid">Ask in live chat</ChatButton>
           <ServiceButton href={SITE.phoneHref} variant="text" icon="phone">{SITE.phone}</ServiceButton>
         </div>
       </div>

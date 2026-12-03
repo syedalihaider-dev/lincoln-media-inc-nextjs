@@ -6,6 +6,7 @@ import { SITE } from "@/data/site";
 import { UIUX_PATH } from "@/data/ui-ux/main";
 import Label from "@/components/About/Label";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import View from "@/components/DesignKit/View";
 import { useScene, MOTION } from "@/components/DigitalMarketing/shared";
 import styles from "./CTA.module.css";
@@ -52,6 +53,7 @@ export default function CTA({ service: s, siblings = [] }) {
         <p className={styles.text} data-rise>{c.text}</p>
         <div className={styles.actions} data-rise>
           <Button href="/contact-us#contact-form" size="lg">{c.button}</Button>
+          <ChatButton size="lg">Discuss your product experience</ChatButton>
           <Button href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</Button>
         </div>
         <address className={styles.contact} data-rise><a href={`mailto:${SITE.email}`}>{SITE.email}</a><span>{SITE.street}, {SITE.locality}</span></address>

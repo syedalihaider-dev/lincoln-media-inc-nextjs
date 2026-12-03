@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { gsap, ScrollTrigger, useGSAP, DESKTOP_MOTION } from "@/lib/gsap";
@@ -63,6 +63,38 @@ export default function Services() {
     return () => mm.revert();
   }, { dependencies: [ready, count], scope: ref });
 
+  // Keep everything of the pinned frame inside the viewport, at every size and in every state:
+  //  · each back-wall word is scaled to fit the width that is left after the wall's ±4% drift, so its
+  //    left and right ends stay on screen from the first discipline to the last;
+  //  · the index (left) and the details (right) shrink a little only when the tallest of them can't fit
+  //    the height the frame has (short laptop screens) instead of being cut off at the bottom.
+  // Measured on resize and once the display face has loaded — never per scroll frame.
+  useEffect(() => {
+    const sec = ref.current;
+    if (!sec) return;
+    const fit = () => {
+      const wall = sec.querySelector("[data-wall]");
+      if (wall?.offsetWidth) {
+        const gutter = parseFloat(getComputedStyle(sec).getPropertyValue("--lm-gutter")) || 0;
+        const room = wall.offsetWidth * 0.92 - gutter * 2;
+        wall.querySelectorAll("span").forEach((w) => w.style.setProperty("--fit", Math.min(1, room / (w.offsetWidth || 1)).toFixed(3)));
+      }
+      const body = sec.querySelector("[data-body]");
+      const desk = matchMedia("(min-width: 901px)").matches;
+      [["[data-details]", (el) => Math.max(...[...el.children].map((a) => a.offsetHeight))], ["[data-index]", (el) => el.offsetHeight]].forEach(([sel, need]) => {
+        const el = sec.querySelector(sel);
+        if (!el) return;
+        const s = desk && body ? Math.max(0.78, Math.min(1, body.clientHeight / (need(el) || 1))) : 1;
+        el.style.setProperty("--fit", s.toFixed(3));
+      });
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    ro.observe(sec.querySelector("[data-pin]"));
+    return () => ro.disconnect();
+  }, []);
+
   // Choosing a discipline scrolls the pinned chapter to it (or just switches when nothing is pinned)
   const choose = (i) => {
     const s = st.current;
@@ -105,9 +137,9 @@ export default function Services() {
           <a className={styles.all} href="/services">Explore all services <i aria-hidden="true">↗</i></a>
         </header>
 
-        <div className={styles.body}>
+        <div className={styles.body} data-body>
           {/* Index of disciplines (desktop) */}
-          <ol className={styles.index} aria-label="Disciplines">
+          <ol className={styles.index} aria-label="Disciplines" data-index>
             {SERVICES.map((s, i) => (
               <li key={s.key}>
                 <button type="button" className={i === active ? styles.on : ""} aria-current={i === active ? "true" : undefined} aria-controls={`svc-${s.key}`} onClick={() => choose(i)}>
@@ -124,7 +156,7 @@ export default function Services() {
           </div>
 
           {/* Details: all in the document; on desktop only the active one shows */}
-          <div className={styles.details} aria-live="polite">
+          <div className={styles.details} aria-live="polite" data-details>
             {SERVICES.map((s, i) => (
               <article key={s.key} id={`svc-${s.key}`} className={`${styles.detail} ${i === active ? styles.shown : ""}`}>
                 <figure className={styles.mobileImg}>
@@ -138,9 +170,17 @@ export default function Services() {
                     <li key={label}>{href ? <a href={href}>{label}</a> : <span>{label}</span>}</li>
                   ))}
                 </ul>
-                <a className={styles.explore} href={s.href}>
-                  {s.href === "/services" ? "See all services" : `Explore ${s.title}`} <i aria-hidden="true">→</i>
-                </a>
+                <div className={styles.acts}>
+                  <a className={styles.explore} href={s.href}>
+                    {s.href === "/services" ? "See all services" : `Explore ${s.title}`} <i aria-hidden="true">→</i>
+                  </a>
+                  {/* Live chat about this discipline — opened by Common/Chat/ZendeskChat's [data-chat] listener */}
+                  {s.cta && (
+                    <button type="button" className={`${styles.explore} ${styles.chat}`} data-chat="open" aria-haspopup="dialog">
+                      {s.cta} <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19.5V15.5H4z" /></svg></i>
+                    </button>
+                  )}
+                </div>
               </article>
             ))}
           </div>

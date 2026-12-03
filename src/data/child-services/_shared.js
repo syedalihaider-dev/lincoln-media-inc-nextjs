@@ -117,6 +117,8 @@ export const cta = (kicker, title = ["Let's create something", "exceptional."]) 
   title,
   text: "Reach out to our team and we'll get back to you within a day.", // (live)
   primary: { label: "Speak to an Expert", href: "/contact-us#contact-form" }, // (live)
+  // The Live Chat button beside it, worded for the service: "Start your PHP project" → "Discuss your PHP project"
+  chat: kicker.replace(/^Start /, "Discuss "),
   image: pic("studio"),
 });
 

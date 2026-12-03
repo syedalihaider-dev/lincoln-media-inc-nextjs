@@ -5,6 +5,7 @@ import { useSiteMotion } from "@/lib/motion";
 import { ABOUT_CTA } from "@/data/about";
 import { SITE } from "@/data/site";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Label from "./Label";
 import styles from "./AboutCTA.module.css";
 
@@ -66,6 +67,7 @@ export default function AboutCTA() {
         <p className={styles.text} data-rise>{ABOUT_CTA.text}</p>
         <div className={styles.buttons} data-rise>
           <Button href="/contact-us#contact-form" size="lg">Start a project</Button>
+          <ChatButton size="lg">Talk to our team</ChatButton>
           <Button href="/" variant="outline" size="lg">Get your AI build plan</Button>
         </div>
         <ul className={styles.direct} data-rise>

@@ -4,6 +4,7 @@ import { gsap, SplitText } from "@/lib/gsap";
 import { useScene, MOTION } from "@/components/ServicePage/scene";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import { SITE } from "@/data/site";
 import styles from "./CTA.module.css";
 
@@ -36,6 +37,7 @@ export default function CTA({ data }) {
         <p className={styles.text} data-rise>{data.text}</p>
         <div className={styles.actions} data-rise>
           <Button href={data.primary.href} size="lg">{data.primary.label}</Button>
+          <ChatButton size="lg">Talk to a local search specialist</ChatButton>
           <Button href={SITE.phoneHref} variant="text" icon="phone">{SITE.phone}</Button>
         </div>
       </div>

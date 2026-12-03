@@ -6,6 +6,7 @@ import { SITE } from "@/data/site";
 import { DM_PATH } from "@/data/digital-marketing";
 import Label from "@/components/About/Label";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import Visual from "../Visual";
 import { useScene, MOTION, PIN } from "@/components/DigitalMarketing/shared";
 import styles from "./CTA.module.css";
@@ -53,6 +54,7 @@ export default function CTA({ service, siblings = [] }) {
           <p className={styles.text} data-rise>{c.text}</p>
           <div className={styles.actions} data-rise>
             <Button href="/contact-us#contact-form" size="lg">{c.button || "Start a project"}</Button>
+            <ChatButton size="lg">Talk to a marketing specialist</ChatButton>
             <Button href={SITE.phoneHref} variant="outline" size="lg" icon="phone">{SITE.phone}</Button>
           </div>
           <address className={styles.contact} data-rise>

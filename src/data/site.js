@@ -25,13 +25,14 @@ export const SITE = {
 export const SOCIAL = siteConfig.social;
 export const CHAT = siteConfig.chat;
 
-// In-page anchors stay "#…" so the homepage scrolls smoothly; other pages are full page loads
+// In-page anchors stay "#…" so the homepage scrolls smoothly; other pages are full page loads.
+// Contact is the page itself (opens at the top); only "start a project"-type CTAs carry #contact-form.
 export const NAV = [
   { label: "Home", href: "#home" },
   { label: "About", href: "/about-us" },
   { label: "Services", href: "/services", dropdown: true },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Contact", href: "/contact-us#contact-form" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export const FOOTER_COLUMNS = [

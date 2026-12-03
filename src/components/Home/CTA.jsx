@@ -5,6 +5,7 @@ import { useSiteMotion } from "@/lib/motion";
 import { SITE } from "@/data/site";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
+import { ChatButton } from "@/components/Common/CtaButtons";
 import styles from "./CTA.module.css";
 
 /**
@@ -51,6 +52,7 @@ export default function CTA() {
             <p>Tell us what you&apos;re building. We&apos;ll come back with a plan, a team and a timeline.</p>
             <div className={styles.btns}>
               <Button href="/contact-us#contact-form" size="lg">Start a project</Button>
+              <ChatButton size="lg">Chat with our team</ChatButton>
               <Button href="/" variant="outline" size="lg">Get your AI build plan</Button>
             </div>
           </div>

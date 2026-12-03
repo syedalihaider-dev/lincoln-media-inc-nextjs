@@ -43,7 +43,7 @@ export const GMB_PAGE = {
     title: ["Be the place", "they find first."],
     lead: "Maximizing your Google My Business profile for the best local success.",
     text: "Let us help you get maximum results for your business on your Google Business Profile — so the people searching nearby find you, trust you and come through the door.",
-    primary: { label: "Start a project", href: "/contact-us#contact-form" },
+    primary: { label: "Optimize my profile", href: "/contact-us#contact-form" },
     secondary: { label: "What we optimize", href: "#profile" },
   },
 

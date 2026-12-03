@@ -10,10 +10,14 @@ import { POSTAL_ADDRESS, ROBOTS } from "@/config/site";
 const Lines = dynamic(() => import("./Lines/Lines"));
 const Studio = dynamic(() => import("./Studio/Studio"));
 
-// Runs while the page is still parsing: a visitor arriving at /contact-us#contact-form would get the
-// browser's instant jump; take the fragment off first so PageShell can glide there instead (it puts
-// the fragment back afterwards). Without JavaScript, the native jump still lands on the form.
-const GLIDE = `(function(){try{if(location.hash==="#${CONTACT_FORM_ID}"){window.__lmGlide=location.hash;history.replaceState(null,"",location.pathname+location.search);}}catch(e){}})();`;
+// Where the page opens is decided by the URL alone, never by the page mounting:
+//  · /contact-us#contact-form (every "start a project" CTA) → take the fragment off while the page is
+//    still parsing, so PageShell can glide to the form instead of the browser's instant jump (it puts
+//    the fragment back afterwards). Without JavaScript, the native jump still lands on the form.
+//  · /contact-us (the menu, the footer, a typed URL, a refresh) → the top of the page: the browser's
+//    scroll restoration is switched off for this entry, so a refresh doesn't drop the visitor back
+//    where they were.
+const GLIDE = `(function(){try{if(location.hash==="#${CONTACT_FORM_ID}"){window.__lmGlide=location.hash;history.replaceState(null,"",location.pathname+location.search);}else if(!location.hash){if("scrollRestoration" in history)history.scrollRestoration="manual";window.scrollTo(0,0);}}catch(e){}})();`;
 
 /**
  * /contact-us — the conversion page. New York at night opens the conversation, the form
@@ -24,7 +28,7 @@ export default function ContactPage() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: GLIDE }} />
-      <PageShell current={`${CONTACT_PATH}#${CONTACT_FORM_ID}`}>
+      <PageShell current={CONTACT_PATH}>
         <Hero />
         <FormSection />
         <Lines />

@@ -109,6 +109,8 @@ export default {
   },
 
   cta: {
+    button: "Start your identity",
+    chat: "Discuss your identity",
     title: ["Let's build your", "identity system."],
     text: "Tell us about your company and where its brand shows up today. We'll come back with a plan and a timeline.",
     artefact: "letter",

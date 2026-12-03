@@ -83,3 +83,6 @@
   .brandList { grid-template-columns: 1fr; }
   .c1Fig, .c2Fig { height: 92vw; }
 }
+
+/* The chapter's way forward: start a project, or talk it through in live chat */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
