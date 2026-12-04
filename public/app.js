@@ -352,6 +352,8 @@
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   let siteMode = false;
+  // localStorage key set by "Skip intro" (also read by the boot script in src/components/Intro/introParts.js)
+  const SKIP_KEY = "lm-intro-skipped";
   addEventListener("pointermove", (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; });
 
   function resize() {
@@ -771,15 +773,23 @@
   $("#enterSilent").addEventListener("click", () => startExperience(false));
   // Always on screen. Skipping (at any point) removes the talking guide completely and opens the
   // studio site at its hero ("01 / HOME"); scrolling up can't bring the guide back (until a reload).
+  // The choice is remembered (localStorage, SKIP_KEY): once skipped, later visits open straight on the
+  // homepage — the inline boot script in the page marks <body> "skipped returning" before anything paints,
+  // and the same skip runs again at the end of this file. Visitors who never skip get the full guide.
   $("#skipIntro").addEventListener("click", () => {
+    try { localStorage.setItem(SKIP_KEY, "1"); } catch (_) {}
+    skipGuide(true);
+  });
+  function skipGuide(toTop) {
     ++flow; voice.stop();
     document.body.classList.add("skipped");   // CSS hides the whole guided experience
     $(".hud-ring").style.opacity = "";
     unlockSite();
     window.LM.siteMode(true);
+    if (!toTop) return;
     scrollTo(0, 0);
     setTimeout(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); if (window.LMSite) window.LMSite.scrollTo(0, true); }, 300);
-  });
+  }
   function paintSkip() { setLabel($("#skipIntro"), stepName === "gate" || stepName === "intro" ? "Skip intro" : "Skip to website"); placeSkip(); }
   // The skip control is the site's global button: its label lives in two letter rolls ([data-roll]),
   // so the text is swapped inside them (same letter spans) instead of replacing the button's content
@@ -1423,5 +1433,8 @@
     }
     requestAnimationFrame(tick);
   }
+  // A visitor who skipped the guide before: open the homepage directly (a deep link such as /#work has
+  // already unlocked the site above and keeps its own scroll position)
+  if (document.body.classList.contains("returning")) skipGuide(!SITE_IDS.includes(deep));
   startLoop();
 })();

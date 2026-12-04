@@ -23,7 +23,7 @@
 .full img { object-fit: cover; }
 .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 5, 11, 0.86) 0%, rgba(3, 5, 11, 0.5) 50%, rgba(3, 5, 11, 0.15) 100%); display: none; }
 
-.copy { position: relative; padding: 34px var(--lm-gutter) 0; --k: var(--lm-accent-deep); }
+.copy { position: relative; padding: 34px var(--lm-gutter) 0; --k: #16796f; }
 .copy a { --fg: currentColor; }
 .title { margin: 14px 0 0; font-size: clamp(42px, 11vw, 170px); overflow: hidden; }
 .title > span { display: inline-block; }

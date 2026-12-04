@@ -21,10 +21,30 @@
 /* Closed panels: the name turns on its side */
 .panel:not(.open) .name { position: absolute; left: 0; bottom: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(18px, 1.7vw, 30px); }
 
+
+/* An internal partner page (Sybrid → /sybrid): the whole panel is the link. Pointing at it lights a fine
+   frame inside the photograph and offers the way in; the arrow travels on through the disc. */
+.internal { cursor: pointer; }
+.frame { position: absolute; inset: 14px; border: 1px solid var(--lm-accent); opacity: 0; transform: scale(1.025); transition: opacity 0.6s var(--lm-ease), transform 0.9s var(--lm-ease); pointer-events: none; }
+.explore { justify-self: start; display: inline-flex; align-items: center; gap: 14px; margin-top: 6px; padding: 7px 7px 7px 20px; border-radius: 999px; background: var(--lm-accent); color: var(--lm-ink); font: 600 13px/1 var(--lm-body); letter-spacing: 0.01em; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.7s var(--lm-ease), background-color 0.4s; }
+.explore i { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lm-ink); overflow: hidden; }
+.explore svg { width: 15px; height: 15px; fill: none; stroke: var(--lm-paper); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.6s var(--lm-ease); }
+.open .explore { opacity: 1; transform: none; transition-delay: 0.35s; }
+.internal:hover .frame, .internal:focus-visible .frame { opacity: 1; transform: none; }
+.internal:hover .img, .internal:focus-visible .img { transform: scale(1.035); }
+.internal:hover .explore, .internal:focus-visible .explore { background: var(--lm-paper); }
+.internal:hover .explore svg, .internal:focus-visible .explore svg { animation: through 0.7s var(--lm-ease); }
+@keyframes through { 0% { transform: none; } 45% { transform: translateX(160%); } 46% { transform: translateX(-160%); } 100% { transform: none; } }
+.internal:focus-visible { outline: 2px solid var(--lm-accent); outline-offset: 4px; }
+
 @media (max-width: 900px) {
+  .explore { opacity: 1; transform: none; gap: 10px; padding: 5px 5px 5px 16px; font-size: 12px; }
+  .explore i { width: 28px; height: 28px; }
+  .frame { display: none; }
   .row { flex-direction: column; height: auto; gap: 12px; }
   .panel { flex: none; aspect-ratio: 16 / 10; }
   .img { filter: none; transform: none; }
   .role, .visit { opacity: 1; transform: none; }
   .panel:not(.open) .name { position: static; writing-mode: horizontal-tb; transform: none; font-size: clamp(22px, 6.4vw, 40px); }
 }
+@media (prefers-reduced-motion: reduce) { .explore svg { animation: none !important; } }

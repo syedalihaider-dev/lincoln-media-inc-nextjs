@@ -10,6 +10,11 @@ import sydesk from "@public/assets/work/sydesk.jpg";
 import syforce from "@public/assets/work/syforce.jpg";
 import syshield from "@public/assets/work/syshield.jpg";
 import sybridLogo from "@public/images/sybrid/logo.png";
+// Sybrid's own artwork, lifted cleanly from the large Sybrid partner banner in this repo (assets/partners):
+// the full lockup with its wordmark in white for navy (as Sybrid's own site uses on dark), and the
+// standalone icon in its red. Sybrid publishes these only as small rasters (37–183 px).
+import sybridLogoWhite from "@public/images/sybrid/logo-white.png";
+import sybridIcon from "@public/images/sybrid/icon.png";
 
 export const LAUNCHES_PATH = "/launches";
 export const LAUNCHES_ANCHOR = "/#launches"; // the homepage chapter that lists every launch
@@ -18,6 +23,8 @@ export const launchPath = (slug) => `${LAUNCHES_PATH}/${slug}`;
 export const SYBRID = {
   name: "Sybrid",
   logo: sybridLogo,
+  logoWhite: sybridLogoWhite,
+  icon: sybridIcon,
   // From Sybrid's own description: a technology solutions company since 2008, part of the Lakson Group
   about: "Sybrid is a technology solutions company, part of the Lakson Group, building integrated business solutions for organisations since 2008.",
 };

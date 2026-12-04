@@ -60,7 +60,8 @@ export default function ServicesFinale() {
 
       <div className={styles.inner}>
         <Label>Start a project</Label>
-        <p className={styles.words} data-words aria-label={SERVICES_PAGE.tagline.join(" ")}>
+        <p className={styles.words} data-words>
+          <span className="lm-sr-only">{SERVICES_PAGE.tagline.join(" ")}</span>
           <span className={styles.design} aria-hidden="true"><span data-word>{d}</span><i className={styles.rule} data-rule /></span>
           <span className={styles.build} data-word aria-hidden="true">{b}</span>
           <span className={styles.launch} data-word aria-hidden="true">{l}</span>

@@ -6,7 +6,7 @@
 .text { max-width: 52ch; margin: 0; font: 400 clamp(16px, 1.1vw, 18px)/1.65 var(--lm-text); }
 .center { justify-items: center; text-align: center; margin-inline: auto; }
 .paper { color: #17150f; }
-.paper .folio { color: rgba(23, 21, 15, 0.6); }
+.paper .folio { color: rgba(23, 21, 15, 0.72); }
 .paper .text { color: rgba(23, 21, 15, 0.7); }
 .ink { color: #f4f1ea; }
 .ink .folio { color: rgba(244, 241, 234, 0.65); }

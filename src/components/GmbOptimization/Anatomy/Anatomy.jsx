@@ -43,7 +43,7 @@ export default function Anatomy({ data }) {
       <div className={styles.grid}>
         <ul className={styles.list} data-list role="tablist" aria-label="GMB services">
           {data.items.map((s, i) => (
-            <li key={s.key} data-item>
+            <li key={s.key} data-item role="presentation">
               <button type="button" role="tab" id={`gmb-tab-${s.key}`} aria-selected={i === at} aria-controls="gmb-panel" className={i === at ? styles.on : ""}
                 onClick={() => { setAt(i); sfx("tick"); }} onPointerEnter={(e) => e.pointerType === "mouse" && setAt(i)}>
                 <span>{s.name}</span><i aria-hidden="true" />

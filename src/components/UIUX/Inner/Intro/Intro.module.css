@@ -8,7 +8,7 @@
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
 .col { position: relative; display: grid; gap: 12px; padding-top: 20px; }
 .rule { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #1d1a16; transform-origin: left; }
-.col h3 { font: 500 12px var(--lm-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #c4572e; }
+.col h3 { font: 500 12px var(--lm-mono); letter-spacing: 0.16em; text-transform: uppercase; color: #b24f2a; }
 .col p { max-width: 40ch; font: 400 clamp(16px, 1.2vw, 19px)/1.6 var(--lm-light); color: #3b352e; }
 
 @media (min-width: 901px) {

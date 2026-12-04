@@ -1,4 +1,4 @@
-import { SITE } from "@/data/site";
+import { SITE, SHARE_IMAGE } from "@/data/site";
 import { ABOUT_META } from "@/data/about";
 import PageShell from "@/components/Common/PageShell";
 import AboutHero from "@/components/About/AboutHero";
@@ -13,8 +13,8 @@ export const metadata = {
   title: { absolute: ABOUT_META.title },
   description: ABOUT_META.description,
   alternates: { canonical: "/about-us" },
-  openGraph: { type: "website", url: "/about-us", title: ABOUT_META.title, description: ABOUT_META.description, siteName: SITE.name },
-  twitter: { card: "summary_large_image", title: ABOUT_META.title, description: ABOUT_META.description },
+  openGraph: { type: "website", url: "/about-us", title: ABOUT_META.title, description: ABOUT_META.description, siteName: SITE.name, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: ABOUT_META.title, description: ABOUT_META.description, images: [SHARE_IMAGE.url] },
 };
 
 const jsonLd = {

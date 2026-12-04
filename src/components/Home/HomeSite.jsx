@@ -68,7 +68,8 @@ export default function HomeSite() {
     const init = () => {
       if (readyRef.current) return;
       readyRef.current = true;
-      const wasSkipped = document.body.classList.contains("skipped");
+      // ("returning": skipped on an earlier visit — the homepage opens directly, no curtain or held entrance)
+      const wasSkipped = document.body.classList.contains("skipped") && !document.body.classList.contains("returning");
       startTransition(() => setSkipped(wasSkipped));
       // Line-split headlines must measure the real typefaces, not the fallback
       // A transition: if a chapter is still on its way when the homepage opens, React finishes hydrating it
@@ -153,7 +154,7 @@ export default function HomeSite() {
 
       // Curtain: after "Skip intro", the homepage opens like a stage
       const c = curtain.current;
-      if (document.body.classList.contains("skipped") && !reduced) {
+      if (document.body.classList.contains("skipped") && !document.body.classList.contains("returning") && !reduced) {
         const tl = gsap.timeline({ delay: 0.45, onComplete: () => gsap.set(c, { display: "none" }) });
         tl.fromTo(c.querySelector("[data-hair]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.inOut" })
           .fromTo(c.querySelectorAll("[data-word]"), { yPercent: 110 }, { yPercent: 0, duration: 0.7, stagger: 0.06, ease: "expo.out" }, "-=0.4")

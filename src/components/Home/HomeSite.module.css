@@ -53,6 +53,8 @@
 }
 /* Only after "Skip intro": on the normal path the visitor scrolls down from their plan instead */
 :global(body.skipped) .curtain { display: block; }
+/* a returning visitor (skipped the guide on an earlier visit) lands on the homepage without the stage curtain */
+:global(body.returning) .curtain { display: none; }
 .curtainTop, .curtainBottom {
   position: absolute;
   left: 0;

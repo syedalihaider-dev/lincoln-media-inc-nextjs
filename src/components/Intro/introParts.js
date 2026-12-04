@@ -14,8 +14,8 @@ const SITE_START = '<!-- The rest of the site stays hidden until the visitor fin
 const DROP_SCRIPTS = /gsap|ScrollTrigger|lenis|site\.js/i;
 const THREE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
 // Bump when public/app.js changes so browsers fetch the new engine
-const APP_VERSION = 44;
-const STYLES_VERSION = 43;
+const APP_VERSION = 45;
+const STYLES_VERSION = 44;
 const LOGO_TEXT = '<span class="logo-text">THE&nbsp;LINCOLN<span>MEDIA</span></span>';
 const LOGO_IMG = '<img class="logo-img" src="/images/logo.png" alt="The Lincoln Media" width="200" height="50" decoding="async" fetchpriority="high">';
 
@@ -77,7 +77,10 @@ export function introParts() {
   if (!scripts.some((s) => /app\.js/.test(s))) throw new Error("Intro markup: app.js script tag not found");
 
   // The intro's CSS reads <body class="locked" data-page="home"> before anything paints
-  const boot = `<script>document.body.className=${JSON.stringify(home.bodyClass)};document.body.setAttribute("data-page",${JSON.stringify(home.dataPage)});</script>`;
+  // A visitor who pressed "Skip intro" before (localStorage "lm-intro-skipped", written by app.js) is marked
+  // "skipped returning" here, while the page parses — before the first paint — so the guide never flashes;
+  // app.js then opens the homepage. Storage errors (private modes, blocked storage) just show the guide.
+  const boot = `<script>document.body.className=${JSON.stringify(home.bodyClass)};document.body.setAttribute("data-page",${JSON.stringify(home.dataPage)});try{if(localStorage.getItem("lm-intro-skipped")==="1")document.body.classList.add("skipped","returning")}catch(e){}</script>`;
 
   // The old studio site's stylesheet styles `.site > section` etc. and would leak into the new homepage.
   // The intro only needs a few of its rules, copied verbatim into public/intro-site.css.

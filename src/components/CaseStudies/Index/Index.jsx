@@ -86,8 +86,9 @@ export default function Index() {
                 onPointerEnter={(e) => e.pointerType === "mouse" && show(it.key)}
         onFocus={(e) => show(it.key, focusAt(e))}
         onBlur={() => show(null)}
-        aria-label={`${it.name} — ${it.a}${it.launch ? ", view the Sybrid launch" : ", view the case study"}`}
       >
+        {/* what the link opens, for screen readers (its visible text stays its accessible name) */}
+        <span className="lm-sr-only">{it.launch ? "View the Sybrid launch: " : "View the case study: "}</span>
         <span className={s.thumb} aria-hidden="true"><Image src={it.image} alt="" fill sizes="96px" /></span>
         <span className={`${c.name} ${s.name}`}><span className={s.nameIn} data-name><Letters text={it.name} /></span></span>
         <span className={s.meta}><span>{it.a}</span><span>{it.b}</span></span>

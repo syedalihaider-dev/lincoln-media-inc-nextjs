@@ -48,7 +48,8 @@ export const STATS = [
 
 export const PARTNERS = [
   { name: "Canvas Digital", role: "Creative & digital studio", image: canvas, href: null },
-  { name: "Sybrid", role: "A technology solutions company", image: sybrid, href: null }, // its launches have internal pages (/launches/*); no external link
+  // Sybrid opens its brand profile on this site (/sybrid) — never an external Sybrid URL
+  { name: "Sybrid", role: "A technology solutions company", image: sybrid, href: "/sybrid", internal: true, cta: "Explore the brand" },
   { name: "Next App", role: "Mobile apps, web & software", image: nextapp, href: "https://www.nextappinc.com/" },
 ];
 

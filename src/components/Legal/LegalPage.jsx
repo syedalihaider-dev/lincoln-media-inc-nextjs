@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import PageShell from "@/components/Common/PageShell";
-import { SITE } from "@/data/site";
+import { SITE, SHARE_IMAGE } from "@/data/site";
 import { ROBOTS } from "@/config/site";
 import { LEGAL, LEGAL_META, LEGAL_PAGES } from "@/data/legal";
 import { CONTACT_FORM_HREF } from "@/data/contact";
@@ -96,7 +96,7 @@ export function legalMetadata(doc) {
     description: `${meta.summary} ${SITE.name}, New York.`,
     alternates: { canonical: meta.path },
     robots: ROBOTS,
-    openGraph: { type: "website", url: meta.path, title: meta.seoTitle, description: meta.summary, siteName: SITE.name, locale: "en_US" },
-    twitter: { card: "summary", title: meta.seoTitle, description: meta.summary },
+    openGraph: { type: "website", url: meta.path, title: meta.seoTitle, description: meta.summary, siteName: SITE.name, locale: "en_US", images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title: meta.seoTitle, description: meta.summary, images: [SHARE_IMAGE.url] },
   };
 }

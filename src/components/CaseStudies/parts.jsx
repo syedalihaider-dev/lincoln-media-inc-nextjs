@@ -51,5 +51,5 @@ export function Facts({ room, className = "", item }) {
 
 /** Link to the project's own case-study page */
 export const ProjectLink = ({ room, variant = "text", ...rest }) => (
-  <Button href={room.href} variant={variant} size="sm" aria-label={`View the ${room.name} case study`} {...rest}>View the case study</Button>
+  <Button href={room.href} variant={variant} size="sm" aria-label={`View the case study: ${room.name}`} {...rest}>View the case study</Button>
 );

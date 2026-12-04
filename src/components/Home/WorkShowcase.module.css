@@ -48,12 +48,14 @@
 .pin { position: relative; height: 100vh; overflow: hidden; }
 .track { display: flex; align-items: center; gap: 8vw; height: 100%; padding: 0 var(--lm-gutter) 0 8vw; width: max-content; will-change: transform; }
 
-.card { position: relative; flex: 0 0 auto; width: min(58vw, 1000px); height: 64vh; display: grid; grid-template-columns: 1fr; color: var(--lm-paper); margin-top: -8vh; }
-.low { margin-top: 12vh; }
-.media { position: absolute; inset: 0; margin: 0; overflow: hidden; background: var(--lm-ink-2); }
-.media img { object-fit: cover; filter: saturate(0.85) contrast(1.06) brightness(0.86); transition: filter 0.8s var(--lm-ease); will-change: transform; }
-.card:hover .media img, .card:focus-visible .media img { filter: saturate(1) contrast(1.05) brightness(1); }
-.media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, transparent 40%, rgba(3, 5, 11, 0.86) 100%); }
+/* A product: its interface whole (object-fit: contain, at the screenshot's own ratio), on a plain frame,
+   then the name and notes beneath. Cards are articles, not links — no detail pages yet. The width is
+   capped by the screen height too, so the frame and its caption always fit inside the pinned view. */
+.card { position: relative; flex: 0 0 auto; width: min(62vw, 1080px, (100vh - 330px) * 2.05); display: grid; gap: 26px; color: var(--lm-paper); margin-top: -7vh; }
+.low { margin-top: 9vh; }
+.shot { position: relative; margin: 0; width: 100%; overflow: hidden; border-radius: 14px; background: var(--lm-ink-2);
+  box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.12), 0 70px 120px -60px rgba(0, 0, 0, 0.95); }
+.shot img { object-fit: contain; will-change: transform; }
 /* Film-strip perforations along the top and bottom edge of every frame */
 .card::after {
   content: "";
@@ -61,38 +63,21 @@
   left: 0;
   right: 0;
   top: -26px;
-  bottom: -26px;
-  z-index: 0;
+  height: calc(100% + 52px);
+  z-index: -1;
   pointer-events: none;
   background:
-    repeating-linear-gradient(90deg, rgba(238, 241, 247, 0.16) 0 14px, transparent 14px 34px) top / 100% 8px no-repeat,
-    repeating-linear-gradient(90deg, rgba(238, 241, 247, 0.16) 0 14px, transparent 14px 34px) bottom / 100% 8px no-repeat;
+    repeating-linear-gradient(90deg, rgba(238, 241, 247, 0.16) 0 14px, transparent 14px 34px) top / 100% 8px no-repeat;
 }
 
-.meta { position: relative; z-index: 2; align-self: end; padding: 0 0 34px 34px; display: grid; gap: 12px; max-width: 70%; }
-.kick { display: flex; gap: 18px; font: 500 10px var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-accent); }
-.name { font: 800 clamp(36px, 4.8vw, 92px)/0.92 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; margin-left: -0.04em; transform-origin: left; }
-.brief { font: 300 15px/1.55 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 44ch; }
+.meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 14px 4vw; }
+.metaMain { display: grid; gap: 12px; }
+.notes { display: grid; gap: 12px; }
+.kick { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 500 10px var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-accent); }
+.kick span:last-child { color: var(--lm-mute); }
+.name { font: 800 clamp(30px, 3.6vw, 70px)/0.92 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; margin-left: -0.04em; transform-origin: left; }
+.brief { font: 300 15px/1.6 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 46ch; }
 .tags { font: 500 10px var(--lm-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lm-mute); }
-
-.card::before {
-  content: "↗";
-  position: absolute;
-  z-index: 3;
-  top: 24px;
-  right: 24px;
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  background: rgba(3, 5, 11, 0.4);
-  color: var(--lm-paper);
-  font-size: 18px;
-  backdrop-filter: blur(6px);
-  transition: background-color 0.4s, color 0.4s, transform 0.6s var(--lm-ease), border-color 0.4s;
-}
-.card:hover::before, .card:focus-visible::before { background: var(--lm-accent); color: var(--lm-ink); }
 
 /* justify-items: start — the buttons keep their own width instead of stretching across the column */
 .outro { flex: 0 0 auto; width: 34vw; display: grid; gap: 34px; align-content: center; justify-items: start; padding-right: 6vw; }
@@ -109,13 +94,12 @@
 @media (max-width: 900px), (prefers-reduced-motion: reduce) {
   .pin { height: auto; overflow: visible; }
   .track { flex-direction: column; width: auto; gap: 14vh; padding: 6vh var(--lm-gutter) 14vh; }
-  .card { width: 100%; height: auto; margin: 0; display: block; }
+  .card { width: 100%; margin: 0; gap: 22px; }
   .low { margin: 0; }
-  .media { position: relative; aspect-ratio: 4 / 5; }
-  .meta { max-width: none; padding: 24px 0 0; }
+  .shot { border-radius: 10px; }
+  .meta { grid-template-columns: 1fr; gap: 14px; }
   .name { font-size: clamp(30px, 9.4vw, 64px); }
   .card::after { display: none; }
-  .card::before { top: 16px; right: 16px; width: 52px; height: 52px; }
   .outro { width: auto; padding: 0; }
   /* the introduction leads the vertical sequence; the icon sits up behind the logo */
   .brand { width: 100%; height: auto; padding: 4vh 0 2vh; }
@@ -127,5 +111,4 @@
 @media (prefers-reduced-motion: reduce) and (min-width: 901px) {
   .track { display: grid; grid-template-columns: 1fr 1fr; gap: 10vh 6vw; }
   .brand { grid-column: 1 / -1; }
-  .media { aspect-ratio: 16 / 11; }
 }

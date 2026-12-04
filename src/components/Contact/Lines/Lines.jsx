@@ -55,9 +55,9 @@ export default function Lines() {
                 </span>
               );
               return l.chat ? (
-                <button type="button" className={`${s.link} ${s.chat}`} data-chat="open" aria-haspopup="dialog" aria-label={`${l.verb}: ${l.value}`}>{inner}</button>
+                <button type="button" className={`${s.link} ${s.chat}`} data-chat="open" aria-haspopup="dialog">{inner}</button>
               ) : (
-                <a href={l.href} className={s.link} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={`${l.verb}: ${l.value}${l.ext ? " (opens in a new tab)" : ""}`}>{inner}</a>
+                <a href={l.href} className={s.link} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})}>{inner}{l.ext && <span className="lm-sr-only"> (opens in a new tab)</span>}</a>
               );
             })()}
             <i className={s.rule} data-rule aria-hidden="true" />

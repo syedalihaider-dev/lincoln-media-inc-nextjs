@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, DESKTOP_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
-import { CASE_STUDIES } from "@/data/work";
+import { CANVAS_WORK } from "@/data/work";
 import SectionLabel from "@/components/Common/SectionLabel";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
@@ -22,7 +22,7 @@ const pad = (n) => String(n).padStart(2, "0");
 export default function WorkShowcase() {
   const ref = useRef(null);
   const { ready, scrollTo } = useSiteMotion();
-  const total = CASE_STUDIES.length;
+  const total = CANVAS_WORK.length;
   const tweenRef = useRef(null);
 
   // "Explore the work": on the pinned desktop track, glide to the scroll position where the first case
@@ -89,9 +89,14 @@ export default function WorkShowcase() {
       gsap.to(q("[data-brand-inner]"), { xPercent: -10, opacity: 0.15, ease: "none", scrollTrigger: { trigger: q("[data-brand]")[0], containerAnimation: tween, start: "left left", end: "right 30%", scrub: true } });
       gsap.fromTo(q("[data-brand-mark] span"), { xPercent: 0 }, { xPercent: 28, ease: "none", scrollTrigger: { trigger: q("[data-brand]")[0], containerAnimation: tween, start: "left left", end: "right left", scrub: true } });
       q("[data-card]").forEach((card) => {
-        const img = card.querySelector("img");
-        gsap.fromTo(img, { scale: 1.35, xPercent: -8 }, { scale: 1, xPercent: 8, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
+        // the screenshot opens out of a smaller window and settles to its full frame — whole, never cropped —
+        // by the time the card is well on screen; the name and notes slide in after it
+        const shot = card.querySelector("[data-shot]");
+        const enter = { trigger: card, containerAnimation: tween, start: "left right", end: "left 30%", scrub: true };
+        gsap.fromTo(shot, { clipPath: "inset(9% 12% 9% 12% round 14px)" }, { clipPath: "inset(0% 0% 0% 0% round 14px)", ease: "none", scrollTrigger: enter });
+        gsap.fromTo(shot.querySelector("img"), { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { ...enter } });
         gsap.from(card.querySelector("[data-name]"), { xPercent: 30, opacity: 0, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 90%", end: "left 40%", scrub: true } });
+        gsap.from(card.querySelector("[data-notes]"), { x: 60, opacity: 0, ease: "none", scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 80%", end: "left 35%", scrub: true } });
       });
     });
 
@@ -114,7 +119,7 @@ export default function WorkShowcase() {
             <span className={`${styles.bigLine} ${styles.bigRight}`} data-big="b"><span><em>Designed to be felt.</em></span></span>
           </h2>
           <p className={styles.introNote}>
-            <span>({pad(total)})</span> Case studies across property, fintech, retail, SaaS, food and recruitment.
+            <span>({pad(total)})</span> Products by Canvas Digital — AI for leads, content and reading.
           </p>
         </div>
       </div>
@@ -135,32 +140,38 @@ export default function WorkShowcase() {
               </h3>
               <span className={styles.brandRule} data-brand-rule aria-hidden="true" />
               <p className={styles.brandLead} data-brand-copy>
-                Canvas Digital is the creative and digital studio behind every project in this reel — identities, websites, platforms and storefronts for brands in property, fintech, retail, SaaS, food and recruitment.
+                Canvas Digital is the creative and digital studio behind every project in this reel — three AI products for finding leads, running content and reading books aloud.
               </p>
               <p className={styles.brandNote} data-brand-copy>
-                Strategy, design and engineering under one roof, so each brand is built around its own problem rather than a template.
+                Strategy, design and engineering under one roof, so each product is built around its own problem rather than a template.
               </p>
               <div className={styles.brandActs} data-brand-act>
                 <Button href="#work-first" icon="right" onClick={explore}>Explore the work</Button>
-                <span className={styles.brandCount}><b>{pad(total)}</b> case studies</span>
+                <span className={styles.brandCount}><b>{pad(total)}</b> products</span>
               </div>
             </div>
           </div>
-          {CASE_STUDIES.map((c, i) => (
-            <a key={c.slug} id={i ? undefined : "work-first"} href={`/work/${c.slug}`} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-label={`${c.name} — ${c.sector}, ${c.year}. View case study`}>
-              <figure className={styles.media}>
-                <Image src={c.image} alt={c.alt} fill sizes="(max-width: 900px) 92vw, 58vw" quality={80} placeholder="blur" />
+          {/* the three products — shown, not linked (no detail pages yet) */}
+          {CANVAS_WORK.map((c, i) => (
+            <article key={c.slug} id={i ? undefined : "work-first"} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-labelledby={`work-${c.slug}`}>
+              {/* the full interface at its own proportions (contain): nothing on the screen is cut off */}
+              <figure className={styles.shot} data-shot style={{ aspectRatio: `${c.image.width} / ${c.image.height}` }}>
+                <Image src={c.image} alt={c.alt} fill sizes="(max-width: 900px) 92vw, 64vw" placeholder="blur" />
               </figure>
               <div className={styles.meta}>
-                <p className={styles.kick}><span>{pad(i + 1)}</span><span>{c.sector}</span><span>{c.year}</span></p>
-                <h3 className={styles.name} data-name>{c.name}</h3>
-                <p className={styles.brief}>{c.brief}</p>
-                <p className={styles.tags}>{c.services}</p>
+                <div className={styles.metaMain}>
+                  <p className={styles.kick}><span>{pad(i + 1)}</span><span>{c.kind}</span><span>Canvas Digital</span></p>
+                  <h3 id={`work-${c.slug}`} className={styles.name} data-name>{c.name}</h3>
+                </div>
+                <div className={styles.notes} data-notes>
+                  <p className={styles.brief}>{c.brief}</p>
+                  <p className={styles.tags}>{c.features}</p>
+                </div>
               </div>
-            </a>
+            </article>
           ))}
           <div className={styles.outro}>
-            <p className={styles.outroText}>Eight brands, eight different problems. <em>Yours could be next.</em></p>
+            <p className={styles.outroText}>Three products, three different problems. <em>Yours could be next.</em></p>
             {/* the next step for a new brief, and the full portfolio for anyone still looking */}
             <div className={styles.outroActs}>
               <StartButton>Start a project</StartButton>

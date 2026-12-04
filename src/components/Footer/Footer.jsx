@@ -64,7 +64,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className={styles.word} aria-label={SITE.name}>
+      <p className={styles.word}>
+        <span className="lm-sr-only">{SITE.name}</span>
         <span data-word aria-hidden="true">The Lincoln <em>Media</em></span>
       </p>
 

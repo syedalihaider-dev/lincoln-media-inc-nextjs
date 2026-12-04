@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import SceneBoundary from "@/components/Common/SceneBoundary";
-import { UiPanel, GridFloor, Dust, Link, useOnScreen } from "@/components/Common/SceneKit";
+import { UiPanel, GridFloor, Dust, Link, useOnScreen, sceneLoop, SoftwarePacer, useSceneGate } from "@/components/Common/SceneKit";
 
 /* "A digital product being constructed in 3D space": a website made of three stacked layers
    (wireframe → layout grid → finished page) with satellites around it — code, a phone, a site map,
@@ -75,16 +75,18 @@ function Camera({ progress, small }) {
 export default function WebArchitectureScene({ pointer, progress, small = false, code }) {
   const wrap = useRef(null);
   const visible = useOnScreen(wrap);
+  const gate = useSceneGate(); // (software WebGL: after the first input)
   return (
     <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
       <SceneBoundary>
-        <Canvas frameloop={visible ? "always" : "never"} dpr={small ? 1 : [1, 1.6]} gl={{ alpha: true, antialias: !small, powerPreference: "high-performance" }} camera={{ position: [0, 0.2, 10.5], fov: 40 }}>
+        {gate && <Canvas frameloop={sceneLoop(visible)} dpr={small ? 1 : [1, 1.6]} gl={{ alpha: true, antialias: !small, powerPreference: "high-performance" }} camera={{ position: [0, 0.2, 10.5], fov: 40 }}>
           <fog attach="fog" args={["#03050b", 9, 26]} />
           <Camera progress={progress} small={small} />
           <Structure pointer={pointer} progress={progress} small={small} code={code} />
           <GridFloor y={-3} opacity={small ? 0.22 : 0.3} />
           <Dust count={small ? 90 : 260} />
-        </Canvas>
+          <SoftwarePacer />
+        </Canvas>}
       </SceneBoundary>
     </div>
   );

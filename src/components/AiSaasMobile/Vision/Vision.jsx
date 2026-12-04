@@ -41,7 +41,8 @@ export default function Vision({ data }) {
     <section ref={ref} className={styles.vision} aria-labelledby="ai-vision">
       <div className={styles.copy}>
         <Head kicker={data.kicker} title={data.title} id="ai-vision" size="md" />
-        <p className={styles.words} aria-label={data.words}>
+        <p className={styles.words}>
+          <span className="lm-sr-only">{data.words}</span>
           {data.words.split(" ").map((w, i) => <span key={i} data-w aria-hidden="true">{w} </span>)}
         </p>
         <p className={styles.text}>{data.text}</p>

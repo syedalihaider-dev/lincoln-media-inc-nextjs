@@ -10,7 +10,7 @@
 .check svg { width: 26px; height: 26px; }
 .check rect { fill: none; stroke: #14161b; stroke-width: 1.6; }
 .check path { fill: none; stroke: #0f8f83; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; }
-.sign { justify-self: end; margin: 22px 0 0; padding: 10px 16px; border: 2px solid #0f8f83; border-radius: 6px; font: 700 13px/1 var(--lm-display); letter-spacing: 0.04em; text-transform: uppercase; color: #0f8f83; rotate: -4deg; }
+.sign { justify-self: end; margin: 22px 0 0; padding: 10px 16px; border: 2px solid #0d7c72; border-radius: 6px; font: 700 13px/1 var(--lm-display); letter-spacing: 0.04em; text-transform: uppercase; color: #0d7c72; rotate: -4deg; }
 
 @media (max-width: 900px) {
   .quality { grid-template-columns: 1fr; }

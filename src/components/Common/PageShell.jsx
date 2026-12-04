@@ -121,6 +121,8 @@ export default function PageShell({ current, children }) {
     <MotionContext.Provider value={ctx}>
       <style dangerouslySetInnerHTML={{ __html: BASE_CSS }} />
       <div id="site" className={styles.page}>
+        {/* the target of every "Back to top" link (scripted links glide there; this keeps them working without JS) */}
+        <span id="top" aria-hidden="true" />
         <a className="lm-skip" href="#main">Skip to content</a>
         <Header inSite base="/" current={current} />
         <main id="main">{children}</main>

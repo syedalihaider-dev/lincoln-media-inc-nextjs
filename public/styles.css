@@ -312,3 +312,5 @@ main { position: relative; z-index: 2; }
 
 /* Skipped the guide: remove the talking section entirely */
 body.skipped .experience { display: none !important; }
+/* returning visitor (skipped the guide before): the homepage is on screen from the first paint */
+body.returning .site { display: block; opacity: 1; transition: none; }

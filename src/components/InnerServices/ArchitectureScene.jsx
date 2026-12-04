@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import SceneBoundary from "@/components/Common/SceneBoundary";
-import { Dust, useOnScreen } from "@/components/Common/SceneKit";
+import { Dust, useOnScreen, sceneLoop, SoftwarePacer, useSceneGate } from "@/components/Common/SceneKit";
 
 /* A digital architecture: four hexagonal platforms stacked on a lit core — one per layer of the
    stack — each ringed by nodes, one per technology. The active layer lifts and lights; the stack
@@ -85,13 +85,15 @@ function Stack({ layers, active, progress, pointer, small }) {
 export default function ArchitectureScene({ layers, active, progress, pointer, small = false }) {
   const wrap = useRef(null);
   const visible = useOnScreen(wrap);
+  const gate = useSceneGate(); // (software WebGL: after the first input)
   return (
     <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
       <SceneBoundary>
-        <Canvas frameloop={visible ? "always" : "never"} dpr={small ? 1 : [1, 1.6]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 4.2, 10.5], fov: 40 }} onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}>
+        {gate && <Canvas frameloop={sceneLoop(visible)} dpr={small ? 1 : [1, 1.6]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 4.2, 10.5], fov: 40 }} onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}>
           <Stack layers={layers} active={active} progress={progress} pointer={pointer} small={small} />
           <Dust count={small ? 60 : 160} spread={[14, 9, 8]} size={0.04} opacity={0.4} />
-        </Canvas>
+          <SoftwarePacer />
+        </Canvas>}
       </SceneBoundary>
     </div>
   );

@@ -1,0 +1,231 @@
+/* /sybrid — a brand film in six scenes, on the site's navy. Each scene owns one photograph; the only
+   treatment on a photograph is a plain scrim where text sits on it (::after on its frame), never a
+   colour wash. Type: Unbounded for headings, Poppins for everything else; the site accent for marks. */
+.page { position: relative; background: var(--lm-ink); color: var(--lm-paper); overflow: clip; }
+
+/* a section's photograph: covers its frame at the image's focal point */
+.photo { position: absolute; inset: 0; display: block; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+@media (max-width: 760px) { .photo img { object-position: 50% 50%; } }
+
+.kicker { display: inline-flex; align-items: center; gap: 14px; font: 500 11px/1 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; }
+.kicker span { color: var(--lm-accent); letter-spacing: 0.1em; }
+.kicker span::after { content: ""; display: inline-block; width: 44px; height: 1px; margin-left: 14px; vertical-align: middle; background: currentColor; opacity: 0.5; }
+.h2 { font: 800 clamp(32px, 4.4vw, 84px)/0.95 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.h2 em { font-style: normal; color: rgba(238, 241, 247, 0.42); }
+.line { display: block; }
+.lead { font: 300 clamp(16px, 1.2vw, 19px)/1.65 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 50ch; }
+.note { font: 300 14px/1.7 var(--lm-light); color: rgba(238, 241, 247, 0.66); max-width: 52ch; }
+.footTitle { font: 500 11px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-mute); margin-bottom: 16px; }
+
+/* =====================================================================================
+   01 · Title sequence — the shutter opens on the server floor; the name fills the frame
+   ===================================================================================== */
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 100vh; min-height: 100svh; overflow: clip;
+  padding: calc(var(--lm-header-h) + 12vh) var(--lm-gutter) 3.5vh; }
+.heroMedia { position: absolute; inset: 0; z-index: -1; will-change: transform; }
+.heroMedia::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(3, 5, 11, 0.66) 0%, rgba(3, 5, 11, 0.42) 28%, rgba(3, 5, 11, 0.58) 52%, rgba(3, 5, 11, 0.92) 100%); }
+.heroMedia img { animation: heroSettle 2.8s var(--lm-ease) both; }
+@keyframes heroSettle { from { transform: scale(1.22); } to { transform: scale(1.04); } }
+
+/* the shutter: two halves of black that part from the middle (pure CSS, so it never waits for script) */
+.bar { position: absolute; left: 0; right: 0; z-index: 4; height: 50.5%; background: var(--lm-ink); pointer-events: none; animation: shutter 1.5s var(--lm-ease-in-out) 0.25s both; }
+.barTop { top: 0; transform-origin: 50% 0; }
+.barBottom { bottom: 0; transform-origin: 50% 100%; }
+@keyframes shutter { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+.heroCopy { position: relative; display: grid; gap: 3.4vh; width: 100%; min-width: 0; }
+.crumbs { position: absolute; left: 0; top: calc(-12vh + 1vh); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; font: 500 11px/1.4 var(--lm-mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(238, 241, 247, 0.6); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; opacity: 0.5; }
+.crumbs a { color: var(--lm-paper); transition: color 0.3s; }
+.crumbs a:hover, .crumbs a:focus-visible { color: var(--lm-accent); }
+
+.heroTop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; gap: 28px 6vw; }
+.heroLead { display: grid; gap: 22px; justify-items: start; }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.24em; text-transform: uppercase; color: rgba(238, 241, 247, 0.72); }
+.eyebrow > span + span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 20px; border-radius: 50%; background: var(--lm-accent); vertical-align: middle; transform: translateY(-1px); }
+/* Sybrid's mark in white, as everywhere on this site's navy */
+.logo { display: inline-flex; margin-right: 6px; }
+.logo img { display: block; width: 104px; height: auto; filter: brightness(0) invert(1); }
+.heroHeadline { font: 500 clamp(22px, 2.15vw, 40px)/1.22 var(--lm-body); letter-spacing: -0.015em; max-width: 24ch; }
+.heroSide { display: grid; gap: 26px; justify-items: start; }
+.heroIntro { font: 300 clamp(15px, 1.05vw, 17px)/1.7 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 46ch; }
+
+/* the name, edge to edge, like a title card */
+.heroTitle { font: 800 clamp(84px, 18.6vw, 420px)/0.8 var(--lm-display); letter-spacing: -0.06em; text-transform: uppercase; margin: 1vh 0 0 -0.06em; white-space: nowrap; }
+
+.reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 18px 3vw; padding-top: 18px; border-top: 1px solid rgba(238, 241, 247, 0.22); }
+.reel > dl { display: grid; gap: 6px; align-content: start; margin: 0; }
+.reel dt { font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-accent); }
+.reel dd { margin: 0; font: 400 14px/1.5 var(--lm-body); color: rgba(238, 241, 247, 0.86); }
+.cue { display: flex !important; align-items: center; gap: 12px; font: 500 10px/1 var(--lm-mono); letter-spacing: 0.24em; text-transform: uppercase; color: rgba(238, 241, 247, 0.7); }
+.cue span { position: relative; width: 1px; height: 34px; overflow: hidden; background: rgba(238, 241, 247, 0.2); }
+.cue span::after { content: ""; position: absolute; inset: 0; background: var(--lm-accent); animation: cue 2.2s var(--lm-ease-in-out) infinite; }
+@keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+/* =====================================================================================
+   02 · The story — an editorial spread: Karachi as a framed plate, the words beside it
+   ===================================================================================== */
+.story { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 40px 7vw;
+  padding: 18vh var(--lm-gutter) 18vh; background: var(--lm-ink); scroll-margin-top: 0; }
+.plate { margin: 0; display: grid; gap: 16px; justify-items: start; }
+/* the photograph at its own 4:5 (1100 × 1375) — the frame and the image share one ratio, nothing is cut */
+.plateFrame { position: relative; display: block; width: min(100%, 62vh); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--lm-ink-2);
+  box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.1), 0 80px 120px -70px rgba(0, 0, 0, 0.95); }
+.plateFrame img { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.plateCap { display: flex; align-items: center; gap: 14px; font: 500 10px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-mute); }
+.plateCap::before { content: ""; width: 28px; height: 1px; background: var(--lm-accent); }
+.storyText { display: grid; gap: 34px; justify-items: start; max-width: 640px; }
+.mask { display: block; overflow: clip; padding-bottom: 0.08em; }
+.mask > span { display: block; }
+.storyTitle { display: grid; gap: 18px; }
+.storyTitle > span { font: 800 clamp(44px, 5.6vw, 110px)/0.9 var(--lm-display); letter-spacing: -0.055em; text-transform: uppercase; }
+.storyTitle > em { font: 300 clamp(20px, 1.8vw, 30px)/1.3 var(--lm-light); font-style: normal; letter-spacing: -0.01em; color: rgba(238, 241, 247, 0.6); }
+.storyLead { font: 300 clamp(16px, 1.15vw, 18px)/1.75 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 48ch; }
+.moments { list-style: none; margin: 0; padding: 0; width: 100%; }
+.moment { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(238, 241, 247, 0.16); }
+.moment:last-child { border-bottom: 1px solid rgba(238, 241, 247, 0.16); }
+.momentYear { font: 800 18px/1 var(--lm-display); letter-spacing: -0.02em; color: var(--lm-accent); }
+.momentText { font: 400 15px/1.55 var(--lm-body); color: rgba(238, 241, 247, 0.86); }
+
+/* =====================================================================================
+   03 · What Sybrid does — four kinds of work scroll past one held photograph
+   ===================================================================================== */
+.services { position: relative; padding: 18vh var(--lm-gutter) 16vh; background: var(--lm-ink-2); border-top: 1px solid var(--lm-line); }
+.servicesHead { display: grid; gap: 28px; justify-items: start; margin-bottom: 10vh; }
+.servicesTitle { max-width: 21ch; font: 800 clamp(30px, 3.6vw, 68px)/0.98 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.pillars { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; }
+.pillars li { font: 500 12px/1.4 var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(238, 241, 247, 0.7); }
+.pillars li + li::before { content: "/"; margin: 0 0.9em; color: var(--lm-accent); }
+
+.capabilities { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
+/* the photograph holds still while the groups pass; it re-frames itself for each one (SybridMotion) */
+.capMedia { position: sticky; top: calc(var(--lm-header-h) + 3vh); height: calc(100vh - var(--lm-header-h) - 9vh); }
+.capFrame { position: relative; height: 100%; overflow: hidden; border-radius: 4px; background: var(--lm-ink);
+  box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.1), 0 80px 120px -70px rgba(0, 0, 0, 0.95); }
+.capFrame .photo { will-change: transform; }
+.capFrame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(3, 5, 11, 0.82) 0%, rgba(3, 5, 11, 0) 42%); }
+.capLabels { position: absolute; z-index: 2; left: 30px; right: 30px; bottom: 28px; list-style: none; margin: 0; padding: 0; display: grid; }
+.capLabels li { grid-area: 1 / 1; display: grid; gap: 10px; font: 800 clamp(20px, 2vw, 36px)/1 var(--lm-display); letter-spacing: -0.035em; text-transform: uppercase;
+  opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.8s var(--lm-ease); }
+.capLabels li span { font: 500 10px/1 var(--lm-mono); letter-spacing: 0.22em; color: var(--lm-accent); }
+.capLabels li[data-on] { opacity: 1; transform: none; transition-delay: 0.2s; }
+
+.groups { list-style: none; margin: 0; padding: 0; }
+.group { min-height: 64vh; display: grid; align-content: center; gap: 18px; padding: 6vh 0; border-top: 1px solid var(--lm-line); transition: opacity 0.6s var(--lm-ease); }
+.group:last-child { border-bottom: 1px solid var(--lm-line); }
+/* with motion: the group beside the photograph is lit, the rest wait (opacity only — nothing moves) */
+.groups[data-dim] .group:not([data-on]) { opacity: 0.28; }
+.groupNo { font: 500 11px/1 var(--lm-mono); letter-spacing: 0.16em; color: var(--lm-accent); }
+.groupName { font: 800 clamp(28px, 3vw, 56px)/0.95 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.groupText { font: 300 clamp(16px, 1.15vw, 18px)/1.65 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 40ch; }
+.groupItems { list-style: none; margin: 8px 0 0; padding: 0; max-width: 520px; }
+.groupItems li { padding: 12px 0; border-top: 1px solid rgba(238, 241, 247, 0.1); font: 400 15px/1.5 var(--lm-body); color: rgba(238, 241, 247, 0.86); }
+
+.servicesFoot { display: grid; gap: 4px; margin-top: 12vh; }
+.products { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.products a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1px solid var(--lm-line-strong); border-radius: 999px; font: 500 13px/1 var(--lm-body); letter-spacing: 0.02em; transition: border-color 0.4s, color 0.4s; }
+.products a span { transition: transform 0.5s var(--lm-ease); }
+.products a:hover, .products a:focus-visible { border-color: var(--lm-accent); color: var(--lm-accent); }
+.products a:hover span, .products a:focus-visible span { transform: translateX(4px); }
+
+/* =====================================================================================
+   04 · Global presence & vision — over the Earth at night
+   ===================================================================================== */
+.global { position: relative; isolation: isolate; overflow: clip; padding: 20vh var(--lm-gutter) 16vh; }
+.globalMedia { position: absolute; inset: -12% 0; z-index: -1; will-change: transform; }
+.globalMedia::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(3, 5, 11, 0.9) 0%, rgba(3, 5, 11, 0.2) 22%, rgba(3, 5, 11, 0.12) 50%, rgba(3, 5, 11, 0.72) 82%, rgba(3, 5, 11, 0.94) 100%); }
+.globalInner { display: grid; gap: 7vh; }
+.statements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 6vw; }
+.statement { display: grid; align-content: start; gap: 20px; }
+.statementLabel { display: inline-flex; align-items: center; gap: 14px; font: 500 11px/1 var(--lm-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--lm-accent); }
+.statementLabel::after { content: ""; width: 60px; height: 1px; background: currentColor; opacity: 0.6; }
+.statementText { font: 300 clamp(24px, 2.6vw, 48px)/1.2 var(--lm-light); letter-spacing: -0.02em; max-width: 22ch; }
+.values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3vw; }
+.values li { padding-top: 16px; border-top: 1px solid rgba(238, 241, 247, 0.26); font: 500 12px/1.5 var(--lm-mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(238, 241, 247, 0.86); }
+.board { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px 6vw; margin-top: 10vh; align-items: start; }
+.boardHead { display: grid; gap: 4px; }
+.boardRows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(238, 241, 247, 0.26); perspective: 900px; }
+.boardRow { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) 40px; align-items: baseline; gap: 6px 3vw; padding: 18px 0; border-bottom: 1px solid rgba(238, 241, 247, 0.16); transform-origin: 50% 0; }
+.country { font: 800 clamp(15px, 1.3vw, 22px)/1.1 var(--lm-display); letter-spacing: -0.02em; text-transform: uppercase; }
+.cities { font: 300 14px/1.55 var(--lm-light); color: rgba(238, 241, 247, 0.8); }
+.count { justify-self: end; font: 500 11px/1 var(--lm-mono); letter-spacing: 0.12em; color: var(--lm-accent); }
+
+/* =====================================================================================
+   05 · Close — the last frame opens out to full screen; one line, one way forward
+   ===================================================================================== */
+.closing { position: relative; height: 165vh; }
+.closeStage { position: sticky; top: 0; isolation: isolate; height: 100vh; height: 100svh; overflow: clip; display: grid; place-items: center; padding: var(--lm-header-h) var(--lm-gutter) 6vh; text-align: center; }
+.closeMedia { position: absolute; inset: 0; z-index: -1; will-change: clip-path; }
+.closeMedia::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 55%, rgba(3, 5, 11, 0.72) 0%, rgba(3, 5, 11, 0.42) 100%); }
+.closeMedia img { will-change: transform; }
+.closeCopy { display: grid; gap: 30px; justify-items: center; max-width: 1100px; }
+.closeTitle { font: 800 clamp(40px, 6.8vw, 124px)/0.92 var(--lm-display); letter-spacing: -0.05em; text-transform: uppercase; }
+.closeLine { display: block; overflow: clip; padding-bottom: 0.06em; }
+.closeLine > span { display: block; }
+.closeStatement { font: 300 clamp(17px, 1.4vw, 22px)/1.6 var(--lm-light); color: rgba(238, 241, 247, 0.9); max-width: 44ch; }
+
+/* ---------- Laptops ---------- */
+@media (max-width: 1280px) {
+  .heroTop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* short laptop screens: keep the title card inside one screen */
+@media (max-height: 760px) and (min-width: 901px) {
+  .hero { padding-top: calc(var(--lm-header-h) + 9vh); }
+  .heroTitle { font-size: clamp(84px, 15vw, 300px); }
+  .heroIntro { font-size: 14.5px; }
+  .storyTitle > span { font-size: clamp(40px, 4.6vw, 80px); }
+  .moment { padding: 13px 0; }
+}
+
+/* ---------- Tablets & phones ---------- */
+@media (max-width: 900px) {
+  .hero { padding-top: calc(var(--lm-header-h) + 10vh); }
+  .crumbs { top: -9vh; }
+  .heroTop { grid-template-columns: 1fr; }
+  .heroTitle { font-size: clamp(56px, 17.4vw, 200px); }
+  .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cue { display: none !important; }
+
+  .story { grid-template-columns: 1fr; padding: 14vh var(--lm-gutter) 12vh; gap: 48px; }
+  .plateFrame { width: min(100%, 460px); }
+  .moment { grid-template-columns: 72px minmax(0, 1fr); }
+
+  .services { padding: 14vh var(--lm-gutter) 12vh; }
+  .servicesHead { margin-bottom: 7vh; }
+  .capabilities { grid-template-columns: 1fr; gap: 20px; }
+  .capMedia { position: relative; top: auto; height: auto; aspect-ratio: 4 / 3; }
+  .capLabels { display: none; }
+  .group { min-height: 0; padding: 36px 0; }
+  .groups[data-dim] .group:not([data-on]) { opacity: 1; }
+
+  .global { padding: 14vh var(--lm-gutter) 12vh; }
+  .statements, .board { grid-template-columns: 1fr; }
+  .values { grid-template-columns: 1fr; gap: 14px; }
+  .boardRow { grid-template-columns: minmax(0, 1fr) 32px; grid-template-areas: "country count" "cities cities"; }
+  .country { grid-area: country; }
+  .cities { grid-area: cities; }
+  .count { grid-area: count; }
+
+  .closing { height: 140vh; }
+}
+@media (max-width: 600px) {
+  .eyebrow { gap: 10px 14px; }
+  .eyebrow > span + span::before { margin-right: 14px; }
+  .logo { flex-basis: 100%; }
+  .heroHeadline { font-size: 22px; }
+  .reel { gap: 14px 20px; }
+  .reel dd { font-size: 13px; }
+  .capMedia { aspect-ratio: 4 / 5; }
+  .closeTitle { font-size: clamp(36px, 11vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar { display: none; }
+  .heroMedia img, .cue span::after { animation: none; }
+  .closing { height: auto; }
+  .closeStage { position: relative; }
+}

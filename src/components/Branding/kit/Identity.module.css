@@ -168,5 +168,5 @@
 .sign .in { display: grid; place-items: center; }
 .sign .wordmark { font-size: 12cqw; }
 
-.caption { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1.2 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+.caption { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1.2 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.68; }
 .caption::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }

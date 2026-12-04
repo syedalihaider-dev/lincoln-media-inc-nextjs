@@ -37,7 +37,7 @@ export const SERVICES = [
       ["Python Development", s("python-development")],
       ["AngularJS Development", s("angularjs-development")],
       ["Website Maintenance Services", s("website-maintenance-services")],
-      ["WhatsApp Integration", s("whatsapp-business-integration")],
+      ["WhatsApp Integration", s("whatsapp-web-integration")],
     ],
   },
   {

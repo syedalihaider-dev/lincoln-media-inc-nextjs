@@ -11,7 +11,7 @@
 .art { width: 86%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
 .k_letter, .k_label { width: 52%; }
 .sibs { margin-top: clamp(60px, 10vh, 110px); padding-top: 22px; border-top: 1px solid rgba(23, 21, 15, 0.16); }
-.sibs > p { margin: 0 0 18px; font: 500 12px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(23, 21, 15, 0.55); }
+.sibs > p { margin: 0 0 18px; font: 500 12px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(23, 21, 15, 0.7); }
 .sibs ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 2vw; margin: 0; padding: 0; list-style: none; }
 .sibs a { display: grid; gap: 6px; padding: 16px 0; border-top: 2px solid transparent; transition: border-color 0.4s; }
 .sibs a:hover { border-color: var(--b2); }

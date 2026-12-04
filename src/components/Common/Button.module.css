@@ -19,7 +19,6 @@
   color: var(--fg);
   background: var(--bg);
   cursor: pointer;
-  will-change: transform;
   transition: color 0.5s var(--lm-ease), box-shadow 0.6s var(--lm-ease);
 }
 .noIcon { padding-right: 26px; }

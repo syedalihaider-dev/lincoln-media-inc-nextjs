@@ -84,7 +84,7 @@ export default function AppShowcase({ data }) {
       </div>
 
       {/* phones: a swipeable row */}
-      <ol className={styles.row} aria-label="App walkthrough">
+      <ol className={styles.row} aria-label="App walkthrough" tabIndex={0}>
         {data.steps.map((s) => (
           <li key={s.name} className={styles.card}>
             <div className={styles.cardPhone} aria-hidden="true"><Device depth={8}><Screen><AppScreen kind={s.screen} accent={ACCENT} /></Screen></Device></div>

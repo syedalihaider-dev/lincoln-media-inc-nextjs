@@ -2,7 +2,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { UiPanel, useOnScreen } from "@/components/Common/SceneKit";
+import { UiPanel, useOnScreen, sceneLoop, SoftwarePacer, useSceneGate } from "@/components/Common/SceneKit";
 
 const GAP = 0.62;
 const damp = THREE.MathUtils.damp;
@@ -68,13 +68,15 @@ function Rig({ progress }) {
 export default function StackScene({ steps, progress, active, small }) {
   const wrap = useRef(null);
   const on = useOnScreen(wrap, "100px");
+  const gate = useSceneGate(); // (software WebGL: after the first input)
   return (
     <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
-      <Canvas frameloop={on ? "always" : "never"} dpr={small ? [1, 1.25] : [1, 1.75]} camera={{ fov: 34, position: [-4.7, 4.6, 6.8] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+      {gate && <Canvas frameloop={sceneLoop(on)} dpr={small ? [1, 1.25] : [1, 1.75]} camera={{ fov: 34, position: [-4.7, 4.6, 6.8] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <Rig progress={progress} />
         {steps.map((s, i) => <Layer key={s.name} i={i} n={steps.length} step={s} progress={progress} active={active} />)}
         <Posts progress={progress} n={steps.length} w={4} h={4 * 0.62} />
-      </Canvas>
+        <SoftwarePacer />
+      </Canvas>}
     </div>
   );
 }

@@ -13,6 +13,8 @@
 .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .col a, .col address { font: 400 14px/1.5 var(--lm-text); font-style: normal; color: var(--lm-mute); transition: color 0.3s; }
 .col a:hover { color: var(--lm-accent); }
+/* a 24px+ touch target around each list link without changing the list's spacing (padding, cancelled by margin) */
+.col li > a { display: inline-block; padding: 3px 0; margin: -3px 0; }
 .contact { gap: 14px !important; }
 .contact a, .contact address { display: grid; gap: 2px; color: var(--lm-paper); }
 .contact span { font: 500 10px/1.4 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lm-mute); }
@@ -27,7 +29,7 @@
   padding-bottom: 0.06em;
 }
 .word em { font-style: normal; color: var(--lm-accent); }
-.ch { display: inline-block; will-change: transform; }
+.ch { display: inline-block; } /* promoted only while GSAP moves it */
 
 .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; padding-top: 22px; border-top: 1px solid var(--lm-line); font: 500 11px var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lm-mute); }
 .base a { color: var(--lm-paper); }

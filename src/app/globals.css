@@ -125,7 +125,8 @@ body[data-page="home"].in-site .cursor { mix-blend-mode: difference; border-colo
 
 /* Masked lines produced by SplitText (RevealText) */
 .lm-line-mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.lm-line { will-change: transform; }
+/* (no permanent will-change: GSAP promotes each line only while it moves; a standing hint kept one
+   compositor layer per line on every page) */
 
 .lm-sr-only {
   position: absolute;

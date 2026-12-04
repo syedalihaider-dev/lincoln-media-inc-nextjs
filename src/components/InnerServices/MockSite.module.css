@@ -13,7 +13,7 @@
 }
 .chrome { flex: none; display: flex; align-items: center; gap: 1.2cqw; height: max(18px, 4.2cqw); padding: 0 2cqw; background: #e3e7ee; border-bottom: 1px solid rgba(10, 16, 28, 0.08); }
 .chrome i { width: max(5px, 1.1cqw); height: max(5px, 1.1cqw); border-radius: 50%; background: rgba(10, 16, 28, 0.2); }
-.chrome span { margin-left: 1.5cqw; padding: 0.4cqw 2cqw; border-radius: 2cqw; background: #fff; font: 500 max(7px, 1.5cqw) var(--lm-mono); color: rgba(10, 16, 28, 0.55); }
+.chrome span { margin-left: 1.5cqw; padding: 0.4cqw 2cqw; border-radius: 2cqw; background: #fff; font: 500 max(7px, 1.5cqw) var(--lm-mono); color: rgba(10, 16, 28, 0.64); }
 
 .page { flex: 1; display: flex; flex-direction: column; gap: 3cqw; padding: 2.4cqw 4cqw 4cqw; overflow: hidden; }
 .nav { display: flex; align-items: center; justify-content: space-between; }
@@ -25,7 +25,7 @@
 
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; align-items: center; }
 .heroText { display: grid; gap: 1.6cqw; justify-items: start; }
-.eyebrow { font: 600 1.3cqw var(--lm-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #1fa89a; }
+.eyebrow { font: 600 1.3cqw var(--lm-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #0e7a6f; }
 .h1 { font: 800 5cqw/0.95 var(--lm-display); letter-spacing: -0.05em; text-transform: uppercase; }
 .p { max-width: 30ch; font: 400 1.6cqw/1.5 var(--lm-body); color: rgba(10, 16, 28, 0.6); }
 .btn { padding: 1.1cqw 2.4cqw; border-radius: 4cqw; font: 600 1.5cqw var(--lm-body); color: #fff; background: #0a101c; }

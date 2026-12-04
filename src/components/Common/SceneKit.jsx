@@ -1,11 +1,54 @@
 "use client";
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { drawPanel } from "@/lib/uiCanvas";
+import { isSoftwareGL } from "@/lib/softwareGl";
 
 /* Shared parts for the services' 3D scenes: interface panels, a travelling grid floor, drifting dust,
    and a hook that stops a canvas from rendering while it is off screen. */
+
+/**
+ * A scene's <Canvas frameloop>: paused while off screen; on screen it runs every frame — except on
+ * software WebGL (no GPU), where it draws on demand, paced by <SoftwarePacer /> inside the canvas.
+ */
+export const sceneLoop = (on) => (!on ? "never" : isSoftwareGL() ? "demand" : "always");
+
+const INTERACTION = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"];
+/**
+ * Whether a scene may create its <Canvas> yet: at once on a real GPU. On software WebGL, creating the
+ * context, compiling its shaders and drawing the first frame blocks the main thread for ~0.4 s, so the
+ * scene waits for the visitor's first input (a mouse move is enough) — the page loads and answers
+ * first, then the scene arrives and plays its entrance. (The intro engine, public/app.js, does the same.)
+ */
+export function useSceneGate() {
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && !isSoftwareGL());
+  useEffect(() => {
+    if (open) return;
+    const go = () => setOpen(true);
+    INTERACTION.forEach((e) => addEventListener(e, go, { once: true, passive: true }));
+    return () => INTERACTION.forEach((e) => removeEventListener(e, go));
+  }, [open]);
+  return open;
+}
+
+/**
+ * Inside a scene's <Canvas>. Does nothing on a real GPU. On software WebGL each frame is drawn by the
+ * CPU, so the scene runs at a gentler rate (`fps`) and at most 0.75× pixel density, keeping scrolling
+ * responsive; it still pauses whenever it leaves the screen (frameloop "never", see sceneLoop).
+ */
+export function SoftwarePacer({ fps = 20 }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const setDpr = useThree((s) => s.setDpr);
+  useEffect(() => {
+    if (!isSoftwareGL()) return;
+    setDpr(0.75);
+    invalidate();
+    const timer = setInterval(invalidate, 1000 / fps);
+    return () => clearInterval(timer);
+  }, [invalidate, setDpr, fps]);
+  return null;
+}
 
 /** true while `ref` is on screen — pass to <Canvas frameloop={visible ? "always" : "never"}> */
 export function useOnScreen(ref, margin = "0px") {

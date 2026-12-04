@@ -25,6 +25,10 @@ export const SITE = {
 export const SOCIAL = siteConfig.social;
 export const CHAT = siteConfig.chat;
 
+// The studio's share card (src/app/opengraph-image.js). A page that sets its own `openGraph` replaces the
+// layout's, which drops the card — such pages without a photograph of their own list this one.
+export const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.name} — a New York digital studio` };
+
 // In-page anchors stay "#…" so the homepage scrolls smoothly; other pages are full page loads.
 // Contact is the page itself (opens at the top); only "start a project"-type CTAs carry #contact-form.
 export const NAV = [

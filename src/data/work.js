@@ -8,6 +8,9 @@ import crypto from "@public/images/work/cryptosouk.jpg";
 import polly from "@public/images/work/polly.jpg";
 import bagel from "@public/images/work/the-bagel-shak.jpg";
 import upmatch from "@public/images/work/upmatch.jpg";
+import leadIntelligence from "@public/images/canvas-digital/work/lead-intelligence.webp";
+import reelmind from "@public/images/canvas-digital/work/reelmind.webp";
+import voxbook from "@public/images/canvas-digital/work/vokbook-ai.webp";
 import { SYBRID_LAUNCHES } from "./sybrid";
 
 export const CASE_STUDIES = [
@@ -19,6 +22,17 @@ export const CASE_STUDIES = [
   { slug: "polly", name: "Polly", sector: "SaaS", year: 2023, services: "Product Design · Front-end", brief: "Turning a dense analytics product into a dashboard teams actually enjoy opening.", image: polly, alt: "Analytics dashboard open on a laptop" },
   { slug: "upmatch", name: "Upmatch", sector: "Recruitment", year: 2023, services: "Web Platform · SEO · PPC", brief: "A hiring platform that matches people to roles — and recruiters to their sanity.", image: upmatch, alt: "A team meeting around laptops" },
   { slug: "aureum", name: "Aureum", sector: "Fine Jewellery", year: 2023, services: "Shopify Plus · Art Direction · Email", brief: "Quiet luxury, loud results. A Shopify Plus flagship for handcrafted fine jewellery.", image: aureum, alt: "A diamond ring resting on black velvet" },
+];
+
+// The homepage film strip (Home/WorkShowcase): the three Canvas Digital products, shown after the studio's
+// introduction. Screenshots are the products' own interfaces (public/images/canvas-digital/*.png, web
+// copies in ./work), shown whole. Names are spelled as each product's own interface spells them; copy
+// describes only what those interfaces show. No detail pages yet, so these are not links.
+
+export const CANVAS_WORK = [
+  { slug: "lead-intelligence", name: "Lead Intelligence", kind: "AI lead discovery", brief: "Searches public posts for people asking for development, marketing or automation help — then checks whether each one is a real buyer before it reaches the team.", features: "Discover · Prospects · Watch list · Signals", image: leadIntelligence, alt: "Lead Intelligence: the Discover screen, listing public requests with an AI check on each lead" },
+  { slug: "reelmind", name: "Reelmind", kind: "Content automation", brief: "One workspace for social content: what's published, what's scheduled and what needs attention, with publishing activity across every connected platform.", features: "Dashboard · Insights · Calendar · Competitors", image: reelmind, alt: "Reelmind: the content dashboard with publishing activity and content status charts" },
+  { slug: "voxbook-ai", name: "VoxBook AI", kind: "AI narration", brief: "Your books, read in the voice you choose. A voice studio for previewing narrators and tuning how every book is read.", features: "Library · Voice studio · Recordings · Bookmarks", image: voxbook, alt: "VoxBook AI: the Voice Studio, previewing a narrator and browsing English voices" },
 ];
 
 // Every launch links to its own page on this site, never to Sybrid's external site

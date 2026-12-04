@@ -5,7 +5,7 @@
 
 .halves { display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 0 var(--lm-gutter); font: 700 clamp(26px, 6.4vw, 72px)/1.1 var(--lm-display); text-transform: uppercase; letter-spacing: -0.02em; }
 .half { display: block; will-change: transform; }
-.h1 { color: var(--lm-accent-deep); }
+.h1 { color: #1c998c; }
 
 .window { position: relative; margin: 40px 0 0; aspect-ratio: 1; overflow: hidden; }
 .img { position: absolute; inset: 0; transform-origin: 30% 38%; will-change: transform; }
@@ -17,7 +17,7 @@
   background: linear-gradient(90deg, rgba(3, 5, 11, 0.88) 0%, rgba(3, 5, 11, 0.55) 45%, rgba(3, 5, 11, 0.05) 80%);
 }
 
-.copy { position: relative; padding: 36px var(--lm-gutter) 0; --k: var(--lm-accent-deep); }
+.copy { position: relative; padding: 36px var(--lm-gutter) 0; --k: #16796f; }
 .copy a { --fg: currentColor; }
 .title { margin: 14px 0 0; font-size: clamp(48px, 14vw, 200px); }
 .title > span { display: inline-block; }

@@ -3,7 +3,7 @@ import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import { useOnScreen } from "@/components/Common/SceneKit";
+import { useOnScreen, sceneLoop, SoftwarePacer, useSceneGate } from "@/components/Common/SceneKit";
 
 const N = 9; // slices
 const W = 5.1, H = 3.4; // the photograph's 3:2 plane, in world units
@@ -77,13 +77,15 @@ function Slices({ src, progress }) {
 export default function AssemblyScene({ src, progress }) {
   const wrap = useRef(null);
   const on = useOnScreen(wrap, "120px");
+  const gate = useSceneGate(); // (software WebGL: after the first input)
   return (
     <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
-      <Canvas frameloop={on ? "always" : "never"} dpr={[1, 1.75]} camera={{ fov: 36, position: [0, 0, 7.4] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+      {gate && <Canvas frameloop={sceneLoop(on)} dpr={[1, 1.75]} camera={{ fov: 36, position: [0, 0, 7.4] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <Suspense fallback={null}>
           <Slices src={src} progress={progress} />
         </Suspense>
-      </Canvas>
+        <SoftwarePacer />
+      </Canvas>}
     </div>
   );
 }

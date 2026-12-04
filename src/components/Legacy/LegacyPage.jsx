@@ -32,7 +32,12 @@ const tidyFooter = (html) => html.replace(OLD_OVERVIEW, NEW_OVERVIEW).replace(/\
 const CHAT_CTA = buttonHTML({ label: "Discuss your project", variant: "outline", extra: "magnetic", chat: true });
 const withChatCta = (html) => html.replace(/(<section class="p-cta"[\s\S]*?<div class="hero-ctas">[\s\S]*?<a class="btn btn-red[^"]*" href="[^"]*">[\s\S]*?<\/a>)/, `$1 ${CHAT_CTA}`);
 
-const render = (html) => withSiteContact(toContactForm(tidyFooter(html)));
+// Older service slugs that now only redirect (next.config.mjs): link straight to the live URL
+const toLiveSlugs = (html) => html
+  .replaceAll('href="/services/conversion-rate-optimization"', 'href="/services/conversation-rate-optimization"')
+  .replaceAll('href="/services/whatsapp-business-integration"', 'href="/services/whatsapp-web-integration"');
+
+const render = (html) => withSiteContact(toContactForm(toLiveSlugs(tidyFooter(html))));
 
 export default function LegacyPage({ route }) {
   const p = getPage(route);

@@ -36,7 +36,7 @@ export default function Showcase({ data, ui }) {
   return (
     <section ref={ref} className={styles.show} aria-labelledby="screens-title">
       <Head kicker={data.kicker} title={data.title} id="screens-title" className={styles.head} />
-      <ol className={styles.track} data-track>
+      <ol className={styles.track} data-track tabIndex={0} aria-label="App screens">
         {data.items.map((it) => (
           <li key={it.caption} className={styles.frame}>
             <div className={styles.stage} aria-hidden="true">
