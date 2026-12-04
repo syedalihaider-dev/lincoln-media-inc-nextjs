@@ -8,9 +8,10 @@
 //
 // Who uses it:
 //  · Common/Chat/ZendeskChat (root layout) loads the snippet once with next/script and calls
-//    markChatReady() / markChatFailed(); it also turns every [data-chat] element on any page — React,
-//    server-rendered or legacy HTML — into a chat button (data-chat="open" | "toggle").
-//  · Common/Chat/ChatButton renders those buttons; Common/Chat/Chat ("Let's talk") calls openChat().
+//    markChatReady() / markChatFailed(); it also turns every [data-chat] or .chat element on any page —
+//    React, server-rendered or legacy HTML — into a chat button (data-chat="open" | "toggle").
+//  · Common/Chat/Chat is the site's single launcher (Zendesk's own stays hidden) and shows the
+//    "unavailable" notice when Zendesk refuses to show its window.
 //
 // Calls made before the widget is ready wait for it (the request also triggers the load), so a click
 // never needs the script to be there already.
@@ -26,7 +27,7 @@ export const CHAT_LOAD_EVENT = "lm:chat-load";
 /**
  * Dispatched (cancelable) when a requested chat window couldn't be shown: the script was blocked or
  * timed out, or Zendesk took its window away again by itself (its account offline or not accepting
- * this domain). The "Let's talk" panel handles it by offering the other channels.
+ * this domain). The launcher (Common/Chat/Chat) handles it with a notice giving phone and email.
  */
 export const CHAT_UNAVAILABLE_EVENT = "lm:chat-unavailable";
 
@@ -37,7 +38,6 @@ let requested = false;
 let settle;
 const readiness = new Promise((resolve) => { settle = resolve; });
 let wired = false;
-let restoreHidden = false; // Zendesk was keeping its launcher hidden before we opened the window
 let closedAt = 0;
 let watchTimer = 0;
 
@@ -72,10 +72,11 @@ function wire(zE) {
   if (wired) return;
   wired = true;
   try {
+    // Zendesk's own launcher stays hidden: the site has one launcher of its own (Common/Chat/Chat)
+    zE("webWidget", "hide");
     zE("webWidget:on", "close", () => {
       closedAt = Date.now();
-      // Put Zendesk back how it was: if it was hiding its launcher, hide it again
-      if (restoreHidden) { restoreHidden = false; zE("webWidget", "hide"); }
+      zE("webWidget", "hide"); // back to just the site's launcher
     });
     // Unread messages (the legacy behaviour, supported by this widget as chat:unreadMessages): when an
     // agent writes while the window is closed, show it.
@@ -110,7 +111,7 @@ function watch(openedAt) {
   clearInterval(watchTimer);
   watchTimer = setInterval(() => {
     if (closedAt > openedAt || Date.now() - openedAt > WATCH_FOR) return clearInterval(watchTimer);
-    if (zEGet("display") === "hidden") { clearInterval(watchTimer); restoreHidden = false; unavailable("hidden"); }
+    if (zEGet("display") === "hidden") { clearInterval(watchTimer); unavailable("hidden"); }
   }, 1000);
 }
 
@@ -126,9 +127,7 @@ const isOpen = () => {
 export async function openChat({ quiet = false } = {}) {
   const zE = await api();
   if (!zE) { if (!quiet) unavailable(); return false; }
-  if (isOpen()) return true;
-  const d = zEGet("display");
-  restoreHidden = !d || d === "hidden";
+  if (isOpen()) return true; // already open: never a second window
   try {
     zE("webWidget", "show");
     zE("webWidget", "open");

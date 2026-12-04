@@ -39,7 +39,7 @@ export const siteConfig = {
 
   // Live chat: the official Zendesk snippet (Classic Web Widget), loaded once site-wide by
   // Common/Chat/ZendeskChat; every Live Chat button goes through src/lib/chat.js
-  chat: { provider: "zendesk", key: "4338bf84-3cf8-46ef-9cd1-996399dc7b9d" },
+  chat: { provider: "zendesk", key: "bca3920d-7406-4c5f-94f5-3cf6da3d94f0" },
 
   // Where every "Get started" / "Start your project" CTA goes: the existing inquiry form on /contact-us
   routes: { contactForm: "/contact-us#contact-form" },

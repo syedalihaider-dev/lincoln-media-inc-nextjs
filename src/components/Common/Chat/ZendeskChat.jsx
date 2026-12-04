@@ -14,11 +14,13 @@ import {
 const TRIGGERS = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
 const AFTER_LOAD = 1500;
 
-// Zendesk's own launcher sits just above the site's "Let's talk" button instead of on top of it, and
-// wears the brand's ink and cyan. Read by the snippet when it boots, so it is set before the script loads.
+const CHAT_TRIGGER = "[data-chat], .chat";
+
+// The brand's ink and cyan for the Zendesk window. Zendesk's own launcher is never shown (lib/chat hides
+// it as soon as the widget is ready): the site's single launcher is Common/Chat/Chat. Read by the snippet
+// when it boots, so it is set before the script loads.
 const SETTINGS = {
   webWidget: {
-    offset: { horizontal: "0px", vertical: "70px", mobile: { horizontal: "0px", vertical: "66px" } },
     color: { theme: "#03050b", launcher: "#36e4d0", launcherText: "#03050b" },
   },
 };
@@ -26,8 +28,8 @@ const SETTINGS = {
 /**
  * Zendesk live chat for the whole site. Mounted once, in the root layout, so it survives client-side
  * navigation: the snippet (id "ze-snippet", the id Zendesk expects) is added by next/script a single
- * time and never re-injected. Also makes every [data-chat] element on any page a chat button — that is
- * how server components and the legacy HTML pages open the chat without becoming client components.
+ * time and never re-injected. Also makes every [data-chat] or .chat element on any page a chat button —
+ * one delegated listener, so elements rendered later (server components, legacy HTML) work unwired.
  */
 export default function ZendeskChat() {
   const [load, setLoad] = useState(false);
@@ -58,11 +60,12 @@ export default function ZendeskChat() {
 
     autoOpenChat();
 
-    // One delegated listener for every chat button on the site
+    // One delegated listener for every chat button on the site: [data-chat] ("open" | "toggle") or .chat
     const onClick = (e) => {
-      const el = e.target.closest?.("[data-chat]");
+      const el = e.target.closest?.(CHAT_TRIGGER);
       if (!el || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
+      // only when the element would otherwise navigate or submit
+      if (el.closest("a[href]") || (el.type === "submit" && el.form)) e.preventDefault();
       el.setAttribute("aria-busy", "true");
       (el.dataset.chat === "toggle" ? toggleChat() : openChat()).finally(() => el.removeAttribute("aria-busy"));
     };
