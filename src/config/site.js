@@ -6,7 +6,9 @@
 
 export const siteConfig = {
   name: "The Lincoln Media",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://thelincolnmedia.com").replace(/\/$/, ""),
+  // The canonical production domain (apex, https, no trailing slash): canonicals, Open Graph, sitemap,
+  // robots.txt and structured data are all built from it
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://lincolnmediainc.com").replace(/\/$/, ""),
   established: 2012,
 
   contact: {
@@ -41,12 +43,6 @@ export const siteConfig = {
 
   // Where every "Get started" / "Start your project" CTA goes: the existing inquiry form on /contact-us
   routes: { contactForm: "/contact-us#contact-form" },
-
-  seo: {
-    // Development / staging phase: the whole site is NOINDEX + NOFOLLOW (meta robots, X-Robots-Tag
-    // header and robots.txt all read this). Flip to true at launch.
-    indexing: false,
-  },
 };
 
 /** "+13325871198" → "+1-332-587-1198" (North American numbers; anything else is returned as given) */
@@ -62,10 +58,8 @@ export const phoneHref = `tel:${siteConfig.contact.phone}`;
 export const mailHref = (subject) => `mailto:${siteConfig.contact.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 export const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`;
 
-/** Next.js metadata `robots` for every page — follows siteConfig.seo.indexing */
-export const ROBOTS = siteConfig.seo.indexing
-  ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
-  : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } };
+/** Next.js metadata `robots` for every public page: indexable, links followed (the site is live) */
+export const ROBOTS = { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } };
 
 /** schema.org PostalAddress for structured data */
 export const POSTAL_ADDRESS = {

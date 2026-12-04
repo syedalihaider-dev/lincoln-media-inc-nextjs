@@ -92,7 +92,14 @@ async function api() {
   return ok && typeof window.zE === "function" ? window.zE : null;
 }
 
-function unavailable() {
+// Development only: why the window didn't show (visitors only ever see the fallback panel)
+const DIAGNOSE = {
+  script: "the snippet did not load (blocked by the network, an extension or a CSP) or timed out",
+  api: "the snippet loaded but its zE API threw on open",
+  hidden: "Zendesk accepted the open request and then hid its own window. For this Classic Web Widget + Chat key that is the chat server refusing the visitor — its websocket (widget-mediator.zopim.com) answers registration_error cause \"banned\" (403) for a banned visitor/IP, or the Chat account is disabled. Fix in Zendesk Admin / Chat dashboard, not here.",
+};
+function unavailable(reason = "script") {
+  if (process.env.NODE_ENV !== "production") console.info(`[chat] live chat unavailable: ${DIAGNOSE[reason]}`);
   const e = new CustomEvent(CHAT_UNAVAILABLE_EVENT, { cancelable: true });
   window.dispatchEvent(e);
   if (!e.defaultPrevented) console.warn("[chat] Zendesk live chat is unavailable right now.");
@@ -103,7 +110,7 @@ function watch(openedAt) {
   clearInterval(watchTimer);
   watchTimer = setInterval(() => {
     if (closedAt > openedAt || Date.now() - openedAt > WATCH_FOR) return clearInterval(watchTimer);
-    if (zEGet("display") === "hidden") { clearInterval(watchTimer); restoreHidden = false; unavailable(); }
+    if (zEGet("display") === "hidden") { clearInterval(watchTimer); restoreHidden = false; unavailable("hidden"); }
   }, 1000);
 }
 
@@ -125,7 +132,7 @@ export async function openChat({ quiet = false } = {}) {
   try {
     zE("webWidget", "show");
     zE("webWidget", "open");
-  } catch { if (!quiet) unavailable(); return false; }
+  } catch { if (!quiet) unavailable("api"); return false; }
   if (!quiet) watch(Date.now());
   return true;
 }

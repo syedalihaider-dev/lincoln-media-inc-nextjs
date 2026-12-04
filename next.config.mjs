@@ -1,12 +1,8 @@
-import { siteConfig } from "./src/config/site.js";
-
-// Response headers every route gets: basic hardening, plus X-Robots-Tag while the site is in its
-// NOINDEX + NOFOLLOW phase (siteConfig.seo.indexing) — this also covers files and API responses.
+// Response headers every route gets: basic hardening. (No X-Robots-Tag: the site is indexable.)
 const SITE_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  ...(siteConfig.seo.indexing ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
 ];
 
 /** @type {import('next').NextConfig} */

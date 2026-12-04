@@ -16,7 +16,7 @@ export const metadata = {
   title: SITE.title,
   description: SITE.description,
   applicationName: SITE.name,
-  // NOINDEX + NOFOLLOW site-wide while siteConfig.seo.indexing is false (src/config/site.js)
+  // indexable, links followed (ROBOTS, src/config/site.js)
   robots: ROBOTS,
   openGraph: { type: "website", siteName: SITE.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },
