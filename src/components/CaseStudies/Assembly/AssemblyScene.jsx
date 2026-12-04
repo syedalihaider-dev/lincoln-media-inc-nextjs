@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { useOnScreen, sceneLoop, SoftwarePacer, useSceneGate } from "@/components/Common/SceneKit";
 
 const N = 9; // slices
-const W = 5.1, H = 3.4; // the photograph's 3:2 plane, in world units
+const W = 5.1; // the image plane's width in world units; its height follows the image's own ratio
 // where each slice starts: [dx, dy, dz, rotY] — a scattered, noisy market that settles
 const SCATTER = [
   [-0.9, 0.7, -2.6, 0.5], [-0.4, -0.9, 1.6, -0.35], [-0.2, 1.1, -1.2, 0.4], [0.1, -0.5, 2.3, -0.6], [0, 0.9, -2.9, 0.3],
@@ -15,7 +15,8 @@ const SCATTER = [
 const damp = THREE.MathUtils.damp;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-function Slices({ src, progress }) {
+function Slices({ src, progress, aspect }) {
+  const H = W / aspect;
   const tex = useTexture(src);
   useMemo(() => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; }, [tex]);
   const { viewport } = useThree();
@@ -25,7 +26,7 @@ function Slices({ src, progress }) {
     const uv = g.attributes.uv;
     for (let k = 0; k < uv.count; k++) uv.setX(k, (i + uv.getX(k)) / N);
     return g;
-  }), []);
+  }), [H]);
   const edges = useMemo(() => new THREE.EdgesGeometry(geos[0]), [geos]);
   const group = useRef();
   const meshes = useRef([]);
@@ -74,7 +75,7 @@ function Slices({ src, progress }) {
  * each — a noisy market. Scrolling (`progress`, a ref written by the section's ScrollTrigger)
  * pulls them into one calm, legible image: the brief, made visible. No React renders while scrolling.
  */
-export default function AssemblyScene({ src, progress }) {
+export default function AssemblyScene({ src, progress, aspect = 1.5 }) {
   const wrap = useRef(null);
   const on = useOnScreen(wrap, "120px");
   const gate = useSceneGate(); // (software WebGL: after the first input)
@@ -82,7 +83,7 @@ export default function AssemblyScene({ src, progress }) {
     <div ref={wrap} style={{ position: "absolute", inset: 0 }}>
       {gate && <Canvas frameloop={sceneLoop(on)} dpr={[1, 1.75]} camera={{ fov: 36, position: [0, 0, 7.4] }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
         <Suspense fallback={null}>
-          <Slices src={src} progress={progress} />
+          <Slices src={src} progress={progress} aspect={aspect} />
         </Suspense>
         <SoftwarePacer />
       </Canvas>}

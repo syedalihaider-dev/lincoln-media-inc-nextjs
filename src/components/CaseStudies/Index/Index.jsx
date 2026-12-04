@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useScene, MOTION } from "@/components/ServicePage/scene";
-import { CS_PAGE, ROOMS, LAUNCHES } from "@/data/case-studies";
+import { CS_PAGE, ROOMS, LAUNCHES, STUDIO } from "@/data/case-studies";
 import c from "../common.module.css";
 import s from "./Index.module.css";
 
@@ -24,10 +24,11 @@ const Letters = ({ text }) => {
 };
 
 /**
- * The collection — every room on one wall, as a typographic index. On a mouse, the photograph of
+ * The collection — every room on one wall, as a typographic index. On a mouse, the screenshot of
  * whichever name you point at follows the cursor, swapping with a short wipe; the name rolls its
- * letters and slides forward while the others step back. Keyboard focus shows the same preview.
- * Below: Sybrid's product launches, each linking to its page under /launches.
+ * letters and slides forward while the others step back. Canvas Digital's projects have no pages of
+ * their own, so their rows are not links; below them, Sybrid's product launches each link to their
+ * page under /launches (keyboard focus on those shows the same preview).
  * Touch screens: each row carries its own thumbnail.
  */
 export default function Index() {
@@ -45,7 +46,7 @@ export default function Index() {
     return () => io.disconnect();
   }, []);
   const items = [
-    ...ROOMS.map((r) => ({ key: r.slug, name: r.name, a: r.sector, b: r.year, c: r.services, href: r.href, image: r.image, alt: r.alt, launch: false })),
+    ...ROOMS.map((r) => ({ key: r.slug, name: r.name, a: r.kind, b: STUDIO, c: r.features, href: null, image: r.image, alt: r.alt, launch: false })),
     ...LAUNCHES.map((l) => ({ key: l.name, name: l.name, a: l.kind, b: "Sybrid", c: l.tags, href: l.href, image: l.image, alt: `${l.name} — ${l.kind}`, launch: true })),
   ];
 
@@ -78,26 +79,30 @@ export default function Index() {
   };
   const focusAt = (e) => { const r = e.currentTarget.getBoundingClientRect(); return { x: r.left + r.width * 0.68, y: r.top + r.height / 2 }; };
 
-  const rows = (list) => list.map((it) => (
-    <li key={it.key} className={s.row} data-row>
-      <a
-        href={it.href}
-        className={s.link}
-                onPointerEnter={(e) => e.pointerType === "mouse" && show(it.key)}
-        onFocus={(e) => show(it.key, focusAt(e))}
-        onBlur={() => show(null)}
-      >
+  const rows = (list) => list.map((it) => {
+    const inner = (
+      <>
         {/* what the link opens, for screen readers (its visible text stays its accessible name) */}
-        <span className="lm-sr-only">{it.launch ? "View the Sybrid launch: " : "View the case study: "}</span>
+        {it.href && <span className="lm-sr-only">View the Sybrid launch: </span>}
         <span className={s.thumb} aria-hidden="true"><Image src={it.image} alt="" fill sizes="96px" /></span>
         <span className={`${c.name} ${s.name}`}><span className={s.nameIn} data-name><Letters text={it.name} /></span></span>
         <span className={s.meta}><span>{it.a}</span><span>{it.b}</span></span>
         <span className={s.services}>{it.c}</span>
-        <span className={s.arrow} aria-hidden="true">→</span>
-      </a>
+        <span className={s.arrow} aria-hidden="true">{it.href ? "→" : ""}</span>
+      </>
+    );
+    const hover = { onPointerEnter: (e) => e.pointerType === "mouse" && show(it.key) };
+    return (
+    <li key={it.key} className={s.row} data-row>
+      {it.href ? (
+        <a href={it.href} className={s.link} {...hover} onFocus={(e) => show(it.key, focusAt(e))} onBlur={() => show(null)}>{inner}</a>
+      ) : (
+        <div className={`${s.link} ${s.still}`} {...hover}>{inner}</div>
+      )}
       <i className={s.rule} data-rule aria-hidden="true" />
     </li>
-  ));
+    );
+  });
 
   return (
     <section ref={ref} id="collection" className={s.index} aria-labelledby="collection-title" data-room-stop>

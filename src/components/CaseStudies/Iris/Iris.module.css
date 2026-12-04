@@ -19,7 +19,8 @@
 
 .copy { position: relative; padding: 36px var(--lm-gutter) 0; --k: #16796f; }
 .copy a { --fg: currentColor; }
-.title { margin: 14px 0 0; font-size: clamp(48px, 14vw, 200px); }
+/* on narrow screens the longest word (--word letters) still fits between the gutters */
+.title { margin: 14px 0 0; font-size: clamp(36px, min(14vw, (100vw - 2 * var(--lm-gutter)) * 1.18 / var(--word, 6)), 200px); }
 .title > span { display: inline-block; }
 .services { margin-top: 14px; font: 500 clamp(16px, 1.3vw, 19px)/1.5 var(--lm-text); }
 .facts { margin: 30px 0 24px; max-width: 560px; --rule: var(--lm-line-dark); }

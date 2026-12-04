@@ -1,66 +1,77 @@
-// /case-studies — the exhibition of the studio's real case studies (src/data/work.js, pages at /work/<slug>).
-// Facts are only what those pages state: client, sector, year, services and the one-line brief.
-// No challenge / approach / results copy exists for any project, so none is shown or invented.
-// The photographs are sector photography (see work.js), described as what they show.
-import { CASE_STUDIES, LAUNCHES } from "@/data/work";
-import belgravia from "@public/images/work/belgravia-london.jpg";
+// /case-studies — the exhibition of Canvas Digital's five projects (src/data/work.js → CANVAS_WORK), the
+// same five the homepage film strip shows. Facts are only what each project's own interface shows: its
+// name, what kind of product it is, what is on its screens. No results, clients or dates exist for any
+// of them, so none are shown or invented. There are no detail pages, so the projects are not links.
+// Imagery is the projects' own screenshots (public/images/canvas-digital); Sybrid's launches stay in
+// the collection index, linking to their pages under /launches.
+import { CANVAS_WORK, LAUNCHES } from "@/data/work";
+import leadIntelligence from "@public/images/canvas-digital/work/lead-intelligence.webp";
 
 export const CS_PATH = "/case-studies";
 
-const by = Object.fromEntries(CASE_STUDIES.map((c) => [c.slug, { ...c, href: `/work/${c.slug}` }]));
+const by = Object.fromEntries(CANVAS_WORK.map((c) => [c.slug, c]));
 
-// Exhibition order — each room has its own technique (see components/CaseStudies)
-export const ROOM_ORDER = ["belgravia-london", "betterhomes", "cryptosouk", "the-bagel-shak", "aureum", "polly", "bike-store", "upmatch"];
+// Which project each room shows — each room has its own technique (see components/CaseStudies),
+// matched to its screenshot: Lead Intelligence opens out of the hero, Branding & Media (whose screenshot
+// carries its own giant wordmark, so no text is ever set over it) is walked as a corridor of framed
+// details, Reelmind's dashboard assembles from slices, VoxBook's dark studio lives inside its lettering,
+// and Tracking CRM is seen through the iris before the cut to the index.
+export const ROOM = {
+  overture: "lead-intelligence",
+  gallery: "branding-and-media",
+  assembly: "reelmind",
+  lettering: "voxbook-ai",
+  iris: "tracking-crm",
+};
+export const ROOM_ORDER = Object.values(ROOM);
 export const ROOMS = ROOM_ORDER.map((slug) => by[slug]);
 export const room = (slug) => by[slug];
 
+export const STUDIO = "Canvas Digital";
+
 export const CS_PAGE = {
   seo: {
-    title: "Case Studies — Selected Work | The Lincoln Media",
+    title: "Case Studies — Canvas Digital Projects | The Lincoln Media",
     description:
-      "Selected case studies from The Lincoln Media, a New York digital studio: luxury real estate, property platforms, fintech, food & beverage, retail e-commerce, SaaS, recruitment and fine jewellery — web design, development, branding, Shopify Plus and SEO.",
-    image: belgravia,
-    imageAlt: "Aerial view of London and the Thames at dusk — Belgravia London case study",
+      "Five projects by Canvas Digital: Lead Intelligence, Reelmind, VoxBook AI, Tracking CRM and Branding & Media — AI lead discovery, content automation, AI narration, a business CRM and an agency website.",
+    image: leadIntelligence,
+    imageAlt: "Lead Intelligence's Discover screen — a Canvas Digital project",
   },
   hero: {
-    kicker: "Case studies · Selected work",
+    kicker: "Case studies · Canvas Digital",
     // the studio's own line for its work (homepage, Selected work chapter)
     lines: ["Built to perform.", "Designed to be felt."],
-    intro: "Eight brands across property, fintech, retail, SaaS, food, recruitment and fine jewellery. Each one gets its own room.",
+    intro: "Five projects by Canvas Digital — AI products for leads, content and reading, a CRM and an agency website. Each one gets its own room.",
     cue: "Scroll to enter",
   },
-  // where each photograph sits in the opening collage: x/y = centre in % of the stage, w = width in vw,
-  // r = aspect ratio, d = depth (0 far … 1 near); m = mobile placement [x, y, w] or null (hidden on phones)
+  // where each screenshot sits in the opening collage: x/y = centre in % of the stage, w = width in vw,
+  // r = frame aspect ratio (the screenshots are ~2:1; narrower frames show a detail of the interface,
+  // cropped at `pos`), d = depth (0 far … 1 near); m = mobile placement [x, y, w] or null (hidden on phones)
   collage: [
-    { slug: "upmatch", x: 36, y: 15, w: 12, r: 4 / 3, d: 0.35, m: [27, 20, 40] },
-    { slug: "the-bagel-shak", x: 80, y: 22, w: 15, r: 1, d: 0.8, m: [77, 15, 32] },
-    { slug: "aureum", x: 12, y: 27, w: 13, r: 3 / 4, d: 0.9, m: [56, 52, 28] },
-    { slug: "betterhomes", x: 9, y: 76, w: 14, r: 4 / 3, d: 0.55, m: [22, 76, 38] },
-    { slug: "cryptosouk", x: 29, y: 84, w: 15, r: 3 / 2, d: 0.75, m: null },
-    { slug: "bike-store", x: 66, y: 86, w: 14, r: 4 / 3, d: 0.45, m: [79, 84, 36] },
-    { slug: "polly", x: 89, y: 64, w: 15, r: 4 / 3, d: 0.65, m: null },
+    { slug: "reelmind", x: 36, y: 15, w: 16, r: 2.05, d: 0.4, m: [28, 18, 46] },
+    { slug: "branding-and-media", x: 80, y: 20, w: 17, r: 2, d: 0.8, m: [74, 12, 40] },
+    { slug: "tracking-crm", x: 72, y: 47, w: 8, r: 3 / 4, d: 0.9, pos: "60% 70%", m: [58, 50, 26] },
+    { slug: "voxbook-ai", x: 90, y: 44, w: 11, r: 4 / 3, d: 0.65, pos: "28% 22%", m: null },
+    { slug: "voxbook-ai", x: 13, y: 62, w: 17, r: 2.05, d: 0.55, m: [24, 78, 44] },
+    { slug: "branding-and-media", x: 36, y: 89, w: 9, r: 1, d: 0.7, pos: "86% 16%", m: null },
+    { slug: "tracking-crm", x: 66, y: 86, w: 17, r: 2.24, d: 0.45, m: [78, 86, 40] },
   ],
   gallery: {
-    // detail crops of the photograph: object-position + zoom
+    // the brief, split for the corridor: the lead panel, then the statement that fills word by word
+    lead: "The website of a global integrated marketing and communication agency.",
+    statement: "A cinematic, type-led homepage for a studio that turns people and businesses into impactful brands.",
+    // detail crops of the screenshot — it is mostly its own wordmark, so these are typographic details:
+    // object-position + zoom
     crops: [
-      { pos: "56% 38%", zoom: 1.9, alt: "Detail: the lit upper-floor windows behind the gum tree's trunk" },
-      { pos: "70% 66%", zoom: 1.7, alt: "Detail: the glazed terrace and dining room glowing at dusk" },
+      { pos: "47% 50%", zoom: 1.3, alt: "Detail: the orange ampersand at the centre of the homepage's wordmark" },
+      { pos: "100% 50%", zoom: 1.2, alt: "Detail: film stills behind the lettering, top right of the homepage" },
     ],
-    verbs: ["Search.", "Compare.", "Book."],
+    // three sections from the site's own navigation
+    verbs: ["Growth.", "Media.", "Editorial."],
   },
-  bagel: { lines: ["A loud, hungry brand", "and an ordering flow", "that gets bagels", "into hands faster."] },
-  aureum: {
-    words: ["Quiet luxury,", "loud results."],
-    video: { src: "/videos/ecommerce/bracelet.mp4", mobileSrc: "/videos/ecommerce/bracelet-mobile.mp4", poster: "/videos/ecommerce/bracelet-poster.jpg" },
-  },
-  polly: { halves: ["Turning a dense analytics product", "into a dashboard teams actually enjoy opening."] },
-  bike: {
-    words: ["Performance", "machines"],
-    details: [
-      { pos: "14% 70%", zoom: 2.1, alt: "Detail: the deep-section carbon front wheel" },
-      { pos: "44% 74%", zoom: 2.6, alt: "Detail: the chainring and crank of the road bike" },
-    ],
-  },
+  // the words of Reelmind's brief that light up once the dashboard is whole
+  assembly: { lit: "what needs attention," },
+  iris: { halves: ["Revenue, clients, invoices and teams —", "one admin dashboard for the whole operation."] },
   index: {
     kicker: "The full collection",
     title: "Every room, at a glance",
@@ -69,7 +80,7 @@ export const CS_PAGE = {
   finale: {
     kicker: "Start a project",
     title: "Yours could be next.",
-    text: "Eight brands, eight different problems. Tell us about yours.",
+    text: "Five projects, five different problems. Tell us about yours.",
     primary: { label: "Start a project", href: "/contact-us#contact-form" },
     secondary: { label: "Get your AI build plan", href: "/" },
     video: { src: "/videos/nyc-night.mp4", mobileSrc: "/videos/nyc-night-mobile.mp4", poster: "/videos/nyc-night-poster.jpg" },

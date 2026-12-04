@@ -64,8 +64,10 @@
     linear-gradient(180deg, rgba(3, 5, 11, 0.5) 0%, transparent 30%, transparent 45%, rgba(3, 5, 11, 0.92) 100%),
     linear-gradient(90deg, rgba(3, 5, 11, 0.55), transparent 60%);
 }
+.haze { display: none; position: absolute; inset: 0; background: rgba(3, 5, 11, 0.66); }
 .roomCopy { position: relative; padding: 32px var(--lm-gutter) 72px; display: grid; gap: 30px; }
-.roomTitle { margin: 16px 0 0; font-size: clamp(40px, 11vw, 148px); }
+/* on narrow screens the longest word (--word letters, ~0.83em each) still fits between the gutters */
+.roomTitle { margin: 16px 0 0; font-size: clamp(30px, min(11vw, (100vw - 2 * var(--lm-gutter)) * 1.18 / var(--word, 8)), 148px); }
 .roomBrief { margin-top: 20px; max-width: 40ch; font: 400 clamp(16px, 1.35vw, 20px)/1.6 var(--lm-text); color: rgba(238, 241, 247, 0.86); }
 .roomLink { margin-top: 26px; }
 .facts { --rule: rgba(238, 241, 247, 0.28); }
@@ -87,6 +89,7 @@
 
 /* ——— The pinned exhibition ——— */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .haze { display: block; }
   .stage { display: block; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
   .collage { position: absolute; inset: 0; height: auto; margin: 0; }
   .drift { will-change: transform; }

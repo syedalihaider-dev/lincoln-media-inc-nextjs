@@ -3,22 +3,22 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useScene, PIN, SMALL } from "@/components/ServicePage/scene";
-import { CS_PAGE, room as roomOf } from "@/data/case-studies";
-import { Kicker, Facts, ProjectLink } from "../parts";
+import { CS_PAGE, ROOM, room as roomOf } from "@/data/case-studies";
+import { Kicker, Facts, wordFit } from "../parts";
 import c from "../common.module.css";
 import s from "./Iris.module.css";
 
 /**
- * Room VI — Polly. A paper room with a peephole: the brief is set above and below a small round
+ * Room V — Tracking CRM. A paper room with a peephole: the brief is set above and below a small round
  * window onto the dashboard. Scrolling opens the iris until the paper is gone, the brief's halves
- * part, the name spreads into place from tight tracking — then the camera pushes into the laptop
+ * part, the name spreads into place from tight tracking — then the camera pushes into the dashboard's
  * screen and the room dips to black, a film cut into the next room.
- * Phones: the iris opens as the photograph scrolls through, without the hold.
+ * Phones: the iris opens as the screenshot scrolls through, without the hold.
  */
 export default function Iris() {
   const ref = useRef(null);
-  const r = roomOf("polly");
-  const halves = CS_PAGE.polly.halves;
+  const r = roomOf(ROOM.iris);
+  const halves = CS_PAGE.iris.halves;
 
   useScene(ref, (mm, root) => {
     const q = gsap.utils.selector(root);
@@ -46,7 +46,7 @@ export default function Iris() {
   });
 
   return (
-    <section ref={ref} id="room-polly" className={s.iris} aria-labelledby="room-polly-title" data-room-anchor="polly" data-room-offset="1.15">
+    <section ref={ref} id={`room-${r.slug}`} className={s.iris} aria-labelledby={`room-${r.slug}-title`} data-room-anchor={r.slug} data-room-offset="1.15">
       <div className={s.stage} data-stage>
         <p className={s.halves}>
           <span className={`${s.half} ${s.h0}`} data-half="0">{halves[0]}</span>
@@ -55,17 +55,16 @@ export default function Iris() {
 
         <figure className={s.window} data-iris>
           <div className={s.img} data-iris-img>
-            <Image src={r.image} alt={`${r.alt} — Polly, SaaS case study`} fill sizes="100vw" />
+            <Image src={r.image} alt={r.alt} fill sizes="100vw" />
           </div>
           <span className={s.veil} data-veil aria-hidden="true" />
         </figure>
 
         <div className={s.copy} data-copy>
           <div data-kick><Kicker room={r} /></div>
-          <h2 id="room-polly-title" className={`${c.name} ${s.title}`}><span data-track>{r.name}</span></h2>
-          <p className={s.services}>{r.services}</p>
+          <h2 id={`room-${r.slug}-title`} className={`${c.name} ${s.title}`} style={wordFit(r.name)}><span data-track>{r.name}</span></h2>
+          <p className={s.services}>{r.features}</p>
           <Facts room={r} item="data-fact" className={s.facts} />
-          <div data-fact><ProjectLink room={r} /></div>
         </div>
         <span className={s.cut} data-cut aria-hidden="true" />
       </div>

@@ -78,7 +78,7 @@ function wire(zE) {
       if (restoreHidden) { restoreHidden = false; zE("webWidget", "hide"); }
     });
     // Unread messages (the legacy behaviour, supported by this widget as chat:unreadMessages): when an
-    // agent writes while the window is closed, show it. Never opened just because someone visits.
+    // agent writes while the window is closed, show it.
     zE("webWidget:on", "chat:unreadMessages", (count) => {
       if (count > 0) openChat({ quiet: true });
     });
@@ -128,6 +128,39 @@ export async function openChat({ quiet = false } = {}) {
   } catch { if (!quiet) unavailable(); return false; }
   if (!quiet) watch(Date.now());
   return true;
+}
+
+const AUTO_KEY = "lm-chat-auto-opened";
+
+// Resolves once the visitor is on the site itself: on the homepage the guided intro keeps
+// <body class="locked"> until they enter (public/app.js unlockSite); every other page is entered at once.
+export function siteEntered() {
+  return new Promise((resolve) => {
+    const body = document.body;
+    if (!body.classList.contains("locked")) return resolve();
+    const mo = new MutationObserver(() => { if (!body.classList.contains("locked")) { mo.disconnect(); resolve(); } });
+    mo.observe(body, { attributes: true, attributeFilter: ["class"] });
+  });
+}
+
+/**
+ * Opens the chat window by itself once per browsing session: on the visitor's first entry, after the
+ * widget is ready and (on the homepage) after the intro. Later pages of the same session don't reopen
+ * it, so a window the visitor closed stays closed. Quiet: if Zendesk can't show its window, nothing else
+ * pops up in its place.
+ */
+export async function autoOpenChat() {
+  if (!CHAT_ENABLED || typeof window === "undefined") return;
+  try { if (sessionStorage.getItem(AUTO_KEY)) return; } catch { return; } // no storage: never auto-open repeatedly
+  await siteEntered();
+  // Wait for the widget without hurrying it: ZendeskChat loads it at idle time or on first interaction
+  if (!(await readiness) || typeof window.zE !== "function") return;
+  try {
+    if (sessionStorage.getItem(AUTO_KEY)) return;
+    sessionStorage.setItem(AUTO_KEY, String(Date.now()));
+  } catch { return; }
+  if (closedAt) return; // closed by the visitor while it was loading
+  openChat({ quiet: true });
 }
 
 /** Opens the chat window, or closes it when it is already open. */

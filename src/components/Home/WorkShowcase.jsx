@@ -119,7 +119,7 @@ export default function WorkShowcase() {
             <span className={`${styles.bigLine} ${styles.bigRight}`} data-big="b"><span><em>Designed to be felt.</em></span></span>
           </h2>
           <p className={styles.introNote}>
-            <span>({pad(total)})</span> Products by Canvas Digital — AI for leads, content and reading.
+            <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM and an agency website.
           </p>
         </div>
       </div>
@@ -140,18 +140,18 @@ export default function WorkShowcase() {
               </h3>
               <span className={styles.brandRule} data-brand-rule aria-hidden="true" />
               <p className={styles.brandLead} data-brand-copy>
-                Canvas Digital is the creative and digital studio behind every project in this reel — three AI products for finding leads, running content and reading books aloud.
+                Canvas Digital is the creative and digital studio behind every project in this reel — AI products for finding leads, running content and reading books aloud, a CRM for running the business, and a website for a global agency.
               </p>
               <p className={styles.brandNote} data-brand-copy>
                 Strategy, design and engineering under one roof, so each product is built around its own problem rather than a template.
               </p>
               <div className={styles.brandActs} data-brand-act>
                 <Button href="#work-first" icon="right" onClick={explore}>Explore the work</Button>
-                <span className={styles.brandCount}><b>{pad(total)}</b> products</span>
+                <span className={styles.brandCount}><b>{pad(total)}</b> projects</span>
               </div>
             </div>
           </div>
-          {/* the three products — shown, not linked (no detail pages yet) */}
+          {/* the five projects — shown, not linked (no detail pages) */}
           {CANVAS_WORK.map((c, i) => (
             <article key={c.slug} id={i ? undefined : "work-first"} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-labelledby={`work-${c.slug}`}>
               {/* the full interface at its own proportions (contain): nothing on the screen is cut off */}
@@ -171,7 +171,7 @@ export default function WorkShowcase() {
             </article>
           ))}
           <div className={styles.outro}>
-            <p className={styles.outroText}>Three products, three different problems. <em>Yours could be next.</em></p>
+            <p className={styles.outroText}>Five projects, five different problems. <em>Yours could be next.</em></p>
             {/* the next step for a new brief, and the full portfolio for anyone still looking */}
             <div className={styles.outroActs}>
               <StartButton>Start a project</StartButton>

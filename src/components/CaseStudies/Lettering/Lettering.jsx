@@ -3,21 +3,26 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useScene, PIN, SMALL } from "@/components/ServicePage/scene";
-import { room as roomOf } from "@/data/case-studies";
-import { Kicker, Facts, ProjectLink } from "../parts";
+import { CS_PAGE, ROOM, room as roomOf } from "@/data/case-studies";
+import { Kicker, Facts } from "../parts";
 import c from "../common.module.css";
 import s from "./Lettering.module.css";
 
 /**
- * Room VIII — Upmatch. The name is the window: the team photograph lives inside the letters. Scroll
- * and you fly into the stem of the U until the letter is the whole screen and the photograph takes
+ * Room IV — VoxBook AI. The name is the window: the dark voice studio lives inside the letters. Scroll
+ * and you fly into the stem of the first letter until it is the whole screen and the screenshot takes
  * over; then the brief turns over word by word, like cards being matched.
  * Phones: the lettered name breathes as it passes and the words turn over as they arrive.
  */
 export default function Lettering() {
   const ref = useRef(null);
-  const r = roomOf("upmatch");
-  const bg = { backgroundImage: `url(${r.image.src})` };
+  const r = roomOf(ROOM.lettering);
+  // A long name is set on two lines (its last word below); the letters size themselves so the longest
+  // line fits the screen (CSS --len)
+  const parts = r.name.split(" ");
+  const lines = r.name.length > 10 && parts.length > 1 ? [parts.slice(0, -1).join(" "), parts.at(-1)] : [r.name];
+  const crop = CS_PAGE.lettering || {};
+  const bg = { backgroundImage: `url(${r.image.src})`, "--len": Math.max(7, ...lines.map((l) => l.length)), "--bg-size": crop.size, "--bg-pos": crop.pos };
 
   useScene(ref, (mm, root) => {
     const q = gsap.utils.selector(root);
@@ -53,23 +58,23 @@ export default function Lettering() {
   });
 
   return (
-    <section ref={ref} id="room-upmatch" className={s.lettering} aria-labelledby="room-upmatch-title" data-room-anchor="upmatch" data-room-offset="1.25">
+    <section ref={ref} id={`room-${r.slug}`} className={s.lettering} aria-labelledby={`room-${r.slug}-title`} data-room-anchor={r.slug} data-room-offset="1.25">
       <div className={s.stage} data-stage>
         <div className={s.mark}>
-          <p className={s.intro} data-intro aria-hidden="true">{r.sector} · {r.services}</p>
+          <p className={s.intro} data-intro aria-hidden="true">{r.kind} · {r.features}</p>
           <p className={`${c.name} ${s.word}`} data-word-mark style={bg} aria-hidden="true">
-            <span data-u>{r.name[0]}</span>{r.name.slice(1)}
+            <span data-u>{lines[0][0]}</span>{lines[0].slice(1)}{lines[1] && <><br />{lines[1]}</>}
           </p>
         </div>
 
-        <figure className={s.full} data-full>
-          <Image src={r.image} alt={`${r.alt} — Upmatch, recruitment platform case study`} fill sizes="100vw" />
+        <figure className={s.full} data-full style={{ "--full-pos": crop.fullPos, "--full-zoom": crop.fullZoom }}>
+          <Image src={r.image} alt={r.alt} fill sizes="100vw" />
           <span className={s.veil} data-veil aria-hidden="true" />
         </figure>
 
         <div className={s.copy}>
           <div data-kick><Kicker room={r} /></div>
-          <h2 id="room-upmatch-title" className={`${c.name} ${s.title}`}><span data-title>{r.name}</span></h2>
+          <h2 id={`room-${r.slug}-title`} className={`${c.name} ${s.title}`}><span data-title>{r.name}</span></h2>
           <p className={s.brief} data-brief>
             <span className={c.sr}>{r.brief}</span>
             <span aria-hidden="true">
@@ -77,7 +82,6 @@ export default function Lettering() {
             </span>
           </p>
           <Facts room={r} item="data-fact" className={s.facts} />
-          <div data-fact><ProjectLink room={r} /></div>
         </div>
       </div>
     </section>

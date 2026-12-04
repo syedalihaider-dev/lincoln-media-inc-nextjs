@@ -2,31 +2,28 @@ import dynamic from "next/dynamic";
 import PageShell from "@/components/Common/PageShell";
 import ScrollSync from "@/components/Common/ScrollSync";
 import { SITE } from "@/data/site";
-import { CS_PAGE, CS_PATH, ROOMS } from "@/data/case-studies";
+import { CS_PAGE, CS_PATH, ROOMS, STUDIO } from "@/data/case-studies";
 import Overture from "./Overture/Overture";
 import { ROBOTS } from "@/config/site";
 
 const Gallery = dynamic(() => import("./Gallery/Gallery"));
 const Assembly = dynamic(() => import("./Assembly/Assembly"));
-const Split = dynamic(() => import("./Split/Split"));
-const Reel = dynamic(() => import("./Reel/Reel"));
 const Iris = dynamic(() => import("./Iris/Iris"));
-const Layers = dynamic(() => import("./Layers/Layers"));
 const Lettering = dynamic(() => import("./Lettering/Lettering"));
 const Index = dynamic(() => import("./Index/Index"));
 const Finale = dynamic(() => import("./Finale/Finale"));
 const WallLabel = dynamic(() => import("./WallLabel/WallLabel"));
 
 /**
- * /case-studies — the studio's work as an exhibition in eight rooms. Every room is one real case
- * study (src/data/work.js → /work/<slug>) with its own technique, so no two scrolls feel alike:
- *   opening collage → plate opens into Belgravia London (pinned) · BetterHomes, a horizontal
- *   corridor (pinned) · CryptoSouk, slices assembling in WebGL (pinned) · The Bagel Shak, a split
- *   screen that bakes and swaps (pinned) · Aureum, film in a capsule that opens (pinned) · Polly,
- *   an iris on paper and a cut to black (pinned) · Bike Store, free-scrolling parallax layers ·
- *   Upmatch, a fly-through of lettering (pinned) · the collection index with a cursor preview ·
- *   the final frame. A wall label moves between rooms.
- * All project text is real HTML (headings, wall-label <dl>s, links to each case study).
+ * /case-studies — Canvas Digital's five projects as an exhibition in five rooms (src/data/case-studies.js
+ * says which project each room shows), each with its own technique, so no two scrolls feel alike:
+ *   opening collage of the projects' screens → plate opens into Lead Intelligence (pinned) ·
+ *   Branding & Media, a horizontal corridor (pinned) · Reelmind, slices assembling in WebGL (pinned) ·
+ *   VoxBook AI, a fly-through of lettering (pinned) · Tracking CRM, an iris on paper and a cut
+ *   to black (pinned) · the collection index with a cursor preview (and Sybrid's launches) · the
+ *   final frame. A wall label moves between rooms.
+ * All project text is real HTML (headings, wall-label <dl>s). The projects have no detail pages, so
+ * they are not links.
  */
 export default function CaseStudiesPage() {
   return (
@@ -35,11 +32,8 @@ export default function CaseStudiesPage() {
         <Overture />
         <Gallery />
         <Assembly />
-        <Split />
-        <Reel />
-        <Iris />
-        <Layers />
         <Lettering />
+        <Iris />
         <Index />
         <Finale />
         <WallLabel />
@@ -66,6 +60,7 @@ export function caseStudiesMetadata() {
 function jsonLd() {
   const url = `${SITE.url}${CS_PATH}`;
   const org = { "@type": "Organization", name: SITE.name, url: SITE.url };
+  const studio = { "@type": "Organization", name: STUDIO };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -80,8 +75,7 @@ function jsonLd() {
           itemListElement: ROOMS.map((r, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `${SITE.url}${r.href}`,
-            item: { "@type": "CreativeWork", name: r.name, description: r.brief, about: r.sector, dateCreated: String(r.year), keywords: r.services.replace(/ · /g, ", "), url: `${SITE.url}${r.href}`, creator: org },
+            item: { "@type": "CreativeWork", name: r.name, description: r.brief, genre: r.kind, image: `${SITE.url}${r.image.src}`, keywords: r.features.replace(/ · /g, ", "), creator: studio },
           })),
         },
       },

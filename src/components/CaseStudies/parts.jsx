@@ -1,4 +1,4 @@
-import Button from "@/components/Common/Button";
+import { STUDIO } from "@/data/case-studies";
 import c from "./common.module.css";
 
 /** Heading text split into characters for scroll reveals; screen readers get the plain text once. */
@@ -29,18 +29,21 @@ export function Words({ text, attr = "data-word" }) {
   );
 }
 
-/** Sector · year line above a project name */
+/** For titles that size to their longest word on narrow screens (CSS --word) */
+export const wordFit = (name) => ({ "--word": Math.max(...name.split(" ").map((w) => w.length)) });
+
+/** Kind · studio line above a project name */
 export const Kicker = ({ room, className = "", ...rest }) => (
-  <p className={`${c.kicker} ${className}`} {...rest}>{room.sector}<i aria-hidden="true">·</i>{room.year}</p>
+  <p className={`${c.kicker} ${className}`} {...rest}>{room.kind}<i aria-hidden="true">·</i>{STUDIO}</p>
 );
 
-/** The project's facts — the museum wall label. Only what the case study states. */
+/** The project's facts — the museum wall label. Only what the project's own screens show. */
 export function Facts({ room, className = "", item }) {
-  const rows = [["Client", room.name], ["Sector", room.sector], ["Year", room.year], ["Services", room.services]];
+  const rows = [["Project", room.name], ["Type", room.kind], ["Studio", STUDIO], ["Inside", room.features]];
   return (
     <dl className={`${c.facts} ${className}`}>
       {rows.map(([k, v]) => (
-        <div key={k} className={k === "Services" ? c.wide : undefined} {...(item ? { [item]: "" } : {})}>
+        <div key={k} className={k === "Inside" ? c.wide : undefined} {...(item ? { [item]: "" } : {})}>
           <dt>{k}</dt>
           <dd>{v}</dd>
         </div>
@@ -49,7 +52,3 @@ export function Facts({ room, className = "", item }) {
   );
 }
 
-/** Link to the project's own case-study page */
-export const ProjectLink = ({ room, variant = "text", ...rest }) => (
-  <Button href={room.href} variant={variant} size="sm" aria-label={`View the case study: ${room.name}`} {...rest}>View the case study</Button>
-);

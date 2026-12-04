@@ -3,22 +3,25 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useScene, PIN, SMALL } from "@/components/ServicePage/scene";
-import { CS_PAGE, room as roomOf } from "@/data/case-studies";
-import { Kicker, Facts, ProjectLink } from "../parts";
+import { CS_PAGE, ROOM, room as roomOf } from "@/data/case-studies";
+import { Kicker, Facts } from "../parts";
 import c from "../common.module.css";
 import s from "./Gallery.module.css";
 
 /**
- * Room II — BetterHomes. A pinned horizontal gallery walked like a corridor: the name, the house at
- * dusk wiped onto the wall, the brief filling word by word, two detail studies cut from the same
- * photograph, then the brief's three verbs. Each frame wipes in from its leading edge while the
+ * Room II — Branding & Media. A pinned horizontal gallery walked like a corridor: the name, the
+ * homepage wiped onto the wall, the brief filling word by word, two detail studies cut from the same
+ * screenshot's film stills, then three sections of the site's own navigation. Each frame wipes in from its leading edge while the
  * photograph inside slides against the walk. Phones: the same panels, stacked, wiping in vertically.
  */
 export default function Gallery() {
   const ref = useRef(null);
-  const r = roomOf("betterhomes");
+  const r = roomOf(ROOM.gallery);
   const g = CS_PAGE.gallery;
-  const [lead, rest] = splitBrief(r.brief);
+  const { lead, statement: rest } = g;
+  // a long name is set on two lines (its last word below), so it stays on the lead panel
+  const words = r.name.split(" ");
+  const lines = r.name.length > 12 && words.length > 1 ? [words.slice(0, -1).join(" "), words.at(-1)] : [r.name];
 
   useScene(ref, (mm, root) => {
     const q = gsap.utils.selector(root);
@@ -57,18 +60,18 @@ export default function Gallery() {
   });
 
   return (
-    <section ref={ref} id="room-betterhomes" className={s.gallery} aria-labelledby="room-betterhomes-title" data-room-anchor="betterhomes" data-room-offset="0">
+    <section ref={ref} id={`room-${r.slug}`} className={s.gallery} aria-labelledby={`room-${r.slug}-title`} data-room-anchor={r.slug} data-room-offset="0">
       <div className={s.pin} data-pin>
         <div className={s.track} data-track>
           <div className={`${s.panel} ${s.lead}`}>
             <Kicker room={r} />
-            <h2 id="room-betterhomes-title" className={`${c.name} ${s.title}`}><span data-lead-title>{r.name}</span></h2>
+            <h2 id={`room-${r.slug}-title`} className={`${c.name} ${s.title}`}><span data-lead-title>{lines.map((l, i) => <span key={l} className={s.titleLine}>{i > 0 && " "}{l}</span>)}</span></h2>
             <p className={s.lede}>{lead}</p>
           </div>
 
-          <figure className={`${s.panel} ${s.wide}`} data-wipe>
+          <figure className={`${s.panel} ${s.wide}`} data-wipe style={{ "--ar": (r.image.width / r.image.height).toFixed(3) }}>
             <div className={s.par} data-par data-zoom="1">
-              <Image src={r.image} alt={`${r.alt} — BetterHomes, property platform case study`} fill sizes="(max-width: 900px) 100vw, 64vw" />
+              <Image src={r.image} alt={r.alt} fill sizes="(max-width: 900px) 100vw, 64vw" />
             </div>
           </figure>
 
@@ -77,7 +80,6 @@ export default function Gallery() {
               {rest.split(" ").map((w, i) => <span key={i} data-fill>{w} </span>)}
             </p>
             <Facts room={r} className={s.facts} />
-            <ProjectLink room={r} />
           </div>
 
           {g.crops.map((cr, i) => (
@@ -97,10 +99,4 @@ export default function Gallery() {
     </section>
   );
 }
-
-// "Search, compare and book viewings in seconds. A property platform rebuilt around speed."
-const splitBrief = (b) => {
-  const i = b.indexOf(". ");
-  return i < 0 ? [b, ""] : [b.slice(0, i + 1), b.slice(i + 2)];
-};
 

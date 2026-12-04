@@ -5,8 +5,8 @@ import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useMediaQuery } from "@/lib/motion";
 import { useScene, PIN, SMALL } from "@/components/ServicePage/scene";
-import { room as roomOf } from "@/data/case-studies";
-import { Kicker, Facts, ProjectLink } from "../parts";
+import { CS_PAGE, ROOM, room as roomOf } from "@/data/case-studies";
+import { Kicker, Facts } from "../parts";
 import c from "../common.module.css";
 import s from "./Assembly.module.css";
 
@@ -14,18 +14,23 @@ const AssemblyScene = dynamic(() => import("./AssemblyScene"), { ssr: false });
 const SLICES = 9;
 
 /**
- * Room III — CryptoSouk. The one room in 3D, because the brief asks for it: "complex markets feel
- * calm, legible and trustworthy". The chart photograph arrives in nine scattered slices (WebGL,
- * desktop) and settles into one image as you scroll; a ghost of the name slides behind it, the
- * real name comes forward through depth, and the brief's last words light up once it is whole.
+ * Room III — Reelmind. The one room in 3D: a dashboard that gathers scattered content into one view.
+ * The screenshot arrives in nine scattered slices (WebGL, desktop) and settles into one image as you
+ * scroll; a ghost of the name slides behind it, the real name comes forward through depth, and the
+ * brief's key words (CS_PAGE.assembly.lit) light up once it is whole.
  * Phones and tablets get the same assembly in CSS slices; reduced motion shows the finished image.
  */
 export default function Assembly() {
   const ref = useRef(null);
   const progress = useRef(0);
-  const r = roomOf("cryptosouk");
+  const r = roomOf(ROOM.assembly);
   const desktop = useMediaQuery(PIN);
-  const [head, calm] = r.brief.split(" feel ");
+  const aspect = r.image.width / r.image.height;
+  // the brief around the words that light up
+  const lit = CS_PAGE.assembly.lit;
+  const at = r.brief.indexOf(lit);
+  const [head, calm, tail] = at < 0 ? [r.brief, "", ""] : [r.brief.slice(0, at), lit, r.brief.slice(at + lit.length)];
+  const words = (text, k, props = {}) => text.trim() ? text.trim().split(" ").map((w, i) => <span key={k + i} className={c.wmask}><span data-word {...props}>{w}</span></span>) : null;
 
   useScene(ref, (mm, root) => {
     const q = gsap.utils.selector(root);
@@ -43,8 +48,7 @@ export default function Assembly() {
         .fromTo(q("[data-kick]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.12 }, 0.3)
         .fromTo(q("[data-word]"), { yPercent: 110 }, { yPercent: 0, stagger: 0.012, duration: 0.12 }, 0.38)
         .to(q("[data-calm]"), { color: "#36e4d0", duration: 0.1 }, 0.72)
-        .fromTo(q("[data-fact]"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.12 }, 0.74)
-        .fromTo(q("[data-link]"), { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.86);
+        .fromTo(q("[data-fact]"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.12 }, 0.74);
     });
 
     mm.add(SMALL, () => {
@@ -61,15 +65,15 @@ export default function Assembly() {
   });
 
   return (
-    <section ref={ref} id="room-cryptosouk" className={s.assembly} aria-labelledby="room-cryptosouk-title" data-room-anchor="cryptosouk" data-room-offset="0.9">
+    <section ref={ref} id={`room-${r.slug}`} className={s.assembly} aria-labelledby={`room-${r.slug}-title`} data-room-anchor={r.slug} data-room-offset="0.9">
       <div className={s.stage} data-stage>
         <p className={`${c.name} ${s.ghost}`} aria-hidden="true"><span data-ghost>{r.name}</span></p>
 
         <div className={s.visual}>
           {desktop ? (
-            <AssemblyScene src={r.image.src} progress={progress} />
+            <AssemblyScene src={r.image.src} progress={progress} aspect={aspect} />
           ) : (
-            <div className={s.css} data-css role="img" aria-label={`${r.alt} — CryptoSouk, fintech case study`}>
+            <div className={s.css} data-css role="img" aria-label={r.alt} style={{ aspectRatio: aspect.toFixed(3) }}>
               {Array.from({ length: SLICES }, (_, i) => (
                 <span key={i} className={s.slice} data-slice style={{ "--i": i, "--n": SLICES }}>
                   <Image src={r.image} alt="" fill sizes="100vw" style={{ objectPosition: `${(i / (SLICES - 1)) * 100}% 50%` }} />
@@ -78,21 +82,21 @@ export default function Assembly() {
             </div>
           )}
           {/* crawlable, and the image for anyone without WebGL */}
-          {desktop && <span className={c.sr}>{`${r.alt} — CryptoSouk, fintech case study`}</span>}
+          {desktop && <span className={c.sr}>{r.alt}</span>}
         </div>
 
         <div className={s.copy}>
           <div data-kick><Kicker room={r} /></div>
-          <h2 id="room-cryptosouk-title" className={`${c.name} ${s.title}`}><span data-near className={s.near}>{r.name}</span></h2>
+          <h2 id={`room-${r.slug}-title`} className={`${c.name} ${s.title}`}><span data-near className={s.near}>{r.name}</span></h2>
           <p className={s.brief} data-brief>
             <span className={c.sr}>{r.brief}</span>
             <span aria-hidden="true">
-              {`${head} feel`.split(" ").map((w, i) => <span key={i} className={c.wmask}><span data-word>{w}</span></span>)}
-              {calm.split(" ").map((w, i) => <span key={`c${i}`} className={c.wmask}><span data-word data-calm>{w}</span></span>)}
+              {words(head, "h")}
+              {words(calm, "c", { "data-calm": "" })}
+              {words(tail, "t")}
             </span>
           </p>
           <Facts room={r} item="data-fact" className={s.facts} />
-          <div className={s.link} data-link><ProjectLink room={r} /></div>
         </div>
       </div>
     </section>

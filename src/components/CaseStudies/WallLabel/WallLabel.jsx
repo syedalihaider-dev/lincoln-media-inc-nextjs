@@ -82,7 +82,7 @@ export default function WallLabel() {
         {ROOMS.map((r, k) => (
           <li key={r.slug}>
             <button type="button" onClick={() => go(k)} aria-current={k === at ? "true" : undefined}>
-              <span>{r.name}</span><em>{r.sector}</em>
+              <span>{r.name}</span><em>{r.kind}</em>
             </button>
           </li>
         ))}

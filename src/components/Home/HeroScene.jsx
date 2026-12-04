@@ -3,7 +3,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import { CASE_STUDIES } from "@/data/work";
+import { CANVAS_WORK, LAUNCHES } from "@/data/work";
 import { SERVICES } from "@/data/services";
 import { useAdaptiveDpr } from "@/components/Common/AdaptiveDpr";
 
@@ -15,18 +15,27 @@ const END_Z = -52;
 // The studio's own imagery as textures — the static files directly (image optimisation is off; see next.config.mjs)
 const tex = (img) => img.src;
 
+// The Canvas plates hang on the headline's side, so the two dark screens come first
+const DARK_FIRST = ["voxbook-ai", "branding-and-media"];
+const rank = (slug) => (DARK_FIRST.includes(slug) ? DARK_FIRST.indexOf(slug) : DARK_FIRST.length);
+
 /**
- * The plates: the studio's work and disciplines, hung in a long corridor of space.
+ * The plates: the work itself — Canvas Digital's projects and Sybrid's launches, alternating, nearest
+ * first — then the studio's disciplines further down, hung in a long corridor of space.
  * Laid out left/right of a clear centre lane so the headline and the AI orb stay readable.
  */
 function usePlates(count) {
   return useMemo(() => {
     const pool = [];
-    const n = Math.max(CASE_STUDIES.length, SERVICES.length);
+    // Canvas plates take the even places (the headline's side, where dark screens keep it legible);
+    // Sybrid's launches (white-ground images) the odd places, on the orb's side
+    const canvas = [...CANVAS_WORK].sort((x, y) => rank(x.slug) - rank(y.slug));
+    const n = Math.max(canvas.length, LAUNCHES.length);
     for (let i = 0; i < n; i++) {
-      if (CASE_STUDIES[i]) pool.push(CASE_STUDIES[i].image);
-      if (SERVICES[i]) pool.push(SERVICES[i].image);
+      if (canvas[i]) pool.push(canvas[i].image);
+      if (LAUNCHES[i]) pool.push(LAUNCHES[i].image);
     }
+    SERVICES.forEach((s) => pool.push(s.image));
     const out = [];
     for (let i = 0; i < Math.min(count, pool.length); i++) {
       const side = i % 2 ? 1 : -1;

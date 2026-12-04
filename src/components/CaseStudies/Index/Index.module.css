@@ -94,3 +94,6 @@
 @media (prefers-reduced-motion: reduce) {
   .preview, .shot { transition: none; }
 }
+
+/* A project without a page of its own: the same row, not a link — it still previews on hover */
+.still { cursor: default; }

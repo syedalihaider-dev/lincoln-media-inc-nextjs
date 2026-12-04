@@ -3,23 +3,23 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { useScene, PIN, SMALL, MOTION } from "@/components/ServicePage/scene";
-import { CS_PAGE, room as roomOf } from "@/data/case-studies";
-import { Chars, Kicker, Facts, ProjectLink } from "../parts";
+import { CS_PAGE, ROOM, room as roomOf } from "@/data/case-studies";
+import { Chars, Kicker, Facts, wordFit } from "../parts";
 import c from "../common.module.css";
 import s from "./Overture.module.css";
 
 /**
- * Opening scene + Room I (Belgravia London). The studio's line sits over a loose collage of every
- * project photograph, hung at different depths (they lean away from the cursor by depth). Scrolling
- * pulls the collage apart — near frames fly past, far ones drift — while the centre plate, London
- * from above, opens to the whole screen and becomes the first room: the name rises letter by
- * letter, the brief wipes in, the wall label slides in from the right.
- * Phones: the collage stays a still composition; the Belgravia plate opens as it scrolls in.
+ * Opening scene + Room I (Lead Intelligence). The studio's line sits over a loose collage of Canvas Digital's
+ * screens — whole interfaces and details of them — hung at different depths (they lean away from the
+ * cursor by depth). Scrolling pulls the collage apart — near frames fly past, far ones drift — while
+ * the centre plate, Lead Intelligence's Discover screen, opens to the whole screen and becomes the first room:
+ * the name rises letter by letter, the brief wipes in, the wall label slides in from the right.
+ * Phones: the collage stays a still composition; the plate opens as it scrolls in.
  */
 export default function Overture() {
   const ref = useRef(null);
   const h = CS_PAGE.hero;
-  const r = roomOf("belgravia-london");
+  const r = roomOf(ROOM.overture);
 
   useScene(ref, (mm, root) => {
     const q = gsap.utils.selector(root);
@@ -48,12 +48,12 @@ export default function Overture() {
       // (the CSS holds the same start states, so nothing flashes before the fonts are in)
       tl.fromTo(q("[data-plate]"), { clipPath: "inset(31% 37% 31% 37% round 12px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.44 }, 0.02)
         .fromTo(q("[data-plate-img]"), { scale: 1.32 }, { scale: 1.04, duration: 0.44 }, 0.02)
+        .fromTo(q("[data-haze]"), { opacity: 1 }, { opacity: 0.42, duration: 0.3 }, 0.1)
         .fromTo(q("[data-scrim]"), { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.36)
         .fromTo(q("[data-room-kicker]"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.12 }, 0.42)
         .fromTo(q("[data-char]"), { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, stagger: 0.01, duration: 0.14 }, 0.44)
         .fromTo(q("[data-room-brief]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.16 }, 0.56)
         .fromTo(q("[data-room-fact]"), { x: 80, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.03, duration: 0.12 }, 0.6)
-        .fromTo(q("[data-room-link]"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.1 }, 0.72)
         .to(q("[data-plate-img]"), { scale: 1.14, yPercent: -3, duration: 0.3 }, 0.7);
 
       // the collage leans away from the cursor, nearer frames more
@@ -73,7 +73,7 @@ export default function Overture() {
   });
 
   return (
-    <section ref={ref} className={s.overture} aria-labelledby="cs-title" data-room-anchor="belgravia-london" data-room-offset="1.2">
+    <section ref={ref} className={s.overture} aria-labelledby="cs-title" data-room-anchor={r.slug} data-room-offset="1.2">
       <div className={s.stage} data-stage>
         <header className={s.head}>
           <h1 id="cs-title" className={s.title}>
@@ -85,11 +85,11 @@ export default function Overture() {
           <p className={s.intro} data-out><span data-fade>{h.intro}</span></p>
         </header>
         <div className={s.collage}>
-          {CS_PAGE.collage.map((f) => {
+          {CS_PAGE.collage.map((f, k) => {
             const p = roomOf(f.slug);
             return (
               <div
-                key={f.slug}
+                key={k}
                 className={s.frame}
                 data-frame
                 data-d={f.d}
@@ -100,7 +100,7 @@ export default function Overture() {
               >
                 <div className={s.drift} data-drift data-d={f.d}>
                   <div className={s.frameImg} data-frame-img>
-                    <Image src={p.image} alt="" sizes="(max-width: 900px) 36vw, 16vw" fill />
+                    <Image src={p.image} alt="" sizes="(max-width: 900px) 46vw, 18vw" fill style={f.pos ? { objectPosition: f.pos } : undefined} />
                   </div>
                 </div>
               </div>
@@ -108,22 +108,23 @@ export default function Overture() {
           })}
         </div>
 
-        <article className={s.room} id="room-belgravia-london" aria-labelledby="room-belgravia-london-title">
+        <article className={s.room} id={`room-${r.slug}`} aria-labelledby={`room-${r.slug}-title`}>
           <figure className={s.plate} data-plate>
             <div className={s.plateImg} data-plate-img>
-              <Image src={r.image} alt={`${r.alt} — Belgravia London, ${r.sector.toLowerCase()} case study`} fill priority sizes="100vw" />
+              <Image src={r.image} alt={r.alt} fill priority sizes="100vw" />
             </div>
+            {/* dims the screenshot while the headline sits over it; lifts (most of the way) as it opens */}
+            <span className={s.haze} data-haze aria-hidden="true" />
             <span className={s.scrim} data-scrim aria-hidden="true" />
           </figure>
           <div className={s.roomCopy}>
             <div className={s.roomMain}>
               <Kicker room={r} className={s.roomKicker} data-room-kicker />
-              <h2 id="room-belgravia-london-title" className={`${c.name} ${s.roomTitle}`} data-room-title><Chars text={r.name} /></h2>
+              <h2 id={`room-${r.slug}-title`} className={`${c.name} ${s.roomTitle}`} data-room-title style={wordFit(r.name)}><Chars text={r.name} /></h2>
               <p className={s.roomBrief} data-room-brief>{r.brief}</p>
             </div>
             <div className={s.roomSide}>
               <Facts room={r} item="data-room-fact" className={s.facts} />
-              <div className={s.roomLink} data-room-link><ProjectLink room={r} /></div>
             </div>
           </div>
         </article>

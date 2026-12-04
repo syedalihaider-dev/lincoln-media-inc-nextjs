@@ -4,15 +4,16 @@
 .stage { position: relative; padding: 100px 0 90px; }
 
 .mark { padding: 0 var(--lm-gutter); }
-.intro { font: 500 12px/1.4 var(--lm-text); letter-spacing: 0.2em; text-transform: uppercase; color: var(--lm-accent-deep); }
+.intro { font: 500 12px/1.4 var(--lm-text); letter-spacing: 0.2em; text-transform: uppercase; color: #0e7a6f; }
 .word {
   margin: 14px 0 0;
-  font-size: 14vw;
+  /* 14vw for a seven-letter name; longer lines shrink to stay on screen */
+  font-size: min(14vw, 98vw / var(--len, 7));
   line-height: 1;
   white-space: nowrap;
   color: transparent;
-  background-size: cover;
-  background-position: 50% 40%;
+  background-size: var(--bg-size, cover);
+  background-position: var(--bg-pos, 50% 40%);
   -webkit-background-clip: text;
   background-clip: text;
   transform-origin: 8% 52%;
@@ -39,8 +40,10 @@
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .stage { height: 100vh; height: 100svh; padding: 0; }
   .mark { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: var(--lm-header-h) 0 0; }
-  .word { font-size: 14.5vw; }
+  .word { font-size: min(14.5vw, 101vw / var(--len, 7)); text-align: center; }
   .full { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; z-index: 3; opacity: 0; }
+  /* full screen, under the copy: an art-directed crop of the screenshot (CS_PAGE.lettering) */
+  .full img { object-position: var(--full-pos, 50% 50%); transform: scale(var(--full-zoom, 1)); transform-origin: var(--full-pos, 50% 50%); }
   .veil { display: block; opacity: 0; }
   .copy { position: absolute; left: var(--lm-gutter); top: 50%; translate: 0 -46%; z-index: 4; width: min(46vw, 760px); padding: 0; color: var(--lm-paper); --k: var(--lm-accent); }
   .copy [data-kick], .copy [data-fact], .title [data-title], .brief [data-flip] { opacity: 0; }
