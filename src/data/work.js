@@ -33,7 +33,7 @@ export const CASE_STUDIES = [
 
 // Three more projects (added 2026-12-08), shown on the homepage strip, on /nextapp (Selected work) and as
 // rooms on /case-studies. Their screenshots are served from the exact files supplied
-// (public/images/canvas-digital/tts.png, marhofer.png, tire-eagle.jpg) — not imported (an import would
+// (public/images/nextapp/tts.png and marhofer.png, moved there 2026-12-09; canvas-digital/tire-eagle.jpg) — not imported (an import would
 // re-publish them under /_next/static) — so each image is the same { src, width, height, blurDataURL }
 // shape an import gives. Copy describes only what each screenshot shows; the Figma files could not be
 // opened from here, so nothing beyond the screens is claimed (the figures on them are sample data).
@@ -45,7 +45,7 @@ export const APP_WORK = [
     kind: "LED sign app",
     brief: "A mobile app that puts an LED sign in your hands: connect to the sign over Bluetooth, type a message, choose its colours and send it — with a live preview, scroll speed and direction, and a playlist of message slots.",
     features: "Bluetooth pairing · Live preview · Sign settings · Message playlist",
-    image: shot("/images/canvas-digital/tts.png", 1440, 790, "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoIAAQAAkA4JYgCdAD5ik6qAAD++1tAfMV2++ZYBdP/n8j+Xgnt3CkkpRh2ijkxSQ0JnBHBqGgAAA=="),
+    image: shot("/images/nextapp/tts.png", 1440, 790, "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoIAAQAAkA4JYgCdAD5ik6qAAD++1tAfMV2++ZYBdP/n8j+Xgnt3CkkpRh2ijkxSQ0JnBHBqGgAAA=="),
     alt: "TTS: the app's LED Sign screen on a phone beside an LED sign spelling “TTS” in red",
   },
   {
@@ -54,7 +54,7 @@ export const APP_WORK = [
     kind: "Workforce timesheet",
     brief: "A timesheet portal for Marhofer Renewables' field workers: a daily check-in, salary at hourly, monthly and yearly rates, leave balances by type, and employment certificates — each in its own panel.",
     features: "Daily check-in · Salary report · Leave tracking · Certifications",
-    image: shot("/images/canvas-digital/marhofer.png", 1920, 950, "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAQAAkA4JZwCdAEO92RQAP78pCKVMOrsIDvYgAA="),
+    image: shot("/images/nextapp/marhofer.png", 1920, 950, "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAQAAkA4JZwCdAEO92RQAP78pCKVMOrsIDvYgAA="),
     alt: "Marhofer Timesheet: a field worker's page with daily check-in, salary report, leave tracking and certifications",
   },
   {
@@ -83,3 +83,8 @@ export const CANVAS_WORK = [...PLATE_WORK, ...APP_WORK];
 
 // Every launch links to its own page on this site, never to Sybrid's external site
 export const LAUNCHES = SYBRID_LAUNCHES.map((l) => ({ name: l.name, kind: l.kind, tags: l.tags.join(" · "), href: l.path, image: l.image }));
+
+// The homepage's Canvas Digital film strip (Home/WorkShowcase) shows the original five only. The three app
+// projects are presented on the homepage by NextApp's showcase instead (src/data/nextapp-work.js), so the
+// two showcases never repeat a project; elsewhere (/case-studies, /canvas-digital, /nextapp) they stay.
+export const CANVAS_HOME_WORK = PLATE_WORK;

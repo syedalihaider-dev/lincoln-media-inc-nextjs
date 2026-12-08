@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, DESKTOP_MOTION } from "@/lib/gsap";
 import { useSiteMotion } from "@/lib/motion";
-import { CANVAS_WORK } from "@/data/work";
+import { CANVAS_HOME_WORK as CANVAS_WORK } from "@/data/work";
 import SectionLabel from "@/components/Common/SectionLabel";
 import VideoBackground from "@/components/Common/VideoBackground";
 import Button from "@/components/Common/Button";
@@ -22,13 +22,10 @@ const NAME_LINES = {
   "voxbook-ai": [["VoxBook AI"], 7.49],
   "tracking-crm": [["Tracking", "CRM"], 6.39],
   "branding-and-media": [["Branding &", "Media"], 7.71],
-  tts: [["TTS"], 2.36],
-  "marhofer-timesheet": [["Marhofer", "Timesheet"], 7.1],
-  "tire-eagle-app": [["Tire Eagle", "App"], 6.91],
 };
 // Height kept for the caption under a screen (default 330px in the CSS): more for the screens that are
 // taller than ~2:1 or carry a longer brief, so every card fits the pinned screen above the counter
-const ROOM_PX = { tts: "390px", "tire-eagle-app": "400px" };
+const ROOM_PX = {};
 // Frames are never narrower than 1.8:1, so every card keeps the strip's proportions; a taller screen (Tire
 // Eagle's, 1.51:1) is still shown whole inside it (contain), on the frame's dark ground
 const frameAr = (c) => Math.max(c.image.width / c.image.height, 1.8);
@@ -145,7 +142,7 @@ export default function WorkShowcase() {
             <span className={`${styles.bigLine} ${styles.bigRight}`} data-big="b"><span><em>Designed to be felt.</em></span></span>
           </h2>
           <p className={styles.introNote}>
-            <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM, an agency website, and apps for LED signs, timesheets and tire tracking.
+            <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM and an agency website.
           </p>
         </div>
       </div>
@@ -166,7 +163,7 @@ export default function WorkShowcase() {
               </h3>
               <span className={styles.brandRule} data-brand-rule aria-hidden="true" />
               <p className={styles.brandLead} data-brand-copy>
-                Canvas Digital is the creative and digital studio behind every project in this reel — AI products for finding leads, running content and reading books aloud, a CRM for running the business, a website for a global agency, an app for LED signs, a timesheet portal for field workers and a tire tracker.
+                Canvas Digital is the creative and digital studio behind every project in this reel — AI products for finding leads, running content and reading books aloud, a CRM for running the business, and a website for a global agency.
               </p>
               <p className={styles.brandNote} data-brand-copy>
                 Strategy, design and engineering under one roof, so each product is built around its own problem rather than a template.
