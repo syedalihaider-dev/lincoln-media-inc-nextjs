@@ -2,6 +2,7 @@
 import canvas from "@public/assets/partners/canvas-digital.jpg";
 import sybrid from "@public/assets/partners/sybrid.jpg";
 import nextapp from "@public/assets/partners/nextapp.jpg";
+import { COMPANIES } from "./companies";
 // Industries: the studio's own imagery (three are client projects in that industry). To use licensed
 // stock instead, drop the file in public/images/industries/ and change the import here.
 import indHealth from "@public/images/services/mobile-app-development.jpg";
@@ -46,12 +47,10 @@ export const STATS = [
   { value: 25, suffix: "+", label: "Countries reached" },
 ];
 
-export const PARTNERS = [
-  { name: "Canvas Digital", role: "Creative & digital studio", image: canvas, href: null },
-  // Sybrid opens its brand profile on this site (/sybrid) — never an external Sybrid URL
-  { name: "Sybrid", role: "A technology solutions company", image: sybrid, href: "/sybrid", internal: true, cta: "Explore the brand" },
-  { name: "Next App", role: "Mobile apps, web & software", image: nextapp, href: "https://www.nextappinc.com/" },
-];
+// The three companies of the ecosystem (src/data/companies.js). Every card opens the company's own page on
+// this site — never an external company website.
+const PARTNER_IMAGES = { sybrid, canvas, nextapp };
+export const PARTNERS = COMPANIES.map((c) => ({ ...c, image: PARTNER_IMAGES[c.key], internal: true }));
 
 export const CLIENTS = ["Belgravia London", "BetterHomes", "CryptoSouk", "The Bagel Shak", "Bike Store", "Polly", "Upmatch", "Aureum"];
 

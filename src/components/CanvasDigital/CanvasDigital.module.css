@@ -1,0 +1,211 @@
+/* /canvas-digital — Canvas Digital's own world: brand black, a white "canvas" and the logo's yellow box.
+   Hard edges and diagonals (the stencil wordmark, the brand's angled planes); no rounded cards, no glows.
+   Type: Unbounded for headings, Poppins for everything else. The site accent becomes the brand yellow
+   here, so the shared Button speaks Canvas too. */
+.page {
+  --cd-black: #0b0b0b;
+  --cd-yellow: #f9e200;
+  --cd-paper: #f4f4f0;
+  --cd-ink: #0b0b0b;
+  --lm-accent: #f9e200;
+  position: relative;
+  background: var(--cd-black);
+  color: var(--cd-paper);
+  overflow: clip;
+}
+
+.kicker { display: inline-flex; align-items: center; gap: 14px; font: 600 11px/1 var(--lm-text); letter-spacing: 0.24em; text-transform: uppercase; }
+.kicker span { display: inline-grid; place-items: center; min-width: 30px; height: 20px; padding: 0 6px; background: var(--cd-yellow); color: var(--cd-ink); letter-spacing: 0.08em; }
+.h2 { font: 800 clamp(34px, 4.6vw, 88px)/0.95 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.mask { display: block; overflow: clip; padding-bottom: 0.06em; }
+.mask > span { display: block; }
+
+/* =====================================================================================
+   01 · Title — the icon assembles on black; then (pinned, desktop) the canvas opens
+   ===================================================================================== */
+.stage { position: relative; isolation: isolate; background: var(--cd-black); }
+/* one angled plane, as in the brand's own artwork — a darker slab cut on the diagonal behind the icon */
+.plane { position: absolute; inset: 0 0 0 46%; z-index: -1; background: #151515; clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%); }
+.plane::after { content: ""; position: absolute; inset: 0; background: var(--cd-yellow); clip-path: polygon(33.2% 0, 34% 0, 0.8% 100%, 0 100%); opacity: 0.9; transform-origin: 0 100%; animation: cdSlit 1.6s var(--lm-ease-in-out) 0.2s both; }
+@keyframes cdSlit { from { transform: scaleY(0); } to { transform: none; } }
+
+.hero { position: relative; z-index: 1; display: grid; align-content: center; gap: clamp(18px, 3vh, 30px); min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--lm-header-h) + 7vh) var(--lm-gutter) 6vh; max-width: min(720px, 50vw); box-sizing: content-box; }
+.crumbs { position: absolute; top: calc(var(--lm-header-h) + 3vh); left: var(--lm-gutter); }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; font: 500 11px/1.4 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 244, 240, 0.55); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--cd-yellow); }
+.crumbs a { transition: color 0.3s; }
+.crumbs a:hover { color: var(--cd-yellow); }
+
+.wordmark { width: min(420px, 100%, 44vh); }
+.wordmarkSvg { display: block; width: 100%; height: auto; overflow: visible; }
+/* the wordmark is cut in: CANVAS wipes across, then the yellow DIGITAL box drops into place (CSS, so it never waits for script) */
+.wordmarkSvg > rect:nth-of-type(2) { animation: cdBox 1.1s var(--lm-ease-in-out) 0.55s both; transform-box: fill-box; transform-origin: 0 50%; }
+.wordmarkSvg > g:nth-of-type(1) { animation: cdWipe 1s var(--lm-ease-in-out) 0.85s both; }
+.wordmarkSvg > g:nth-of-type(2), .wordmarkSvg > rect:nth-of-type(1) { animation: cdWipe 1.2s var(--lm-ease-in-out) 0.3s both; }
+@keyframes cdBox { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes cdWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.statement { font: 800 clamp(24px, 2.5vw, 46px)/1.04 var(--lm-display); letter-spacing: -0.04em; text-transform: uppercase; max-width: 21ch; animation: cdRise 1.2s var(--lm-ease) 0.9s both; }
+.intro { font: 300 clamp(15px, 1.1vw, 18px)/1.7 var(--lm-text); color: rgba(244, 244, 240, 0.74); max-width: 46ch; animation: cdRise 1.2s var(--lm-ease) 1.05s both; }
+.heroActions { animation: cdRise 1.2s var(--lm-ease) 1.2s both; }
+@keyframes cdRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* the icon: 260 × 228 in logo units; each bracket sits where it sits in the logo */
+/* centred on the first screen by calc (not a transform), so CanvasMotion can measure it with offsetTop:
+   height = width / 1.139, top = 50svh − 0.46 × height (svh, not %: below the pin the stage also holds the canvas) */
+.frame { --fw: min(31vw, 59vh); position: absolute; z-index: 3; right: calc(var(--lm-gutter) + 2vw); top: calc(50vh - var(--fw) * 0.404); top: calc(50svh - var(--fw) * 0.404); width: var(--fw); aspect-ratio: 260.3 / 228.5; pointer-events: none; }
+.piece { position: absolute; display: block; transform-origin: 0 0; }
+.pieceL { left: 0; top: 0; width: 62.74%; aspect-ratio: 163.3 / 162.7; }
+.pieceR { left: 32.31%; top: 22.8%; width: 67.69%; aspect-ratio: 176.2 / 176.4; }
+.pieceSvg { display: block; width: 100%; height: 100%; }
+/* entrance: the brackets slide in from opposite corners and lock (the inner svg moves, so the scroll scene can own the wrapper) */
+.pieceL .pieceSvg { animation: cdInL 1.5s var(--lm-ease-in-out) 0.35s both; }
+.pieceR .pieceSvg { animation: cdInR 1.5s var(--lm-ease-in-out) 0.5s both; }
+@keyframes cdInL { from { transform: translate(-34%, -34%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cdInR { from { transform: translate(34%, 34%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.tagline { position: absolute; z-index: 1; right: var(--lm-gutter); bottom: 6vh; font: 600 11px/1 var(--lm-text); letter-spacing: 0.24em; text-transform: uppercase; color: rgba(244, 244, 240, 0.6); animation: cdRise 1.2s var(--lm-ease) 1.4s both; }
+.tagline::before { content: ""; display: inline-block; width: 38px; height: 2px; margin-right: 14px; vertical-align: middle; background: var(--cd-yellow); }
+
+.target { display: none; }
+
+/* The canvas. Below the pinned breakpoint it is simply the next section: white, in normal flow. */
+.canvas { position: relative; z-index: 2; background: var(--cd-paper); color: var(--cd-ink); padding: 14vh var(--lm-gutter) 12vh; scroll-margin-top: 0; }
+.studio { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 36px clamp(32px, 5vw, 96px); max-width: 1500px; margin: 0 auto; }
+.studio .kicker { grid-column: 1 / -1; }
+.studioTitle { font: 800 clamp(34px, 3.9vw, 80px)/0.94 var(--lm-display); letter-spacing: -0.05em; text-transform: uppercase; }
+.studioSide { display: grid; gap: 34px; padding-bottom: 0.6vh; }
+.lead { font: 300 clamp(16px, 1.2vw, 19px)/1.7 var(--lm-text); color: rgba(11, 11, 11, 0.78); max-width: 48ch; }
+.facts { display: grid; gap: 0; border-top: 2px solid var(--cd-ink); }
+.facts > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(11, 11, 11, 0.16); }
+.facts dt { font: 600 11px/1.6 var(--lm-text); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(11, 11, 11, 0.55); }
+.facts dd { font: 500 15px/1.5 var(--lm-text); }
+
+/* Pinned scene (desktop, motion): the canvas lies over the hero, closed to a point inside the icon,
+   and opens to the whole screen as the brackets travel to its corners (CanvasMotion scrubs it). */
+@media (min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .stage { height: 100vh; height: 100svh; overflow: clip; }
+  .canvas { position: absolute; inset: 0; display: grid; align-items: center; padding: calc(var(--lm-header-h) + 4vh) calc(var(--lm-gutter) + 9vw) 6vh; clip-path: inset(50% 22% 50% 78%); }
+  .target { display: block; position: absolute; z-index: 0; visibility: hidden; }
+  .studioTitle .mask > span { white-space: nowrap; }
+  .targetL { left: var(--lm-gutter); top: calc(var(--lm-header-h) + 2vh); width: min(9vw, 16vh); aspect-ratio: 163.3 / 162.7; }
+  .targetR { right: var(--lm-gutter); bottom: 4vh; width: min(9.7vw, 17.3vh); aspect-ratio: 176.2 / 176.4; }
+}
+
+/* =====================================================================================
+   02 · Capabilities — on the canvas; each discipline named in the logo's yellow box
+   ===================================================================================== */
+.caps { position: relative; background: var(--cd-paper); color: var(--cd-ink); padding: 10vh var(--lm-gutter) 16vh; }
+.capsHead { display: grid; gap: 22px; max-width: 1500px; margin: 0 auto 8vh; }
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 64px); max-width: 1500px; margin: 0 auto; }
+.groupName { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 12px; margin-bottom: 8px; font: 800 clamp(28px, 2.6vw, 48px)/1 var(--lm-display); letter-spacing: -0.04em; text-transform: uppercase; }
+.box { position: absolute; inset: 0; z-index: 0; background: var(--cd-yellow); transform-origin: 0 50%; }
+.groupLabel, .groupName i { position: relative; z-index: 1; }
+.groupName i { font: 600 12px/1 var(--lm-text); font-style: normal; letter-spacing: 0.14em; }
+.items { list-style: none; }
+.item { display: grid; gap: 6px; padding: 18px 0 17px; border-bottom: 1px solid rgba(11, 11, 11, 0.16); }
+.itemName { font: 600 clamp(17px, 1.25vw, 21px)/1.3 var(--lm-text); }
+/* a highlighter stroke in the brand yellow sweeps under the name on hover */
+.itemName mark { color: inherit; background: linear-gradient(var(--cd-yellow), var(--cd-yellow)) 0 88% / 0% 42% no-repeat; transition: background-size 0.6s var(--lm-ease); }
+.item:hover .itemName mark { background-size: 100% 42%; }
+.itemText { font: 300 14px/1.6 var(--lm-text); color: rgba(11, 11, 11, 0.66); }
+
+/* =====================================================================================
+   03 · On the canvas — a yellow wall; five works hung in black frames, shown whole
+   ===================================================================================== */
+.wall { position: relative; background: var(--cd-yellow); color: var(--cd-ink); padding: 16vh var(--lm-gutter) 18vh; }
+.wallHead { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 22px 6vw; max-width: 1500px; margin: 0 auto 12vh; }
+.wallHead .kicker { grid-column: 1 / -1; }
+.wallHead .kicker span { background: var(--cd-ink); color: var(--cd-yellow); }
+.wallTitle { font: 800 clamp(44px, 7.6vw, 150px)/0.88 var(--lm-display); letter-spacing: -0.055em; text-transform: uppercase; }
+.wallLead { font: 400 clamp(15px, 1.1vw, 18px)/1.7 var(--lm-text); max-width: 44ch; }
+
+.hang { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 56px); row-gap: 14vh; max-width: 1500px; margin: 0 auto; }
+.hung:nth-child(1) { grid-column: 1 / 8; }
+.hung:nth-child(2) { grid-column: 8 / 13; margin-top: 22vh; }
+.hung:nth-child(3) { grid-column: 2 / 7; }
+.hung:nth-child(4) { grid-column: 7 / 13; margin-top: 12vh; }
+.hung:nth-child(5) { grid-column: 3 / 11; }
+
+.work { display: grid; gap: 20px; }
+.workFrame { position: relative; display: block; padding: clamp(8px, 0.75vw, 14px); background: var(--cd-ink); }
+.workImg { display: block; width: 100%; height: auto; }
+/* bracket corners close on the frame when you point at it — the logo's two brackets, in ink */
+.corner { position: absolute; width: 34px; height: 34px; border: 0 solid var(--cd-ink); opacity: 0; transition: transform 0.6s var(--lm-ease), opacity 0.4s; pointer-events: none; }
+.cornerTL { left: -16px; top: -16px; border-width: 6px 0 0 6px; transform: translate(-10px, -10px); }
+.cornerBR { right: -16px; bottom: -16px; border-width: 0 6px 6px 0; transform: translate(10px, 10px); }
+.work:hover .corner { opacity: 1; transform: none; }
+
+.label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 14px; }
+.labelNo { font: 600 12px/1 var(--lm-text); letter-spacing: 0.1em; }
+.labelName { font: 700 clamp(18px, 1.5vw, 26px)/1.2 var(--lm-text); letter-spacing: -0.01em; }
+.labelKind { font: 600 11px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 8px; background: var(--cd-ink); color: var(--cd-yellow); }
+.labelBrief { grid-column: 2 / -1; font: 400 14px/1.65 var(--lm-text); color: rgba(11, 11, 11, 0.74); max-width: 60ch; }
+
+/* =====================================================================================
+   04 · The ecosystem and the close — back to black
+   ===================================================================================== */
+.close { position: relative; background: var(--cd-black); color: var(--cd-paper); padding: 16vh var(--lm-gutter) 14vh; }
+.closeHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; gap: 22px 6vw; max-width: 1500px; margin: 0 auto 7vh; }
+.closeLine { font: 300 clamp(16px, 1.25vw, 20px)/1.7 var(--lm-text); color: rgba(244, 244, 240, 0.78); max-width: 52ch; }
+
+.index { list-style: none; max-width: 1500px; margin: 0 auto 16vh; border-top: 1px solid rgba(244, 244, 240, 0.2); }
+.indexRow { border-bottom: 1px solid rgba(244, 244, 240, 0.2); }
+.indexInner { display: grid; grid-template-columns: 4em minmax(0, 1fr) minmax(0, 0.7fr) 2em; align-items: center; gap: 20px; padding: 2.4vh 0; }
+.indexNo { font: 600 12px/1 var(--lm-text); letter-spacing: 0.12em; color: rgba(244, 244, 240, 0.5); }
+/* the name sits in the logo's yellow box: it slides in under the name you point at, and stays under this one */
+.indexName { position: relative; justify-self: start; padding: 0.12em 0.28em 0.04em; font: 800 clamp(26px, 4.4vw, 84px)/1 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; }
+.indexBox { position: absolute; inset: 0; background: var(--cd-yellow); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--lm-ease-in-out); }
+.indexWord { position: relative; transition: color 0.5s var(--lm-ease-in-out); }
+.indexRole { font: 400 15px/1.5 var(--lm-text); color: rgba(244, 244, 240, 0.66); }
+.indexArrow { justify-self: end; font: 400 24px/1 var(--lm-text); transition: transform 0.6s var(--lm-ease); }
+a.indexInner:hover .indexBox, a.indexInner:focus-visible .indexBox, .here .indexBox { transform: none; }
+a.indexInner:hover .indexWord, a.indexInner:focus-visible .indexWord, .here .indexWord { color: var(--cd-ink); }
+a.indexInner:hover .indexArrow { transform: translateX(8px); color: var(--cd-yellow); }
+.here .indexRole { color: var(--cd-yellow); }
+.here .indexArrow { font-size: 12px; color: var(--cd-yellow); }
+a.indexInner:focus-visible { outline: 2px solid var(--cd-yellow); outline-offset: 4px; }
+
+.closeCta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; max-width: 1500px; margin: 0 auto; }
+.closeTitle { font: 800 clamp(40px, 7vw, 136px)/0.9 var(--lm-display); letter-spacing: -0.055em; text-transform: uppercase; }
+.closeTitle b { font-weight: inherit; display: inline-block; padding: 0 0.12em; background: var(--cd-yellow); color: var(--cd-ink); }
+
+/* =====================================================================================
+   Responsive
+   ===================================================================================== */
+/* tablet landscape: the same side-by-side title, a smaller icon (no pinned scene below 1025px) */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .hero { max-width: 54vw; }
+  .frame { --fw: min(32vw, 46vh); }
+}
+/* portrait tablets and phones: the icon sits under the title, on its own angled plane */
+@media (max-width: 900px) {
+  .hero { max-width: none; box-sizing: border-box; min-height: auto; padding-top: calc(var(--lm-header-h) + 12vh); padding-bottom: 6vh; }
+  .frame { position: relative; right: auto; top: auto; width: min(56vw, 360px); margin: 0 var(--lm-gutter) 10vh auto; }
+  .plane { inset: 38% 0 0 0; }
+  .tagline { position: static; display: block; padding: 0 var(--lm-gutter) 8vh; }
+}
+@media (max-width: 1024px) {
+  .studio, .wallHead, .closeHead { grid-template-columns: minmax(0, 1fr); }
+  .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .groups > :last-child { grid-column: 1 / -1; }
+  .hang { grid-template-columns: minmax(0, 1fr); row-gap: 9vh; }
+  .hung:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .hung:nth-child(even) { padding-left: 10vw; }
+  .hung:nth-child(odd) { padding-right: 10vw; }
+}
+@media (max-width: 640px) {
+  .groups { grid-template-columns: minmax(0, 1fr); }
+  .hung:nth-child(n) { padding: 0; }
+  .label { grid-template-columns: auto minmax(0, 1fr); }
+  .labelKind { grid-column: 2; justify-self: start; }
+  .indexInner { grid-template-columns: 2.4em minmax(0, 1fr) 1.4em; gap: 8px 12px; }
+  .indexRole { grid-column: 2; grid-row: 2; font-size: 13px; }
+  .indexArrow { grid-column: 3; grid-row: 1; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .corner { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plane::after, .wordmarkSvg *, .pieceSvg, .statement, .intro, .heroActions, .tagline { animation: none !important; }
+}

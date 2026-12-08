@@ -27,7 +27,7 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
  * context the homepage uses (there it lives in HomeSite, wired to the guided intro). One Lenis
  * instance per page; sections read `ready`, `lenis` and `scrollTo` from MotionContext as on the homepage.
  */
-export default function PageShell({ current, children }) {
+export default function PageShell({ current, solidHeader = false, children }) {
   const [ready, setReady] = useState(false);
   const [lenis, setLenis] = useState(null);
   const lenisRef = useRef(null);
@@ -124,7 +124,7 @@ export default function PageShell({ current, children }) {
         {/* the target of every "Back to top" link (scripted links glide there; this keeps them working without JS) */}
         <span id="top" aria-hidden="true" />
         <a className="lm-skip" href="#main">Skip to content</a>
-        <Header inSite base="/" current={current} />
+        <Header inSite base="/" current={current} solid={solidHeader} />
         <main id="main">{children}</main>
         <Footer />
         <Chat />

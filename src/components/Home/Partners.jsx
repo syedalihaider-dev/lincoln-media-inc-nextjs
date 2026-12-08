@@ -8,8 +8,9 @@ import { sfx } from "@/lib/motion";
 import styles from "./Partners.module.css";
 
 /**
- * Chapter X — Partners. Three panels share one row; the one you point at opens wide
- * like a door while the others narrow to a sliver of their name.
+ * Chapter X — Partners: the three companies of the ecosystem (Sybrid, Canvas Digital, NextApp). Three panels
+ * share one row; the one you point at opens wide like a door while the others narrow to a sliver of their
+ * name. Each panel is the way into that company's own page on this site.
  */
 export default function Partners() {
   const [open, setOpen] = useState(1);
@@ -24,27 +25,22 @@ export default function Partners() {
       </header>
 
       <ul className={styles.row}>
-        {PARTNERS.map((p, i) => {
-          const Tag = p.href ? "a" : "div";
-          // internal pages (Sybrid → /sybrid) open in place; only external partners open a new tab
-          const link = !p.href ? {} : p.internal ? { href: p.href } : { href: p.href, target: "_blank", rel: "noopener" };
-          return (
-            <li key={p.name} className={`${styles.panel} ${open === i ? styles.open : ""}`} onPointerEnter={() => { setOpen(i); sfx("tick"); }}>
-              <Tag className={`${styles.inner} ${p.internal ? styles.internal : ""}`} {...link} onFocus={() => setOpen(i)}>
-                <Image src={p.image} alt={`${p.name} banner`} fill sizes="(max-width: 900px) 100vw, 60vw" placeholder="blur" className={styles.img} />
-                <span className={styles.shade} aria-hidden="true" />
-                <span className={styles.no}>0{i + 1}</span>
-                {p.internal && <span className={styles.frame} aria-hidden="true" />}
-                <span className={styles.meta}>
-                  <b className={styles.name}>{p.name}</b>
-                  <small className={styles.role}>{p.role}</small>
-                  {p.href && !p.internal && <span className={styles.visit}>Visit <i aria-hidden="true">↗</i><span className="lm-sr-only"> (opens in a new tab)</span></span>}
-                  {p.internal && <span className={styles.explore} aria-hidden="true">{p.cta}<i><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></i></span>}
-                </span>
-              </Tag>
-            </li>
-          );
-        })}
+        {PARTNERS.map((p, i) => (
+          <li key={p.key} className={`${styles.panel} ${open === i ? styles.open : ""}`} onPointerEnter={() => { setOpen(i); sfx("tick"); }}>
+            {/* every company opens its own page on this site, in place (src/data/companies.js) */}
+            <a className={`${styles.inner} ${styles.internal}`} href={p.href} onFocus={() => setOpen(i)}>
+              <Image src={p.image} alt={`${p.name} banner`} fill sizes="(max-width: 900px) 100vw, 60vw" placeholder="blur" className={styles.img} />
+              <span className={styles.shade} aria-hidden="true" />
+              <span className={styles.no}>0{i + 1}</span>
+              <span className={styles.frame} aria-hidden="true" />
+              <span className={styles.meta}>
+                <b className={styles.name}>{p.name}</b>
+                <small className={styles.role}>{p.role}</small>
+                <span className={styles.explore} aria-hidden="true">{p.cta}<i><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></i></span>
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
   );

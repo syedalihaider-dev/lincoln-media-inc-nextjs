@@ -25,7 +25,7 @@ const col = { hidden: { opacity: 0, y: 14 }, show: (i) => ({ opacity: 1, y: 0, t
  * own HUD until the visitor reaches the site; the small sound toggle there drives the intro's
  * #soundBtn so voice, effects and the saved preference stay in sync.
  */
-export default function Header({ inSite, active, base = "", current = null }) {
+export default function Header({ inSite, active, base = "", current = null, solid = false }) {
   const { lenis } = useSiteMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -93,7 +93,7 @@ export default function Header({ inSite, active, base = "", current = null }) {
   return (
     <>
       <header
-        className={`${styles.header} ${inSite ? styles.on : ""} ${scrolled || mega ? styles.scrolled : ""} ${hidden && !open && !mega ? styles.hidden : ""} ${open ? styles.open : ""}`}
+        className={`${styles.header} ${inSite ? styles.on : ""} ${scrolled || mega || solid ? styles.scrolled : ""} ${hidden && !open && !mega ? styles.hidden : ""} ${open ? styles.open : ""}`}
         inert={!inSite ? true : undefined}
         aria-hidden={!inSite}
       >
