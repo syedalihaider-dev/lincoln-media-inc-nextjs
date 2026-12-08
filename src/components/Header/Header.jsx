@@ -79,6 +79,7 @@ export default function Header({ inSite, active, base = "", current = null, soli
     addEventListener("pointerdown", onDown);
     return () => { removeEventListener("keydown", onKey); removeEventListener("pointerdown", onDown); };
   }, [mega]);
+  useEffect(() => () => clearTimeout(timer.current), []); // no state update from a pending hover timer after unmount
   const openMega = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setMega(true), 90); };
   const closeMega = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setMega(false), 220); };
 
@@ -116,7 +117,7 @@ export default function Header({ inSite, active, base = "", current = null, soli
                 );
               }
               return (
-                <li key={n.href} ref={megaRef} className={styles.hasMega} onPointerEnter={(e) => e.pointerType === "mouse" && openMega()} onPointerLeave={(e) => e.pointerType === "mouse" && closeMega()}>
+                <li key={n.href} ref={megaRef} className={`${styles.hasMega} ${mega ? styles.megaOpen : ""}`}onPointerEnter={(e) => e.pointerType === "mouse" && openMega()} onPointerLeave={(e) => e.pointerType === "mouse" && closeMega()}>
                   <a href={href} className={`${styles.link} ${isActive || mega ? styles.active : ""}`} aria-current={isActive ? "page" : undefined}>
                     <span className={styles.roll}><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span>
                   </a>
