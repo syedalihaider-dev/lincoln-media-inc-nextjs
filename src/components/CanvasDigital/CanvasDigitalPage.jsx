@@ -19,7 +19,7 @@ const pad = (n) => String(n).padStart(2, "0");
  *   01 Title + the canvas — the icon assembles on black; scrolling parts its brackets to the corners
  *      and a white canvas opens between them, carrying the studio's story (one pinned scene, desktop)
  *   02 Capabilities       — three disciplines on the canvas, each named in a yellow box
- *   03 On the canvas      — the studio's five projects hung on a yellow wall, each shown whole
+ *   03 On the canvas      — the studio's projects hung on a yellow wall, each shown whole
  *   04 Ecosystem + close  — the three companies as an index; one way forward
  * Server-rendered; CanvasMotion is the only client code. Every link stays on this site.
  */

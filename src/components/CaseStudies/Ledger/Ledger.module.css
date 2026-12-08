@@ -1,0 +1,60 @@
+/* Room VII — a ruled, paper-blue room, like a timesheet; Marhofer's own blue for ink. */
+.ledger {
+  position: relative;
+  color: #0c1a2e;
+  background:
+    repeating-linear-gradient(0deg, rgba(11, 79, 158, 0.07) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, #eef2f8, #e2e9f3);
+  overflow: clip;
+  --blue: #0b4f9e;
+  --k: var(--blue);
+}
+/* a red margin rule, as on a ledger page */
+.ledger::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--lm-gutter) * 0.5); width: 1px; background: rgba(214, 64, 64, 0.35); }
+
+.stage { position: relative; display: grid; gap: 48px; padding: 110px var(--lm-gutter) 100px; }
+
+.copy { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; }
+.title { margin: 0; font-size: clamp(36px, min(12vw, (100vw - 2 * var(--lm-gutter)) * 1.18 / var(--word, 6)), 130px); color: #0c1a2e; }
+.brief { font: 400 clamp(15px, 1.15vw, 18px)/1.7 var(--lm-text); color: rgba(12, 26, 46, 0.78); max-width: 44ch; }
+.facts { width: 100%; max-width: 520px; --rule: rgba(11, 79, 158, 0.2); }
+
+.media { position: relative; }
+.sheet { position: relative; margin: 0; border-radius: 10px; background: #fff; overflow: hidden; /* the panels slide in within the frame */
+  box-shadow: 0 0 0 1px rgba(11, 79, 158, 0.14), 0 50px 90px -50px rgba(12, 26, 46, 0.55); transition: box-shadow 0.7s var(--lm-ease); }
+.sheet:hover { box-shadow: 0 0 0 1px rgba(11, 79, 158, 0.45), 0 60px 100px -50px rgba(12, 26, 46, 0.6); }
+/* the full screen stays underneath for its alt text; the panels cut from it are what you see */
+.base { position: absolute; inset: 0; opacity: 0; }
+.base img, .band img { object-fit: contain; }
+.band { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; will-change: transform; }
+.scanWrap { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; pointer-events: none; }
+.scan { position: absolute; inset: 0; opacity: 0; }
+.scan i { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--blue); box-shadow: 0 0 18px 4px rgba(47, 127, 224, 0.55); }
+
+/* the panels' tabs: a row beneath the screen by default */
+.tabs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; }
+.tab { padding: 9px 14px 9px 12px; border-radius: 4px 999px 999px 4px; background: var(--blue); color: #fff; font: 600 12px/1 var(--lm-text); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
+}
+
+/* Desktop with motion: pinned — wall label left; the screen right, its tabs filed against its left edge */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    height: 100vh;
+    height: 100svh;
+    grid-template-columns: minmax(0, 28vw) minmax(0, 1fr);
+    align-items: center;
+    gap: 8vw;
+    padding: calc(var(--lm-header-h) + 2vh) var(--lm-gutter) 6vh;
+  }
+  /* sized to its longest word inside the 28vw column (~0.9em a letter), so it never reaches the screen */
+  .title { font-size: min(5.6vw, 110px, 28vw * 1.08 / var(--word, 6)); }
+  .media { justify-self: end; width: min(100%, 66vh * 1.8); }
+  .tabs { position: absolute; inset: 0; margin: 0; display: block; pointer-events: none; }
+  .tab { position: absolute; left: 0; top: var(--y); transform: translate(-72%, -50%); box-shadow: 0 14px 30px -14px rgba(12, 26, 46, 0.6); }
+}
+
+/* the kicker wraps as one line of text in the narrow column, not as two squeezed columns */
+.copy > div:first-child > p { flex-wrap: wrap; row-gap: 6px; }

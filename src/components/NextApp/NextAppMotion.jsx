@@ -58,6 +58,18 @@ export default function NextAppMotion() {
           .from(band.querySelectorAll("li"), { opacity: 0, x: 24, duration: 0.6, stagger: 0.04 }, 0.45);
       });
 
+      /* ---------- Selected work: a red chevron sweeps each frame open; the name types into its label box ---------- */
+      q("[data-work-item]").forEach((item) => {
+        const frame = item.querySelector("[data-work-frame]");
+        gsap.timeline({ scrollTrigger: { trigger: item, start: "top 80%", once: true } })
+          // the leading edge is a chevron pointing forward (five points throughout, so it tweens cleanly)
+          .fromTo(frame, { clipPath: "polygon(0% 0%, -14% 0%, 0% 50%, -14% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 114% 50%, 100% 100%, 0% 100%)", duration: 1.5, ease: "expo.inOut", clearProps: "clipPath" }) // cleared after, so the frame's shadow shows
+          .fromTo(frame.querySelector("img"), { scale: 1.14 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0.25)
+          .fromTo(item.querySelector("[data-work-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, 0.35)
+          .fromTo(item.querySelector("[data-work-name]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, 0.8)
+          .from(item.querySelectorAll("[data-work-copy] > p, [data-work-copy] li"), { y: 18, opacity: 0, duration: 0.8, stagger: 0.05 }, 0.6);
+      });
+
       /* ---------- 04 · How it works: the track runs sideways; a chevron leads the rail ---------- */
       if (pin) {
         const process = one("[data-process]");

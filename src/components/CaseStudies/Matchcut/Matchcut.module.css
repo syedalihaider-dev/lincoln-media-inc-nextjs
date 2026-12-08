@@ -1,0 +1,61 @@
+/* Room VIII — Tire Eagle's yellow, cut to a dark garage-floor room. */
+.matchcut {
+  position: relative;
+  color: var(--lm-paper);
+  background: radial-gradient(60% 50% at 70% 40%, rgba(252, 200, 11, 0.1), transparent 70%), #0c0c0b;
+  overflow: clip;
+  --yellow: #fcc80b;
+  --k: var(--yellow);
+}
+
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 0 var(--lm-gutter) 100px; }
+
+/* the yellow field: a title card in the flow by default; on desktop the pinned field that becomes the bar */
+.block { display: none; }
+.cover { margin: 0 calc(var(--lm-gutter) * -1); padding: 110px var(--lm-gutter) 70px; background: var(--yellow); color: #111; }
+.coverKick { font: 600 12px/1.3 var(--lm-text); letter-spacing: 0.22em; text-transform: uppercase; }
+.coverName { margin: 16px 0 0; font: 800 min(15vw, (100vw - 2 * var(--lm-gutter)) / 7.2)/0.86 var(--lm-display); letter-spacing: -0.05em; text-transform: uppercase; }
+.coverLine { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; }
+.coverLine > span { display: inline-block; will-change: transform; }
+
+.copy { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; }
+.title { margin: 0; font-size: clamp(36px, min(12vw, (100vw - 2 * var(--lm-gutter)) / 7.6), 120px); color: var(--yellow); }
+.brief { font: 400 clamp(15px, 1.15vw, 18px)/1.7 var(--lm-text); color: rgba(238, 241, 247, 0.8); max-width: 44ch; }
+.facts { width: 100%; max-width: 520px; --rule: rgba(238, 241, 247, 0.16); }
+
+.media { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.shot { position: relative; grid-column: 1 / -1; margin: 0; overflow: hidden; border-radius: 10px; background: #f4f4f4;
+  box-shadow: 0 0 0 1px rgba(252, 200, 11, 0.25), 0 50px 100px -50px rgba(0, 0, 0, 0.9); }
+.img { position: absolute; inset: 0; will-change: transform; }
+.img img { object-fit: contain; }
+.lens { --lens-edge: rgba(252, 200, 11, 0.8); }
+.life { grid-column: 1 / -1; }
+
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
+  .cover { grid-column: 1 / -1; }
+}
+
+/* Desktop with motion: pinned. The field fills the screen, then becomes the header bar of the screen. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    height: 100vh;
+    height: 100svh;
+    grid-template-columns: minmax(0, 28vw) minmax(0, 1fr);
+    align-items: center;
+    gap: 8vw;
+    padding: calc(var(--lm-header-h) + 2vh) var(--lm-gutter) 6vh;
+  }
+  .block { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 3; background: var(--yellow); transform-origin: 0 0; will-change: transform; pointer-events: none; }
+  .cover { position: absolute; inset: 0; z-index: 4; margin: 0; padding: calc(var(--lm-header-h) + 6vh) var(--lm-gutter) 8vh; background: none; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+  .coverName { font-size: clamp(90px, 13.5vw, 260px); }
+  .title { font-size: min(4.8vw, 96px, 28vw * 1.08 / var(--word, 6)); }
+  .media { display: block; justify-self: end; width: min(100%, 68vh * 1.513); }
+  .shot { width: 100%; }
+  .lens { position: absolute; z-index: 2; }
+  .cost { width: min(13vw, 22vh); left: -5vw; top: 12%; }
+  .life { width: min(26vw, 34vh * 3.2); left: -7vw; bottom: -7vh; }
+}
+
+/* the kicker wraps as one line of text in the narrow column, not as two squeezed columns */
+.copy > div:first-child > p { flex-wrap: wrap; row-gap: 6px; }

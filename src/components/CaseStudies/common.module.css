@@ -48,3 +48,13 @@
   letter-spacing: -0.02em;
   line-height: 0.92;
 }
+
+/* Detail lenses (parts.jsx Lens): a framed crop with a fine edge; it lifts when pointed at */
+.lens { position: relative; margin: 0; border-radius: 10px; will-change: transform; }
+.lensIn { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: #0b0d12;
+  box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.16), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  transition: transform 0.7s var(--lm-ease), box-shadow 0.7s var(--lm-ease); }
+.lensIn img { object-fit: cover; transform: scale(var(--zoom, 1)); transform-origin: var(--origin, 50% 50%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lens:hover .lensIn { transform: translateY(-10px) scale(1.03); box-shadow: 0 0 0 1px var(--lens-edge, rgba(238, 241, 247, 0.5)), 0 56px 100px -36px rgba(0, 0, 0, 0.85); }
+}

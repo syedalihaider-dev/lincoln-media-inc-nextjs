@@ -62,31 +62,38 @@
   .small .name { font-size: clamp(22px, 2.4vw, 44px); }
   .small .link { padding: 18px 0; }
 
+  /* the preview: a landscape stage the size of the widest screenshot; each image is shown whole at its
+     own proportions (--ar), centred in it — nothing cropped. JS places it above the pointer (Index.jsx). */
   .preview {
     display: block;
     position: fixed;
     left: 0;
     top: 0;
     z-index: 30;
-    width: 300px;
-    aspect-ratio: 4 / 5;
-    margin: -190px 0 0 -150px;
+    width: min(440px, 34vw);
+    height: min(300px, 23.2vw);
     pointer-events: none;
     opacity: 0;
-    scale: 0.8;
-    transition: opacity 0.4s var(--lm-ease), scale 0.6s var(--lm-ease);
+    scale: 0.92;
+    transform-origin: 50% 100%;
+    transition: opacity 0.45s var(--lm-ease), scale 0.6s var(--lm-ease);
   }
   .live { opacity: 1; scale: 1; }
   .shot {
     position: absolute;
-    inset: 0;
+    left: 50%;
+    top: 50%;
+    width: min(100%, min(300px, 23.2vw) * var(--ar, 1.6));
+    aspect-ratio: var(--ar, 1.6);
+    translate: -50% -50%;
     overflow: hidden;
     border-radius: 8px;
+    background: var(--lm-ink-2);
     clip-path: inset(100% 0% 0% 0% round 8px);
     transition: clip-path 0.7s var(--lm-ease);
-    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.14), 0 40px 90px rgba(0, 0, 0, 0.6);
   }
-  .shot img { object-fit: cover; scale: 1.15; transition: scale 1.1s var(--lm-ease); }
+  .shot img { object-fit: contain; scale: 1.06; transition: scale 1.1s var(--lm-ease); }
   .on { clip-path: inset(0% 0% 0% 0% round 8px); z-index: 2; }
   .on img { scale: 1; }
 }

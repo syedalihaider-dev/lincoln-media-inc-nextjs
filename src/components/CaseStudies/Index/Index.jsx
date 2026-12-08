@@ -63,11 +63,25 @@ export default function Index() {
       const x = gsap.quickTo(el, "x", { duration: 0.7, ease: "power3" }), y = gsap.quickTo(el, "y", { duration: 0.7, ease: "power3" });
       const rot = gsap.quickTo(el, "rotate", { duration: 0.9, ease: "power3" });
       let lx = 0;
-      const move = (e) => { x(e.clientX); y(e.clientY); rot(gsap.utils.clamp(-8, 8, (e.clientX - lx) * 0.4)); lx = e.clientX; };
+      const move = (e) => { const at = place(e.clientX, e.target.closest?.("[data-row]")?.getBoundingClientRect()); x(at.x); y(at.y); rot(gsap.utils.clamp(-6, 6, (e.clientX - lx) * 0.3)); lx = e.clientX; };
       root.addEventListener("pointermove", move);
       return () => root.removeEventListener("pointermove", move);
     });
   });
+
+  // Where the preview sits (its top-left corner) for a pointer at x over a row: centred on the pointer
+  // and kept on screen, it floats just above the row being read — over the rows already dimmed — so
+  // that name and its notes stay clear; near the top of the screen it drops just below the row instead.
+  const last = useRef(null);
+  const place = (cx, row) => {
+    const el = pv.current;
+    const w = el?.offsetWidth || 440, h = el?.offsetHeight || 300, gap = 28, edge = 16, top = 90; // gap clears the slight tilt
+    const r = row || last.current || { top: innerHeight / 2, bottom: innerHeight / 2 };
+    last.current = r;
+    const x = gsap.utils.clamp(edge, innerWidth - w - edge, cx - w * 0.5);
+    const y = r.top - gap - h >= top ? r.top - gap - h : Math.min(r.bottom + gap, innerHeight - h - edge);
+    return { x, y };
+  };
 
   // show one photograph in the cursor preview (DOM only — no React renders on hover)
   const show = (key, at) => {
@@ -75,9 +89,9 @@ export default function Index() {
     if (!el) return;
     el.querySelectorAll("[data-shot]").forEach((n) => n.classList.toggle(s.on, n.dataset.shot === key));
     el.classList.toggle(s.live, !!key);
-    if (at && key) gsap.set(el, { x: at.x, y: at.y });
+    if (at && key) { const p = place(at.x, at.row); gsap.set(el, { x: p.x, y: p.y }); }
   };
-  const focusAt = (e) => { const r = e.currentTarget.getBoundingClientRect(); return { x: r.left + r.width * 0.68, y: r.top + r.height / 2 }; };
+  const focusAt = (e) => { const r = e.currentTarget.getBoundingClientRect(); return { x: r.left + r.width * 0.68, row: e.currentTarget.closest("[data-row]").getBoundingClientRect() }; };
 
   const rows = (list) => list.map((it) => {
     const inner = (
@@ -118,8 +132,8 @@ export default function Index() {
 
       <div ref={pv} className={s.preview} aria-hidden="true">
         {near && items.map((it) => (
-          <span key={it.key} className={s.shot} data-shot={it.key}>
-            <Image src={it.image} alt="" fill sizes="340px" />
+          <span key={it.key} className={s.shot} data-shot={it.key} style={{ "--ar": (it.image.width / it.image.height).toFixed(3) }}>
+            <Image src={it.image} alt="" fill sizes="440px" />
           </span>
         ))}
       </div>

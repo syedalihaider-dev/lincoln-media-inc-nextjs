@@ -92,13 +92,13 @@ export default function CanvasMotion() {
         type: "lines", mask: "lines", autoSplit: true,
         onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.3, stagger: 0.1, scrollTrigger: { trigger: wallTitle, start: "top 85%", once: true } }),
       });
-      const DEPTH = [40, 110, 70, 130, 50];
+      const DEPTH = [40, 110, 70, 130, 50, 90, 120, 60];
       q("[data-hung]").forEach((li, n) => {
         const frame = li.querySelector("[data-work-frame]");
         gsap.timeline({ scrollTrigger: { trigger: li, start: "top 84%", once: true } })
           .fromTo(frame, { clipPath: "polygon(0% 0%, 0% 0%, -40% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 140% 0%, 100% 100%, 0% 100%)", duration: 1.5, ease: "expo.inOut" })
           .fromTo(li.querySelector("[data-work-img]"), { scale: 1.18 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0.2);
-        if (desktop) gsap.fromTo(li, { y: DEPTH[n] }, { y: -DEPTH[n], ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: true } });
+        if (desktop) gsap.fromTo(li, { y: DEPTH[n % DEPTH.length] }, { y: -DEPTH[n % DEPTH.length], ease: "none", scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: true } });
       });
 
       /* ---------- 04 · Ecosystem index rules in; the last line sets ---------- */

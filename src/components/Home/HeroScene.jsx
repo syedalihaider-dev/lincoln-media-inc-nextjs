@@ -3,7 +3,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import { CANVAS_WORK, LAUNCHES } from "@/data/work";
+import { PLATE_WORK, LAUNCHES } from "@/data/work";
 import { SERVICES } from "@/data/services";
 import { useAdaptiveDpr } from "@/components/Common/AdaptiveDpr";
 
@@ -29,7 +29,7 @@ function usePlates(count) {
     const pool = [];
     // Canvas plates take the even places (the headline's side, where dark screens keep it legible);
     // Sybrid's launches (white-ground images) the odd places, on the orb's side
-    const canvas = [...CANVAS_WORK].sort((x, y) => rank(x.slug) - rank(y.slug));
+    const canvas = [...PLATE_WORK].sort((x, y) => rank(x.slug) - rank(y.slug));
     const n = Math.max(canvas.length, LAUNCHES.length);
     for (let i = 0; i < n; i++) {
       if (canvas[i]) pool.push(canvas[i].image);

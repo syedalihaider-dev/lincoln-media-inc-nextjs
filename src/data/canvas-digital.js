@@ -6,7 +6,7 @@ import { CANVAS_PATH } from "./companies";
  *  - Canvas Digital's own website (canvasdigital.net, read 2026-12-08; research only, never linked):
  *    its tagline, its description as a business unit of Sybrid (a Lakson Group company), its offices
  *    and the services it lists;
- *  - the five projects already on this site (CANVAS_WORK in ./work), described only by what their
+ *  - the projects already on this site (CANVAS_WORK in ./work), described only by what their
  *    own screens show.
  * No statistics, client counts or awards: the site states none of its own.
  */
@@ -79,7 +79,7 @@ export const CANVAS = {
   work: {
     kicker: "On the canvas",
     title: "Built in the studio.",
-    lead: "Five projects by Canvas Digital — AI products, a CRM and an agency website — each shown whole, as its own screen shows it.",
+    lead: "Eight projects by Canvas Digital — AI products, a CRM, an agency website, an LED sign app, a timesheet portal and a tire tracker — each shown whole, as its own screen shows it.",
     items: CANVAS_WORK,
   },
 

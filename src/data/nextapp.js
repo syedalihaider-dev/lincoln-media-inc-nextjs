@@ -1,4 +1,5 @@
 import { NEXTAPP_PATH } from "./companies";
+import { APP_WORK } from "./work";
 
 /*
  * /nextapp — the NextApp company page. Every fact comes from NextApp's own website (nextappinc.com home
@@ -52,6 +53,13 @@ export const NEXTAPP = {
     ],
   },
 
+  // Selected work: the three projects from src/data/work.js (APP_WORK) — the same names, copy and
+  // screenshots as the homepage strip and /case-studies
+  work: {
+    kicker: "Selected work",
+    title: ["Three products.", "Three different jobs."],
+    items: APP_WORK,
+  },
   process: {
     kicker: "How it works",
     title: "From first idea to fully launched product.",

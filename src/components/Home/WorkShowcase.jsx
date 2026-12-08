@@ -11,6 +11,32 @@ import { StartButton } from "@/components/Common/CtaButtons";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n) => String(n).padStart(2, "0");
+const COUNT = { 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten" };
+
+// Each name's line arrangement on the cards, and its widest line in em (measured in the display face at
+// weight 800 with the name's tracking, plus 3% slack). The name is sized to fit that line inside its own
+// column, never beyond the section's original size, so it can't run into the notes or wrap a third line.
+const NAME_LINES = {
+  "lead-intelligence": [["Lead", "Intelligence"], 8.84],
+  reelmind: [["Reelmind"], 6.42],
+  "voxbook-ai": [["VoxBook AI"], 7.49],
+  "tracking-crm": [["Tracking", "CRM"], 6.39],
+  "branding-and-media": [["Branding &", "Media"], 7.71],
+  tts: [["TTS"], 2.36],
+  "marhofer-timesheet": [["Marhofer", "Timesheet"], 7.1],
+  "tire-eagle-app": [["Tire Eagle", "App"], 6.91],
+};
+// Height kept for the caption under a screen (default 330px in the CSS): more for the screens that are
+// taller than ~2:1 or carry a longer brief, so every card fits the pinned screen above the counter
+const ROOM_PX = { tts: "390px", "tire-eagle-app": "400px" };
+// Frames are never narrower than 1.8:1, so every card keeps the strip's proportions; a taller screen (Tire
+// Eagle's, 1.51:1) is still shown whole inside it (contain), on the frame's dark ground
+const frameAr = (c) => Math.max(c.image.width / c.image.height, 1.8);
+// a project without an entry: one word per line, sized for its longest word (~0.9em a letter)
+const nameLines = (c) => {
+  const [lines, em] = NAME_LINES[c.slug] || [c.name.split(" "), Math.max(...c.name.split(" ").map((w) => w.length)) * 0.9];
+  return { lines, em: (em * 1.03).toFixed(2) };
+};
 
 /**
  * Chapter IV — Selected work. A smoke-filled title card, then a pinned horizontal gallery (the track).
@@ -119,7 +145,7 @@ export default function WorkShowcase() {
             <span className={`${styles.bigLine} ${styles.bigRight}`} data-big="b"><span><em>Designed to be felt.</em></span></span>
           </h2>
           <p className={styles.introNote}>
-            <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM and an agency website.
+            <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM, an agency website, and apps for LED signs, timesheets and tire tracking.
           </p>
         </div>
       </div>
@@ -140,7 +166,7 @@ export default function WorkShowcase() {
               </h3>
               <span className={styles.brandRule} data-brand-rule aria-hidden="true" />
               <p className={styles.brandLead} data-brand-copy>
-                Canvas Digital is the creative and digital studio behind every project in this reel — AI products for finding leads, running content and reading books aloud, a CRM for running the business, and a website for a global agency.
+                Canvas Digital is the creative and digital studio behind every project in this reel — AI products for finding leads, running content and reading books aloud, a CRM for running the business, a website for a global agency, an app for LED signs, a timesheet portal for field workers and a tire tracker.
               </p>
               <p className={styles.brandNote} data-brand-copy>
                 Strategy, design and engineering under one roof, so each product is built around its own problem rather than a template.
@@ -151,17 +177,19 @@ export default function WorkShowcase() {
               </div>
             </div>
           </div>
-          {/* the five projects — shown, not linked (no detail pages) */}
+          {/* every project — shown, not linked (no detail pages) */}
           {CANVAS_WORK.map((c, i) => (
-            <article key={c.slug} id={i ? undefined : "work-first"} className={`${styles.card} ${i % 2 ? styles.low : ""}`} data-card aria-labelledby={`work-${c.slug}`}>
+            <article key={c.slug} id={i ? undefined : "work-first"} className={`${styles.card} ${i % 2 ? styles.low : ""}`} style={{ "--ar": frameAr(c).toFixed(3), "--room": ROOM_PX[c.slug] }} data-card aria-labelledby={`work-${c.slug}`}>
               {/* the full interface at its own proportions (contain): nothing on the screen is cut off */}
-              <figure className={styles.shot} data-shot style={{ aspectRatio: `${c.image.width} / ${c.image.height}` }}>
+              <figure className={styles.shot} data-shot style={{ aspectRatio: frameAr(c).toFixed(3) }}>
                 <Image src={c.image} alt={c.alt} fill sizes="(max-width: 900px) 92vw, 64vw" placeholder="blur" />
               </figure>
               <div className={styles.meta}>
                 <div className={styles.metaMain}>
                   <p className={styles.kick}><span>{pad(i + 1)}</span><span>{c.kind}</span><span>Canvas Digital</span></p>
-                  <h3 id={`work-${c.slug}`} className={styles.name} data-name>{c.name}</h3>
+                  <h3 id={`work-${c.slug}`} className={styles.name} style={{ "--em": nameLines(c).em }} data-name>
+                    {nameLines(c).lines.map((l) => <span key={l} className={styles.nameLine}>{l} </span>)}
+                  </h3>
                 </div>
                 <div className={styles.notes} data-notes>
                   <p className={styles.brief}>{c.brief}</p>
@@ -171,7 +199,7 @@ export default function WorkShowcase() {
             </article>
           ))}
           <div className={styles.outro}>
-            <p className={styles.outroText}>Five projects, five different problems. <em>Yours could be next.</em></p>
+            <p className={styles.outroText}>{COUNT[total] || total} projects, {(COUNT[total] || String(total)).toLowerCase()} different problems. <em>Yours could be next.</em></p>
             {/* the next step for a new brief, and the full portfolio for anyone still looking */}
             <div className={styles.outroActs}>
               <StartButton>Start a project</StartButton>

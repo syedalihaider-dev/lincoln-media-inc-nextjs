@@ -112,7 +112,7 @@
 .itemText { font: 300 14px/1.6 var(--lm-text); color: rgba(11, 11, 11, 0.66); }
 
 /* =====================================================================================
-   03 · On the canvas — a yellow wall; five works hung in black frames, shown whole
+   03 · On the canvas — a yellow wall; eight works hung in black frames, shown whole
    ===================================================================================== */
 .wall { position: relative; background: var(--cd-yellow); color: var(--cd-ink); padding: 16vh var(--lm-gutter) 18vh; }
 .wallHead { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 22px 6vw; max-width: 1500px; margin: 0 auto 12vh; }
@@ -127,6 +127,9 @@
 .hung:nth-child(3) { grid-column: 2 / 7; }
 .hung:nth-child(4) { grid-column: 7 / 13; margin-top: 12vh; }
 .hung:nth-child(5) { grid-column: 3 / 11; }
+.hung:nth-child(6) { grid-column: 1 / 7; }
+.hung:nth-child(7) { grid-column: 7 / 13; margin-top: 18vh; }
+.hung:nth-child(8) { grid-column: 3 / 10; }
 
 .work { display: grid; gap: 20px; }
 .workFrame { position: relative; display: block; padding: clamp(8px, 0.75vw, 14px); background: var(--cd-ink); }

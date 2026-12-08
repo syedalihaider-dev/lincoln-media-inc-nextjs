@@ -23,16 +23,17 @@ function Chevron({ className }) {
 
 /**
  * /nextapp — NextApp, built from its own identity: light grey, graphite and signal red; the diagonal
- * slabs of its brand artwork; its forward chevron; its line set in black label boxes. Five movements:
+ * slabs of its brand artwork; its forward chevron; its line set in black label boxes. Five movements and the selected work:
  *   01 Launch      — the slabs cut in on the diagonal; the brand's line types itself into label boxes
  *   02 What it is  — one sentence that lights word by word as you read it, then three principles
  *   03 What it builds — four chevron bands that shoot in from the left, a staircase pointing forward
+ *      Selected work  — three projects, each screen opened by a red chevron sweeping forward
  *   04 How it works   — six steps on one track (pinned, desktop); a red chevron runs the progress rail
  *   05 Ecosystem + close — the three companies as a chain of chevrons; one way forward
  * Server-rendered; NextAppMotion is the only client code. Every link stays on this site.
  */
 export default function NextAppPage() {
-  const { hero, about, capabilities, process, close } = NEXTAPP;
+  const { hero, about, capabilities, work, process, close } = NEXTAPP;
 
   return (
     <>
@@ -102,6 +103,40 @@ export default function NextAppPage() {
                     <span className={s.bandNo}>{pad(n + 1)}</span>
                     <h3 className={s.bandName}>{b.name}</h3>
                     <ul className={s.chips}>{b.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* ---------- Selected work — three screens, each opened by a chevron sweeping forward ---------- */}
+          <section className={s.work} aria-labelledby="nx-work" data-work>
+            <span className={s.workSlab} aria-hidden="true" />
+            <header className={s.workHead}>
+              <p className={`${s.kicker} ${s.kickerDark}`}><Chevron className={s.kickerMark} />{work.kicker}</p>
+              <h2 id="nx-work" className={s.h2}>{work.title.map((l, n) => <span key={l} className={n ? s.workTitleRed : undefined}>{l} </span>)}</h2>
+            </header>
+            <ol className={s.works}>
+              {work.items.map((w, n) => (
+                <li key={w.slug} className={`${s.workItem} ${n % 2 ? s.workFlip : ""}`} data-work-item>
+                  <div className={s.workMedia}>
+                    <span className={s.workTab} aria-hidden="true"><Chevron className={s.workTabMark} />{pad(n + 1)}</span>
+                    <figure className={s.workFrame} data-work-frame>
+                      <span className={s.workShot} style={{ aspectRatio: `${w.image.width} / ${w.image.height}` }}>
+                        <Image src={w.image} alt={w.alt} fill sizes="(max-width: 1024px) 92vw, 58vw" placeholder="blur" />
+                      </span>
+                    </figure>
+                  </div>
+                  <div className={s.workCopy} data-work-copy>
+                    <p className={s.workKind}>{w.kind}</p>
+                    <h3 className={s.workName}>
+                      <span className={s.workNameFill} data-work-fill aria-hidden="true" />
+                      <span className={s.workNameText} data-work-name>{w.name}</span>
+                    </h3>
+                    <p className={s.workBrief}>{w.brief}</p>
+                    <ul className={s.workChips} aria-label={`${w.name}: what's inside`}>
+                      {w.features.split(" · ").map((f) => <li key={f}>{f}</li>)}
+                    </ul>
                   </div>
                 </li>
               ))}

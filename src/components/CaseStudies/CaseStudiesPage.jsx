@@ -8,6 +8,9 @@ import { ROBOTS } from "@/config/site";
 
 const Gallery = dynamic(() => import("./Gallery/Gallery"));
 const Assembly = dynamic(() => import("./Assembly/Assembly"));
+const Signal = dynamic(() => import("./Signal/Signal"));
+const Ledger = dynamic(() => import("./Ledger/Ledger"));
+const Matchcut = dynamic(() => import("./Matchcut/Matchcut"));
 const Iris = dynamic(() => import("./Iris/Iris"));
 const Lettering = dynamic(() => import("./Lettering/Lettering"));
 const Index = dynamic(() => import("./Index/Index"));
@@ -15,11 +18,13 @@ const Finale = dynamic(() => import("./Finale/Finale"));
 const WallLabel = dynamic(() => import("./WallLabel/WallLabel"));
 
 /**
- * /case-studies — Canvas Digital's five projects as an exhibition in five rooms (src/data/case-studies.js
+ * /case-studies — Canvas Digital's projects as an exhibition in eight rooms (src/data/case-studies.js
  * says which project each room shows), each with its own technique, so no two scrolls feel alike:
  *   opening collage of the projects' screens → plate opens into Lead Intelligence (pinned) ·
  *   Branding & Media, a horizontal corridor (pinned) · Reelmind, slices assembling in WebGL (pinned) ·
- *   VoxBook AI, a fly-through of lettering (pinned) · Tracking CRM, an iris on paper and a cut
+ *   VoxBook AI, a fly-through of lettering (pinned) · TTS, resolving out of an LED dot sheet (pinned) ·
+ *   Marhofer Timesheet, filed together panel by panel (pinned) · Tire Eagle App, its yellow cut down into
+ *   the app's own header bar (pinned) · Tracking CRM, an iris on paper and a cut
  *   to black (pinned) · the collection index with a cursor preview (and Sybrid's launches) · the
  *   final frame. A wall label moves between rooms.
  * All project text is real HTML (headings, wall-label <dl>s). The projects have no detail pages, so
@@ -33,6 +38,9 @@ export default function CaseStudiesPage() {
         <Gallery />
         <Assembly />
         <Lettering />
+        <Signal />
+        <Ledger />
+        <Matchcut />
         <Iris />
         <Index />
         <Finale />

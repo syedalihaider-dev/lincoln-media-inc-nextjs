@@ -97,6 +97,42 @@
 .band:hover .chips li { border-color: rgba(17, 17, 17, 0.45); }
 
 /* =====================================================================================
+   Selected work — three screens on near-white, each in a graphite frame that a red chevron opens
+   ===================================================================================== */
+.work { position: relative; isolation: isolate; background: var(--nx-white); padding: 16vh var(--lm-gutter) 14vh; overflow: clip; }
+/* one graphite plane cut on the diagonal at the top right, as in the brand's artwork */
+.workSlab { position: absolute; inset: 0; z-index: -1; background: var(--nx-ink); clip-path: polygon(80% 0, 100% 0, 100% 16%); }
+.workHead { display: grid; gap: 22px; margin-bottom: 10vh; max-width: 1500px; }
+.workHead .h2 > span { display: block; } /* one sentence per line */
+.workTitleRed { color: var(--nx-red); }
+.works { list-style: none; display: grid; gap: 16vh; max-width: 1500px; }
+.workItem { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 5vw; }
+.workFlip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.workFlip .workMedia { order: 2; }
+
+.workMedia { position: relative; display: grid; gap: 14px; }
+/* the number rides on the brand's chevron; it steps forward when you point at the project */
+.workTab { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1 var(--lm-text); letter-spacing: 0.12em; color: var(--nx-ink); }
+.workTabMark { width: 18px; height: 18px; fill: var(--nx-red); transition: transform 0.6s var(--lm-ease); }
+.workItem:hover .workTabMark { transform: translateX(8px); }
+.workFrame { margin: 0; padding: clamp(8px, 0.8vw, 14px); border-radius: 22px; background: var(--nx-ink);
+  box-shadow: 0 40px 80px -48px rgba(17, 17, 17, 0.75); transition: transform 0.7s var(--lm-ease), box-shadow 0.7s var(--lm-ease); }
+.workItem:hover .workFrame { transform: translateY(-8px); box-shadow: 0 54px 90px -50px rgba(17, 17, 17, 0.8); }
+.workShot { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--nx-grey); }
+.workShot img { object-fit: contain; }
+
+.workCopy { display: grid; gap: 20px; justify-items: start; }
+.workKind { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--nx-red); font: 600 12px/1 var(--lm-text); letter-spacing: 0.14em; text-transform: uppercase; color: #c81c00; }
+/* the name in a black label box, like the line in the hero */
+.workName { position: relative; margin: 0; padding: 0.12em 0.32em 0.16em; font: 700 clamp(28px, 3vw, 56px)/1.05 var(--lm-display); letter-spacing: -0.045em; }
+.workNameFill { position: absolute; inset: 0; background: var(--nx-ink); transform-origin: 0 50%; }
+.workNameText { position: relative; display: block; color: var(--nx-white); }
+.workBrief { font: 400 clamp(15px, 1.1vw, 18px)/1.7 var(--lm-text); color: rgba(17, 17, 17, 0.78); max-width: 46ch; }
+.workChips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.workChips li { padding: 8px 14px; border-radius: 999px; background: var(--nx-grey); font: 500 13px/1.1 var(--lm-text); color: var(--nx-ink); transition: background-color 0.4s, color 0.4s; }
+.workItem:hover .workChips li { background: var(--nx-ink); color: var(--nx-white); }
+
+/* =====================================================================================
    04 · How it works — six steps on one track; pinned and driven sideways on desktop
    ===================================================================================== */
 .process { position: relative; background: var(--nx-ink); color: var(--nx-white); padding: 16vh var(--lm-gutter) 14vh; scroll-margin-top: 0; }
@@ -166,6 +202,10 @@ a.linkInner:focus-visible { outline: 2px solid var(--nx-red); outline-offset: -6
   .closeBlack { clip-path: polygon(88% 0, 100% 0, 100% 100%, 80% 100%); }
   .closeRed { clip-path: polygon(84% 100%, 87% 100%, 100% 40%, 100% 30%); }
   .chain { max-width: none; }
+  .workItem, .workFlip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .workFlip .workMedia { order: 0; }
+  .works { gap: 12vh; }
+  .workSlab { clip-path: polygon(70% 0, 100% 0, 100% 9%); }
 }
 @media (max-width: 760px) {
   .slabInk { clip-path: polygon(0 97%, 60% 88%, 62% 90%, 0 100%); }
@@ -178,4 +218,6 @@ a.linkInner:focus-visible { outline: 2px solid var(--nx-red); outline-offset: -6
 }
 @media (prefers-reduced-motion: reduce) {
   .slab, .logo, .labelFill, .labelText, .intro, .actions, .meta { animation: none !important; }
+  .workFrame, .workTabMark { transition: none; }
+  .workItem:hover .workFrame, .workItem:hover .workTabMark { transform: none; }
 }

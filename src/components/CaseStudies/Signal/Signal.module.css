@@ -1,0 +1,88 @@
+/* Room VI — a dark room lit like an LED sign: red dots, black ground. */
+.signal {
+  position: relative;
+  color: var(--lm-paper);
+  background: radial-gradient(70% 60% at 78% 50%, rgba(214, 24, 36, 0.2), transparent 70%), #07070a;
+  overflow: clip;
+  --k: #ff5a60;
+}
+
+.stage { position: relative; display: grid; gap: 48px; padding: 110px var(--lm-gutter) 100px; }
+
+/* the name behind everything, drawn in LED dots */
+.ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  margin: 0;
+  font: 800 min(44vw, 520px)/0.8 var(--lm-display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.55;
+  /* kept clear of the wall label: the dots fade in from behind the screen, not behind the text */
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 48%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 48%);
+}
+.ghost span {
+  display: inline-block;
+  color: transparent;
+  background: radial-gradient(circle, rgba(255, 64, 70, 0.75) 0 2.2px, transparent 2.8px) 0 0 / 11px 11px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  will-change: transform;
+}
+
+.copy { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; }
+/* on narrow screens the longest word (--word letters) still fits between the gutters */
+.title { margin: 0; font-size: clamp(56px, min(26vw, (100vw - 2 * var(--lm-gutter)) * 1.18 / var(--word, 6)), 200px); }
+.brief { font: 400 clamp(15px, 1.15vw, 18px)/1.7 var(--lm-text); color: rgba(238, 241, 247, 0.8); max-width: 44ch; }
+.facts { width: 100%; max-width: 520px; --rule: rgba(238, 241, 247, 0.16); }
+
+.media { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.shot { position: relative; grid-column: 1 / -1; margin: 0; overflow: hidden; border-radius: 12px; background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 90, 96, 0.22), 0 0 90px -20px rgba(214, 24, 36, 0.55), 0 50px 100px -50px rgba(0, 0, 0, 0.9); }
+.img { position: absolute; inset: 0; will-change: transform; }
+.img img { object-fit: contain; }
+/* the dot sheet: black, pierced on an LED grid — the screen shows through the holes until it opens */
+.sheet {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 0 2.6px, #07070a 3.2px) 0 0 / 8px 8px;
+  will-change: transform, opacity;
+}
+.lens { --lens-edge: rgba(255, 90, 96, 0.7); }
+.phone { width: 62%; justify-self: center; }
+.sign { align-self: end; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { display: none; }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
+}
+
+/* Desktop with motion: one pinned screen — the wall label on the left, the screen and its lenses right */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    height: 100vh;
+    height: 100svh;
+    grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
+    align-items: center;
+    gap: 7vw;
+    padding: calc(var(--lm-header-h) + 2vh) var(--lm-gutter) 6vh;
+  }
+  .title { font-size: clamp(80px, 9vw, 170px); }
+  .media { display: block; }
+  .shot { width: 100%; max-height: 64vh; margin-left: auto; max-width: calc(64vh * 1.823); }
+  .lens { position: absolute; }
+  .phone { width: min(11vw, 17vh); right: -1.5vw; top: -7vh; }
+  .sign { width: min(19vw, 30vh * 16 / 9); left: -4.5vw; bottom: -9vh; }
+}
+
+/* the kicker wraps as one line of text in the narrow column, not as two squeezed columns */
+.copy > div:first-child > p { flex-wrap: wrap; row-gap: 6px; }

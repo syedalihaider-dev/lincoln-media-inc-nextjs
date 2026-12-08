@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { STUDIO } from "@/data/case-studies";
 import c from "./common.module.css";
 
@@ -52,3 +53,17 @@ export function Facts({ room, className = "", item }) {
   );
 }
 
+
+/**
+ * A detail lens: a crop of a project's own screenshot (cover at `pos`, then `zoom` about `origin`).
+ * Rooms place and move the figure; on a mouse it lifts and sharpens its edge when pointed at.
+ */
+export function Lens({ image, lens, className = "", sizes = "24vw", ...rest }) {
+  return (
+    <figure className={`${c.lens} ${className}`} style={{ aspectRatio: lens.a }} {...rest}>
+      <span className={c.lensIn} style={{ "--zoom": lens.zoom, "--origin": lens.origin }}>
+        <Image src={image} alt={lens.alt} fill sizes={sizes} style={{ objectPosition: lens.pos }} />
+      </span>
+    </figure>
+  );
+}

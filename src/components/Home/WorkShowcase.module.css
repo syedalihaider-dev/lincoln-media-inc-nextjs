@@ -51,7 +51,7 @@
 /* A product: its interface whole (object-fit: contain, at the screenshot's own ratio), on a plain frame,
    then the name and notes beneath. Cards are articles, not links — no detail pages yet. The width is
    capped by the screen height too, so the frame and its caption always fit inside the pinned view. */
-.card { position: relative; flex: 0 0 auto; width: min(62vw, 1080px, (100vh - 330px) * 2.05); display: grid; gap: 26px; color: var(--lm-paper); margin-top: -7vh; }
+.card { position: relative; flex: 0 0 auto; width: min(62vw, 1080px, (100vh - var(--room, 330px)) * var(--ar, 2.05)); /* --ar: the screenshot's own aspect; --room: more space kept for the notes under a taller screen (its name may wrap), so it still fits the pinned screen */ display: grid; gap: 26px; color: var(--lm-paper); margin-top: -7vh; }
 .low { margin-top: 9vh; }
 .shot { position: relative; margin: 0; width: 100%; overflow: hidden; border-radius: 14px; background: var(--lm-ink-2);
   box-shadow: 0 0 0 1px rgba(238, 241, 247, 0.12), 0 70px 120px -60px rgba(0, 0, 0, 0.95); }
@@ -70,14 +70,23 @@
     repeating-linear-gradient(90deg, rgba(238, 241, 247, 0.16) 0 14px, transparent 14px 34px) top / 100% 8px no-repeat;
 }
 
-.meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 14px 4vw; }
-.metaMain { display: grid; gap: 12px; }
+.meta { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 14px 4vw; }
+/* the name column is a size container: the name fits its widest line (--em, set per project) to it */
+.metaMain { display: grid; gap: 12px; container-type: inline-size; }
 .notes { display: grid; gap: 12px; }
 .kick { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 500 10px var(--lm-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--lm-accent); }
 .kick span:last-child { color: var(--lm-mute); }
-.name { font: 800 clamp(30px, 3.6vw, 70px)/0.92 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; margin-left: -0.04em; transform-origin: left; }
+.name { font: 800 min(clamp(30px, 3.6vw, 70px), 100cqi / var(--em, 9))/0.92 var(--lm-display); letter-spacing: -0.045em; text-transform: uppercase; margin-left: -0.04em; transform-origin: left; }
+.nameLine { display: block; white-space: nowrap; }
 .brief { font: 300 15px/1.6 var(--lm-light); color: rgba(238, 241, 247, 0.84); max-width: 46ch; }
 .tags { font: 500 10px var(--lm-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lm-mute); }
+
+/* short laptop screens: a slightly tighter caption, so every card clears the counter beneath it */
+@media (max-height: 760px) and (min-width: 901px) {
+  .card { gap: 20px; }
+  .notes { gap: 8px; }
+  .brief { line-height: 1.52; }
+}
 
 /* justify-items: start — the buttons keep their own width instead of stretching across the column */
 .outro { flex: 0 0 auto; width: 34vw; display: grid; gap: 34px; align-content: center; justify-items: start; padding-right: 6vw; }
@@ -98,7 +107,7 @@
   .low { margin: 0; }
   .shot { border-radius: 10px; }
   .meta { grid-template-columns: 1fr; gap: 14px; }
-  .name { font-size: clamp(30px, 9.4vw, 64px); }
+  .name { font-size: min(clamp(30px, 9.4vw, 64px), 100cqi / var(--em, 9)); }
   .card::after { display: none; }
   .outro { width: auto; padding: 0; }
   /* the introduction leads the vertical sequence; the icon sits up behind the logo */

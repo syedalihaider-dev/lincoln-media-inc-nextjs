@@ -117,7 +117,7 @@ export default function Header({ inSite, active, base = "", current = null, soli
                 );
               }
               return (
-                <li key={n.href} ref={megaRef} className={`${styles.hasMega} ${mega ? styles.megaOpen : ""}`}onPointerEnter={(e) => e.pointerType === "mouse" && openMega()} onPointerLeave={(e) => e.pointerType === "mouse" && closeMega()}>
+                <li key={n.href} ref={megaRef} className={`${styles.hasMega} ${mega ? styles.megaOpen : ""}`} onPointerEnter={(e) => e.pointerType === "mouse" && openMega()} onPointerLeave={(e) => e.pointerType === "mouse" && closeMega()}>
                   <a href={href} className={`${styles.link} ${isActive || mega ? styles.active : ""}`} aria-current={isActive ? "page" : undefined}>
                     <span className={styles.roll}><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span>
                   </a>
