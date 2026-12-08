@@ -14,7 +14,7 @@ const Hero = dynamic(() => import("./Hero"));
 const Manifesto = dynamic(() => import("./Manifesto"));
 const Services = dynamic(() => import("./Services"));
 const WorkShowcase = dynamic(() => import("./WorkShowcase"));
-const NextAppWork = dynamic(() => import("./NextAppWork"));
+// const NextAppWork = dynamic(() => import("./NextAppWork"));
 const Launches = dynamic(() => import("./Launches"));
 const Industries = dynamic(() => import("./Industries"));
 const Technology = dynamic(() => import("./Technology"));
@@ -229,7 +229,7 @@ export default function HomeSite() {
         <Suspense fallback={null}><HydrateGate index={2}><Manifesto /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={3}><Services /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={4}><WorkShowcase /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={5}><NextAppWork /></HydrateGate></Suspense>
+        {/* <Suspense fallback={null}><HydrateGate index={5}><NextAppWork /></HydrateGate></Suspense> */}
         <Suspense fallback={null}><HydrateGate index={6}><Launches /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={7}><Industries /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={8}><Technology /></HydrateGate></Suspense>
