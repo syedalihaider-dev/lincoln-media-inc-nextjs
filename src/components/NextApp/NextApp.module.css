@@ -131,6 +131,9 @@
 .workChips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .workChips li { padding: 8px 14px; border-radius: 999px; background: var(--nx-grey); font: 500 13px/1.1 var(--lm-text); color: var(--nx-ink); transition: background-color 0.4s, color 0.4s; }
 .workItem:hover .workChips li { background: var(--nx-ink); color: var(--nx-white); }
+/* a project with its own page (CREW LEDGER): its screen links there, and a button follows the chips */
+.workMore { margin-top: 6px; }
+a.workShot:focus-visible { outline: 2px solid var(--nx-red); outline-offset: 4px; }
 
 /* =====================================================================================
    04 · How it works — six steps on one track; pinned and driven sideways on desktop

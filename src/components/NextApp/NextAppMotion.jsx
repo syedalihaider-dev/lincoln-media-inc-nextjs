@@ -67,7 +67,7 @@ export default function NextAppMotion() {
           .fromTo(frame.querySelector("img"), { scale: 1.14 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0.25)
           .fromTo(item.querySelector("[data-work-fill]"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, 0.35)
           .fromTo(item.querySelector("[data-work-name]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, 0.8)
-          .from(item.querySelectorAll("[data-work-copy] > p, [data-work-copy] li"), { y: 18, opacity: 0, duration: 0.8, stagger: 0.05 }, 0.6);
+          .from(item.querySelectorAll("[data-work-copy] > p, [data-work-copy] li, [data-work-more]"), { y: 18, opacity: 0, duration: 0.8, stagger: 0.05 }, 0.6);
       });
 
       /* ---------- 04 · How it works: the track runs sideways; a chevron leads the rail ---------- */

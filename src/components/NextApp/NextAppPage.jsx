@@ -122,9 +122,16 @@ export default function NextAppPage() {
                   <div className={s.workMedia}>
                     <span className={s.workTab} aria-hidden="true"><Chevron className={s.workTabMark} />{pad(n + 1)}</span>
                     <figure className={s.workFrame} data-work-frame>
-                      <span className={s.workShot} style={{ aspectRatio: `${w.image.width} / ${w.image.height}` }}>
-                        <Image src={w.image} alt={w.alt} fill sizes="(max-width: 1024px) 92vw, 58vw" placeholder="blur" />
-                      </span>
+                      {w.href ? (
+                        // a project with its own page: the screen opens it too (the button beside it is the keyboard way)
+                        <a href={w.href} className={s.workShot} style={{ aspectRatio: `${w.image.width} / ${w.image.height}` }} tabIndex={-1}>
+                          <Image src={w.image} alt={w.alt} fill sizes="(max-width: 1024px) 92vw, 58vw" placeholder="blur" />
+                        </a>
+                      ) : (
+                        <span className={s.workShot} style={{ aspectRatio: `${w.image.width} / ${w.image.height}` }}>
+                          <Image src={w.image} alt={w.alt} fill sizes="(max-width: 1024px) 92vw, 58vw" placeholder="blur" />
+                        </span>
+                      )}
                     </figure>
                   </div>
                   <div className={s.workCopy} data-work-copy>
@@ -137,6 +144,11 @@ export default function NextAppPage() {
                     <ul className={s.workChips} aria-label={`${w.name}: what's inside`}>
                       {w.features.split(" · ").map((f) => <li key={f}>{f}</li>)}
                     </ul>
+                    {w.href && (
+                      <div className={s.workMore} data-work-more>
+                        <Button href={w.href} icon="right" aria-label={`View case study: ${w.name}`}>View case study</Button>
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}

@@ -78,7 +78,7 @@ export default function NextAppWork() {
         const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 78%", once: true } });
         tl.fromTo(row.querySelectorAll("[data-name-word]"), { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: 1.1, stagger: 0.08 })
           .from(row.querySelectorAll("[data-kick] > *"), { x: -14, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.15);
-        // notes only where a project has them (TTS, for now)
+        // notes only where a project has them (a brief, and a link to the project's own page)
         const notes = row.querySelectorAll("[data-notes] > *");
         // (white on the plane: they wait until the plane has opened under them)
         if (notes.length) gsap.from(notes, { y: 20, opacity: 0, duration: 0.9, stagger: 0.08, scrollTrigger: { trigger: row, start: "top 40%", once: true } });
@@ -168,16 +168,30 @@ export default function NextAppWork() {
                   {/* the screen whole, at its own proportions: a frame on the plane, never cropped */}
                   <div className={styles.frame} data-frame>
                     <div className={styles.hover}>
-                      <figure className={styles.shot} style={{ aspectRatio: `${p.image.width} / ${p.image.height}` }}>
-                        <Image src={p.image} alt={p.alt} fill sizes="(max-width: 900px) 92vw, 52vw" placeholder="blur" />
-                      </figure>
+                      {p.href ? (
+                        // a project with its own page: the screen opens it too (the button in the notes is the keyboard way)
+                        <a href={p.href} className={styles.shotLink} tabIndex={-1}>
+                          <figure className={styles.shot} style={{ aspectRatio: `${p.image.width} / ${p.image.height}` }}>
+                            <Image src={p.image} alt={p.alt} fill sizes="(max-width: 900px) 92vw, 52vw" placeholder="blur" />
+                          </figure>
+                        </a>
+                      ) : (
+                        <figure className={styles.shot} style={{ aspectRatio: `${p.image.width} / ${p.image.height}` }}>
+                          <Image src={p.image} alt={p.alt} fill sizes="(max-width: 900px) 92vw, 52vw" placeholder="blur" />
+                        </figure>
+                      )}
                       <Chevron className={styles.tab} />
                     </div>
                   </div>
                 </div>
-                {p.brief && (
+                {(p.brief || p.href) && (
                   <div className={styles.notes} data-notes>
-                    <p className={styles.brief}>{p.brief}</p>
+                    {p.brief && <p className={styles.brief}>{p.brief}</p>}
+                    {p.href && (
+                      <div className={styles.more}>
+                        <Button href={p.href} icon="right" aria-label={`View case study: ${p.name}`}>View case study</Button>
+                      </div>
+                    )}
                   </div>
                 )}
               </article>

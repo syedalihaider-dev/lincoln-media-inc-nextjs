@@ -1,0 +1,215 @@
+/* /nextapp/love-on-life: LOVE ON LIFE's own world, taken from the app. The ice-white (#F7FDFF) and blush
+   of its screens, its magenta (#A71980, every "Join"), the cyan-to-magenta of its heart, and the navy
+   (#020B1B → #06213A) of its splash. Soft, rounded, warm. The shared Button is recoloured per ground in
+   .onLight / .onDark (white label on magenta, AA). */
+.page {
+  --ll-ice: #f7fdff;
+  --ll-blush: #fff3fb;
+  --ll-pink: #ffe3f4;
+  --ll-magenta: #a71980;
+  --ll-orchid: #d23cab;
+  --ll-cyan: #2bbfe0;
+  --ll-navy: #020b1b;
+  --ll-navy-2: #06213a;
+  --ll-ink: #121833;
+  --ll-muted: rgba(18, 24, 51, 0.68);
+  --ll-grad: linear-gradient(100deg, var(--ll-cyan), #7b6fd8 45%, var(--ll-orchid) 75%, var(--ll-magenta));
+  position: relative;
+  background: var(--ll-ice);
+  color: var(--ll-ink);
+  overflow: clip;
+}
+
+/* the shared Button, recoloured for LOVE ON LIFE */
+.onLight { --lm-accent: var(--ll-magenta); --lm-ink: #ffffff; --lm-paper: var(--ll-ink); }
+.onDark { --lm-accent: #e04db8; --lm-ink: #ffffff; --lm-paper: #f7fdff; }
+
+.kicker { display: inline-flex; align-items: center; gap: 12px; font: 600 12px/1 var(--lm-text); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ll-magenta); }
+.kickerOnDark { color: #f6a9de; }
+.kickerHeart { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px -6px rgba(167, 25, 128, 0.45); }
+.kickerOnDark .kickerHeart { background: rgba(255, 255, 255, 0.08); box-shadow: none; }
+.heart { width: 16px; height: 16px; fill: var(--ll-orchid); flex: none; }
+.h2 { font: 700 clamp(30px, 3.9vw, 70px)/1.04 var(--lm-display); letter-spacing: -0.045em; max-width: 18ch; text-wrap: balance; }
+.head { display: grid; gap: 22px; justify-items: start; }
+
+/* the phone: a soft white body, like the app's own cards */
+.phone { margin: 0; padding: 7px; border-radius: 42px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(167, 25, 128, 0.08), 0 40px 80px -36px rgba(80, 20, 90, 0.45), 0 14px 30px -18px rgba(43, 191, 224, 0.35); }
+.phoneGlass { position: relative; display: block; aspect-ratio: 880 / 1912; min-height: 0; overflow: clip; border-radius: 35px; background: var(--ll-ice); }
+.phoneGlass img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+
+/* the rays: a cyan-to-magenta wheel cut into spokes and a ring, turning slowly */
+.rays { position: absolute; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, var(--ll-cyan), #8d6fe0, var(--ll-orchid), var(--ll-magenta), #8d6fe0, var(--ll-cyan));
+  -webkit-mask-image: repeating-conic-gradient(#000 0deg 1.3deg, transparent 1.3deg 9deg), radial-gradient(circle, transparent 41%, #000 43%, #000 60%, transparent 70%);
+  mask-image: repeating-conic-gradient(#000 0deg 1.3deg, transparent 1.3deg 9deg), radial-gradient(circle, transparent 41%, #000 43%, #000 60%, transparent 70%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: llTurn 90s linear infinite; }
+@keyframes llTurn { to { transform: rotate(360deg); } }
+
+/* =====================================================================================
+   A · Hero — ice-white, the app's own event cards fanned behind its phone
+   ===================================================================================== */
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy stage" "meta meta";
+  gap: 6vh 4vw; min-height: 100vh; min-height: 100svh; padding: calc(74px + 7vh) var(--lm-gutter) 6vh; }
+.heroWash { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(42% 50% at 76% 42%, rgba(210, 60, 171, 0.2), transparent 70%), radial-gradient(36% 40% at 62% 70%, rgba(43, 191, 224, 0.2), transparent 70%), linear-gradient(180deg, var(--ll-ice), var(--ll-blush)); }
+.heroCopy { grid-area: copy; align-self: center; display: grid; justify-items: start; gap: clamp(16px, 2.4vh, 26px); min-width: 0; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; font: 500 11px/1.4 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(18, 24, 51, 0.5); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; opacity: 0.5; }
+.crumbs a:hover { color: var(--ll-magenta); }
+.crumbs [aria-current] { color: var(--ll-magenta); }
+.heroLogo { width: clamp(96px, 8vw, 140px); height: auto; animation: llPop 1.3s var(--lm-ease) 0.1s both; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 600 12px/1.3 var(--lm-text); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ll-muted); animation: llRise 1.2s var(--lm-ease) 0.2s both; }
+.hash { letter-spacing: 0.06em; text-transform: none; color: var(--ll-magenta); }
+.title { display: grid; font: 800 clamp(40px, 5.4vw, 96px)/1 var(--lm-display); letter-spacing: -0.05em; }
+.titleLine { display: block; overflow: clip; padding-bottom: 0.08em; }
+.titleLine > span { display: block; animation: llLine 1.3s var(--lm-ease) calc(0.25s + var(--i) * 0.12s) both; }
+.titleGrad > span { background: var(--ll-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro { max-width: 50ch; font: 400 clamp(15px, 1.12vw, 19px)/1.7 var(--lm-text); color: var(--ll-muted); animation: llRise 1.2s var(--lm-ease) 0.7s both; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.heroCopy .actions { animation: llRise 1.2s var(--lm-ease) 0.85s both; }
+
+.heroStage { grid-area: stage; position: relative; display: grid; place-items: center; min-height: min(70vh, 640px); }
+.heroRays { width: min(118%, 760px); animation-duration: 120s; opacity: 0.55; }
+.fan { position: absolute; inset: 0; display: grid; place-items: center; }
+.fanCard { grid-area: 1 / 1; width: clamp(150px, 15vw, 250px); }
+.fanCard img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(60, 10, 70, 0.55); animation: llFan 1.6s var(--lm-ease) 0.45s both; }
+.fanCard_0 img { --fan: translate(-92%, -6%) rotate(-13deg); transform: var(--fan); }
+.fanCard_1 img { --fan: translate(0, -24%) rotate(2deg); transform: var(--fan); }
+.fanCard_2 img { --fan: translate(92%, 2%) rotate(12deg); transform: var(--fan); }
+.heroPhone { position: relative; width: min(300px, 32vh, 62vw); transform: translateY(12%); }
+.heroPhone > .phone { animation: llPhone 1.5s var(--lm-ease) 0.3s both; }
+.meta { grid-area: meta; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; animation: llRise 1.2s var(--lm-ease) 1s both; }
+.meta > div { padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(167, 25, 128, 0.1); }
+.meta dt { margin-bottom: 8px; font: 600 11px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ll-magenta); }
+.meta dd { font: 500 clamp(13px, 0.95vw, 15px)/1.45 var(--lm-text); color: var(--ll-ink); }
+
+@keyframes llRise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes llPop { from { opacity: 0; transform: scale(0.7) rotate(-8deg); } }
+@keyframes llLine { from { transform: translateY(105%); } }
+@keyframes llPhone { from { opacity: 0; transform: translateY(18%) scale(0.94); } }
+@keyframes llFan { from { opacity: 0; transform: translate(0, 10%) rotate(0deg) scale(0.9); } to { opacity: 1; transform: var(--fan); } }
+
+/* =====================================================================================
+   B · In its own words — the FAQ's answer, lit word by word
+   ===================================================================================== */
+.about { display: grid; justify-items: center; gap: 4vh; padding: 16vh var(--lm-gutter) 14vh; text-align: center; background: var(--ll-blush); }
+.quote { margin: 0; display: grid; gap: 3vh; justify-items: center; }
+.quote p { max-width: 26ch; font: 700 clamp(26px, 3.4vw, 60px)/1.18 var(--lm-display); letter-spacing: -0.04em; color: var(--ll-ink); text-wrap: balance; }
+.quote p::before { content: "“"; color: var(--ll-orchid); }
+.quote p::after { content: "”"; color: var(--ll-orchid); }
+.quote footer { font: 600 12px/1 var(--lm-text); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ll-muted); }
+
+/* =====================================================================================
+   C · Two sides — events & tickets beside community
+   ===================================================================================== */
+.sides { display: grid; gap: 7vh; padding: 14vh var(--lm-gutter); background: linear-gradient(180deg, var(--ll-blush), var(--ll-ice) 40%); }
+.sideRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.side { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 28px; min-width: 0; padding: clamp(28px, 3.4vw, 56px) clamp(24px, 3vw, 52px) 0; border-radius: 44px; overflow: clip; }
+.side_magenta { background: radial-gradient(80% 60% at 90% 100%, rgba(210, 60, 171, 0.32), transparent 70%), linear-gradient(160deg, #fff, var(--ll-pink)); }
+.side_cyan { background: radial-gradient(80% 60% at 10% 100%, rgba(43, 191, 224, 0.34), transparent 70%), linear-gradient(200deg, #fff, #dcf5fc); }
+.sideCopy { display: grid; gap: 14px; align-content: start; }
+.sideTag { font: 700 13px/1 var(--lm-display); color: var(--ll-magenta); }
+.side_cyan .sideTag { color: #1592b0; }
+.sideName { font: 700 clamp(24px, 2.3vw, 40px)/1.05 var(--lm-display); letter-spacing: -0.04em; }
+.sideLead { max-width: 40ch; font: 400 clamp(14px, 1.05vw, 17px)/1.65 var(--lm-text); color: var(--ll-muted); }
+.points { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
+.points li { display: flex; gap: 10px; align-items: flex-start; font: 500 clamp(13px, 0.98vw, 16px)/1.5 var(--lm-text); }
+.points .heart { margin-top: 3px; }
+.side_cyan .points .heart { fill: #1aa7c7; }
+.sidePhones { display: flex; justify-content: center; align-items: flex-start; min-height: clamp(300px, 30vw, 440px); }
+.sidePhone { width: clamp(150px, 13.5vw, 230px); }
+.sidePhone_0 > .phone { transform: rotate(-5deg); }
+.sidePhone_1 { margin-left: -6%; }
+.sidePhone_1 > .phone { transform: translateY(14%) rotate(5deg); }
+
+/* =====================================================================================
+   D · The loop — navy, the screens on a track (it rides sideways on desktop)
+   ===================================================================================== */
+.loop { position: relative; isolation: isolate; color: #f7fdff; background: radial-gradient(60% 70% at 80% 20%, rgba(167, 25, 128, 0.35), transparent 70%), radial-gradient(50% 60% at 10% 90%, rgba(43, 191, 224, 0.22), transparent 70%), linear-gradient(180deg, var(--ll-navy), var(--ll-navy-2)); }
+.loopInner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6vh; padding: 14vh 0 12vh; }
+.loopHead { display: grid; gap: 22px; justify-items: start; padding: 0 var(--lm-gutter); }
+.loopViewport { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: var(--lm-gutter); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.loopViewport::-webkit-scrollbar { display: none; }
+.loopTrack { list-style: none; display: flex; gap: clamp(18px, 3vw, 56px); width: max-content; padding: 2vh var(--lm-gutter) 4vh; }
+.loopStep { display: grid; grid-template-columns: auto clamp(200px, 17vw, 260px); align-items: center; gap: clamp(18px, 2vw, 32px); scroll-snap-align: start; }
+.loopPhone { width: min(250px, 58vw); }
+.loopNote { display: grid; gap: 12px; }
+.loopNo { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 13px/1 var(--lm-display); color: #fff; background: var(--ll-grad); }
+.loopName { font: 700 clamp(24px, 2.3vw, 40px)/1 var(--lm-display); letter-spacing: -0.04em; }
+.loopText { font: 400 clamp(14px, 1vw, 16px)/1.65 var(--lm-text); color: rgba(247, 253, 255, 0.72); }
+.loopBack { display: grid; place-items: center; align-content: center; gap: 14px; width: clamp(180px, 16vw, 260px); aspect-ratio: 1; align-self: center; border-radius: 50%; font: 600 12px/1.3 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; text-align: center; color: rgba(247, 253, 255, 0.7); box-shadow: inset 0 0 0 1px rgba(246, 169, 222, 0.4); }
+.loopBackArrow { font: 400 44px/1 var(--lm-text); color: #f6a9de; }
+.loopBar { display: none; }
+
+@media (min-width: 1025px) and (min-height: 620px) {
+  .loopInner { height: 100vh; min-height: 620px; grid-template-rows: auto 1fr auto; gap: 3vh; padding: calc(74px + 5vh) 0 6vh; }
+  .loopViewport { overflow: clip; scroll-snap-type: none; display: grid; align-items: center; }
+  .loopTrack { padding-top: 0; padding-bottom: 0; }
+  .loopPhone { width: min(240px, calc((100vh - 420px) * 0.42)); transform-origin: 50% 80%; }
+  .loopBar { display: block; margin: 0 var(--lm-gutter); height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: clip; }
+  .loopBar span { display: block; height: 100%; background: var(--ll-grad); transform-origin: 0 50%; transform: scaleX(0.04); }
+}
+
+/* =====================================================================================
+   E · Moments — the event photos the app is built around
+   ===================================================================================== */
+.moments { display: grid; gap: 8vh; padding: 16vh var(--lm-gutter) 18vh; background: var(--ll-ice); }
+.cats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.cats li { padding: 10px 18px; border-radius: 999px; font: 600 13px/1 var(--lm-text); color: var(--ll-magenta); background: #fff; box-shadow: inset 0 0 0 1px rgba(167, 25, 128, 0.22); }
+.cats li:nth-child(even) { color: #1286a3; box-shadow: inset 0 0 0 1px rgba(43, 191, 224, 0.4); }
+.mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 26px); align-items: start; }
+.tile { margin: 0; }
+.tileInner { display: block; position: relative; overflow: clip; border-radius: 28px; aspect-ratio: 4 / 5; }
+.tileInner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile_1 .tileInner, .tile_4 .tileInner { aspect-ratio: 4 / 3; }
+.tile_3 .tileInner { aspect-ratio: 1; }
+.tile_1 { margin-top: 12vh; }
+.tile_4 { margin-top: -18vh; }
+
+/* =====================================================================================
+   Close — navy, the heart and #powerloveslife
+   ===================================================================================== */
+.close { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 3vh; padding: 16vh var(--lm-gutter) 12vh; text-align: center; color: #f7fdff; overflow: clip;
+  background: radial-gradient(50% 50% at 50% 30%, rgba(43, 191, 224, 0.14), transparent 70%), linear-gradient(180deg, var(--ll-navy-2), var(--ll-navy)); }
+.closeRays { z-index: -1; top: 2vh; left: 50%; width: min(130vw, 980px); margin-left: calc(min(130vw, 980px) / -2); opacity: 0.35; }
+/* the logo without its words: only the heart and its rays */
+.closeMark { position: relative; width: clamp(150px, 15vw, 230px); aspect-ratio: 520 / 365; min-height: 0; overflow: clip; }
+.closeLogo { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+.closeTitle { font: 800 clamp(30px, 7vw, 128px)/1.05 var(--lm-display); letter-spacing: -0.05em; color: #fff; white-space: nowrap; }
+.closeLine { font: 400 clamp(14px, 1.1vw, 18px)/1.6 var(--lm-text); color: rgba(247, 253, 255, 0.72); }
+.close .actions { justify-content: center; margin-top: 2vh; }
+.closeFoot { margin-top: 4vh; font: 500 12px/1.4 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 253, 255, 0.55); }
+.closeFoot a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+
+/* =====================================================================================
+   Tablets and phones
+   ===================================================================================== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "stage" "meta"; padding-top: calc(74px + 5vh); }
+  .heroStage { min-height: 0; padding: 6vh 0 10vh; }
+  .heroRays { width: min(120%, 560px); }
+  .fanCard { width: clamp(110px, 30vw, 200px); }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sideRow { grid-template-columns: minmax(0, 1fr); }
+  .sidePhones { min-height: 0; padding-bottom: 0; height: clamp(300px, 70vw, 460px); }
+  .sidePhone { width: clamp(140px, 36vw, 220px); }
+  .loopStep { grid-template-columns: minmax(0, 1fr); width: min(72vw, 300px); align-items: start; }
+  .loopPhone { width: 100%; }
+  .loopBack { display: none; }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile_1, .tile_4 { margin-top: 0; }
+  .tile_1 .tileInner, .tile_4 .tileInner { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 560px) {
+  .meta { grid-template-columns: minmax(0, 1fr); }
+  .side { border-radius: 32px; }
+  .closeTitle { font-size: 8.6vw; }
+  .fanCard_0 img { --fan: translate(-70%, -4%) rotate(-12deg); }
+  .fanCard_2 img { --fan: translate(70%, 2%) rotate(11deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroLogo, .eyebrow, .titleLine > span, .intro, .heroCopy .actions, .heroPhone > .phone, .fanCard img, .meta, .rays { animation: none; }
+}

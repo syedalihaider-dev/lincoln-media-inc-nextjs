@@ -90,7 +90,7 @@
 .num { font: 700 13px/1 var(--lm-display); letter-spacing: 0; color: var(--nx-ink); }
 .kickMark { width: 10px; height: 12px; fill: var(--nx-red); transition: transform 0.6s var(--lm-ease); }
 /* The name, as large as its column allows: --em is set per name from its longest word (CSS), so a short
-   name (TTS) stands enormous and a long one (MARHOPHER RENEWABLES) takes two lines without breaking a word */
+   name (TTS) stands enormous and a long one (CREW LEDGER) takes two lines without breaking a word */
 .name { margin: 0; font: 800 min(clamp(40px, 7.4vw, 138px), 100cqi / var(--em, 9)) / 0.9 var(--lm-display); letter-spacing: -0.04em; text-transform: none; }
 .nameMask { display: inline-block; overflow: clip; padding-bottom: 0.06em; margin-bottom: -0.06em; vertical-align: top; }
 .nameWord { display: inline-block; }
@@ -118,6 +118,10 @@
 .notes { grid-area: notes; position: relative; z-index: 1; align-self: end; min-width: 0; padding: clamp(28px, 5vh, 56px) 3vw clamp(30px, 6vh, 64px) 22vw; color: var(--nx-white); }
 .flip .notes { padding: clamp(28px, 5vh, 56px) 22vw clamp(30px, 6vh, 64px) 3vw; }
 .brief { font: 400 clamp(14px, 1vw, 16px)/1.7 var(--lm-text); color: rgba(247, 247, 247, 0.78); max-width: 40ch; }
+/* a project with its own page: its screen links there too, and a button follows the notes */
+.shotLink { display: block; border-radius: 12px; }
+.shotLink:focus-visible { outline: 2px solid var(--nx-red); outline-offset: 6px; }
+.brief + .more { margin-top: clamp(18px, 2.6vh, 26px); }
 
 @media (hover: hover) and (pointer: fine) {
   .project:hover .hover { transform: translateY(-10px); }

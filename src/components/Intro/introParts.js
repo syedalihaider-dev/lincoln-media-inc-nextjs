@@ -80,7 +80,10 @@ export function introParts() {
   // A visitor who pressed "Skip intro" before (localStorage "lm-intro-skipped", written by app.js) is marked
   // "skipped returning" here, while the page parses — before the first paint — so the guide never flashes;
   // app.js then opens the homepage. Storage errors (private modes, blocked storage) just show the guide.
-  const boot = `<script>document.body.className=${JSON.stringify(home.bodyClass)};document.body.setAttribute("data-page",${JSON.stringify(home.dataPage)});try{if(localStorage.getItem("lm-intro-skipped")==="1")document.body.classList.add("skipped","returning")}catch(e){}</script>`;
+  // "Replay intro" (Home/Hero) loads /?intro=replay: that one load shows the guide even so, and the
+  // parameter is dropped from the address at once, so a refresh afterwards opens on the homepage again.
+  // The stored choice itself is left exactly as it was.
+  const boot = `<script>document.body.className=${JSON.stringify(home.bodyClass)};document.body.setAttribute("data-page",${JSON.stringify(home.dataPage)});try{var replay=/[?&]intro=replay(&|$)/.test(location.search);if(replay)history.replaceState(history.state,"",location.pathname+location.hash);if(!replay&&localStorage.getItem("lm-intro-skipped")==="1")document.body.classList.add("skipped","returning")}catch(e){}</script>`;
 
   // The old studio site's stylesheet styles `.site > section` etc. and would leak into the new homepage.
   // The intro only needs a few of its rules, copied verbatim into public/intro-site.css.

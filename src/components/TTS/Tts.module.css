@@ -1,0 +1,214 @@
+/* /nextapp/tts: TTS's own world. The black face of an LED sign, TTS's signal red #AC0F11 (its app and
+   logo), the hot red of lit LEDs, and the app's blush-white for the product. Its motif is the dot
+   matrix itself. The shared Button takes a lit-LED red (dark label on it, AA+). */
+.page {
+  --tt-black: #0a0506;
+  --tt-ink: #140809;
+  --tt-red: #ac0f11;
+  --tt-led: #ff3b2f;
+  --tt-blush: #fff6f6;
+  --tt-pink: #fed2d3;
+  --tt-text: #1a0d0e;
+  --dot: 9px;
+  --lm-accent: #ff5a4f;
+  position: relative;
+  background: var(--tt-black);
+  color: #f7eeee;
+  overflow: clip;
+}
+
+.kicker { display: inline-flex; align-items: center; gap: 12px; font: 600 12px/1 var(--lm-text); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247, 238, 238, 0.66); }
+.kickerDark { color: rgba(26, 13, 14, 0.62); }
+.kickerDot { width: 8px; height: 8px; border-radius: 50%; background: var(--tt-led); box-shadow: 0 0 10px 2px rgba(255, 59, 47, 0.7); }
+.kickerDark .kickerDot { background: var(--tt-red); box-shadow: none; }
+.h2 { font: 700 clamp(30px, 4vw, 74px)/1.02 var(--lm-display); letter-spacing: -0.045em; max-width: 16ch; }
+
+/* ---------- the LED sign: unlit dots, and lit text scrolling behind a mask of the same dots ---------- */
+.led { position: relative; overflow: clip; border-radius: 18px; background-color: #0d0707;
+  background-image: radial-gradient(circle, #2b0c0d 34%, transparent 40%); background-size: var(--dot) var(--dot);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 60px rgba(0, 0, 0, 0.9), 0 40px 90px -50px rgba(255, 40, 30, 0.45); }
+.ledLit { position: absolute; inset: 0; display: flex; align-items: center;
+  -webkit-mask-image: radial-gradient(circle, #000 36%, transparent 44%); mask-image: radial-gradient(circle, #000 36%, transparent 44%);
+  -webkit-mask-size: var(--dot) var(--dot); mask-size: var(--dot) var(--dot); }
+.ledTrack { display: flex; width: max-content; white-space: nowrap; font: 800 1em/1 var(--lm-display); letter-spacing: 0.02em; color: var(--tt-led);
+  text-shadow: 0 0 0.12em #ff2a1f; animation: ttMarquee 26s linear infinite; }
+.ledTrack > span { padding-right: 0.4em; }
+.ledStill .ledTrack { animation: none; margin: 0 auto; }
+.ledStill .ledTrack > span { padding: 0; }
+.led_xl { --dot: clamp(7px, 0.75vw, 12px); height: clamp(130px, 17vw, 260px); font-size: clamp(96px, 13vw, 210px); }
+.led_lg { --dot: clamp(6px, 0.62vw, 10px); height: clamp(110px, 13vw, 200px); font-size: clamp(80px, 10vw, 160px); }
+.led_board { --dot: clamp(7px, 0.7vw, 11px); font-size: clamp(90px, 12.5vw, 230px); }
+@keyframes ttMarquee { to { transform: translateX(-50%); } }
+
+/* the phone: a slim black body around a real screen */
+.phone { margin: 0; padding: 6px; border-radius: 40px; background: linear-gradient(150deg, #3a2a2b, #0e0809 55%, #2a1c1d);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 50px 90px -40px rgba(0, 0, 0, 0.9); }
+.phoneGlass { position: relative; display: block; aspect-ratio: 804 / 1748; min-height: 0; overflow: clip; border-radius: 34px; background: var(--tt-blush); }
+.phoneGlass img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+
+/* =====================================================================================
+   A · Hero — black, the phone that drives the sign, the sign scrolling TTS's line
+   ===================================================================================== */
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "copy device" "led led" "meta meta";
+  gap: 5vh 4vw; min-height: 100vh; min-height: 100svh; padding: calc(84px + 6vh) var(--lm-gutter) 6vh; overflow: clip; }
+.heroGlow { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 40% at 72% 38%, rgba(172, 15, 17, 0.45), transparent 70%), radial-gradient(60% 30% at 50% 78%, rgba(255, 59, 47, 0.18), transparent 70%); }
+.heroCopy { grid-area: copy; align-self: center; display: grid; justify-items: start; gap: clamp(16px, 2.4vh, 26px); min-width: 0; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; font: 500 11px/1.4 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 238, 238, 0.5); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; opacity: 0.5; }
+.crumbs a:hover { color: #fff; }
+.crumbs [aria-current] { color: var(--lm-accent); }
+.heroLogo { width: clamp(120px, 11vw, 190px); height: auto; animation: ttRise 1.2s var(--lm-ease) 0.1s both; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 600 12px/1.3 var(--lm-text); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247, 238, 238, 0.6); animation: ttRise 1.2s var(--lm-ease) 0.2s both; }
+.eyebrowRed { color: var(--lm-accent); }
+.title { display: grid; font: 800 clamp(40px, 5.6vw, 100px)/0.98 var(--lm-display); letter-spacing: -0.05em; }
+.titleLine { display: block; overflow: clip; padding-bottom: 0.06em; }
+.titleLine > span { display: block; animation: ttLine 1.3s var(--lm-ease) calc(0.25s + var(--i) * 0.12s) both; }
+.titleLine:last-child > span { color: var(--tt-led); text-shadow: 0 0 40px rgba(255, 59, 47, 0.45); }
+.intro { max-width: 50ch; font: 400 clamp(15px, 1.15vw, 19px)/1.7 var(--lm-text); color: rgba(247, 238, 238, 0.78); animation: ttRise 1.2s var(--lm-ease) 0.7s both; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; animation: ttRise 1.2s var(--lm-ease) 0.85s both; }
+.textBtn { color: #f7eeee; }
+
+.heroDevice { grid-area: device; position: relative; align-self: center; justify-self: center; width: min(100%, 320px); }
+.heroPhone { width: min(100%, 300px, 30vh); margin: 0 auto; animation: ttPhone 1.6s var(--lm-ease) 0.3s both; }
+/* the Bluetooth link: three arcs lighting in turn, from the phone toward the sign below */
+.heroSignal { position: absolute; left: -22%; bottom: -4%; width: 34%; height: auto; fill: none; stroke: var(--tt-led); stroke-width: 3; stroke-linecap: round; transform: rotate(-90deg) scaleX(-1); }
+.heroSignal path { opacity: 0.15; animation: ttArc 2.4s var(--lm-ease) infinite; }
+.heroSignal path:nth-child(2) { animation-delay: 0.25s; }
+.heroSignal path:nth-child(3) { animation-delay: 0.5s; }
+.heroLed { grid-area: led; animation: ttRise 1.4s var(--lm-ease) 0.5s both; }
+.meta { grid-area: meta; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255, 90, 79, 0.3); animation: ttRise 1.2s var(--lm-ease) 1s both; }
+.meta > div { padding: 16px 16px 0 0; }
+.meta > div + div { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.meta dt { margin-bottom: 8px; font: 600 11px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: var(--lm-accent); }
+.meta dd { font: 500 clamp(13px, 0.95vw, 15px)/1.45 var(--lm-text); color: rgba(247, 238, 238, 0.86); }
+
+@keyframes ttRise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ttLine { from { transform: translateY(105%); } }
+@keyframes ttPhone { from { opacity: 0; transform: translateY(14%) rotate(4deg); } }
+@keyframes ttArc { 0%, 100% { opacity: 0.15; } 30% { opacity: 1; } }
+
+/* =====================================================================================
+   B · Three steps — pinned on desktop: the word lights on the sign, the phone shows the step
+   ===================================================================================== */
+.steps { position: relative; background: radial-gradient(70% 60% at 50% 55%, #1d0a0b, var(--tt-black) 70%); }
+.stepsInner { position: relative; padding: 14vh var(--lm-gutter) 12vh; }
+.stepsHead { display: grid; gap: 20px; margin-bottom: 8vh; }
+.stepList { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw; }
+.step { display: grid; align-content: start; gap: 14px; }
+.stepNo { font: 700 13px/1 var(--lm-display); color: var(--lm-accent); }
+.stepName { font: 700 clamp(24px, 2.4vw, 40px)/1 var(--lm-display); letter-spacing: -0.04em; }
+.stepText { font: 400 clamp(14px, 1.05vw, 17px)/1.7 var(--lm-text); color: rgba(247, 238, 238, 0.74); max-width: 40ch; }
+.stepShots { display: flex; gap: 14px; margin-top: 10px; }
+.stepPhone { width: min(46%, 220px); }
+.stepStage, .meter { display: none; }
+
+@media (min-width: 1025px) and (min-height: 620px) {
+  .stepsInner { height: 100vh; min-height: 620px; padding: calc(74px + 5vh) var(--lm-gutter) 5vh; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 3vh 3vw; }
+  .stepsHead { grid-column: 1 / 2; grid-row: 1; margin: 0; }
+  .stepsHead .h2 { font-size: clamp(28px, 2.8vw, 50px); }
+  /* the step's text: one at a time, bottom left */
+  .stepList { grid-column: 1; grid-row: 2 / 4; align-self: end; display: grid; grid-template-columns: none; gap: 0; }
+  .step { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--lm-ease), transform 0.8s var(--lm-ease); }
+  .step[data-on], .stepOn { opacity: 1; transform: none; }
+  .stepList:has([data-on]) .stepOn:not([data-on]) { opacity: 0; transform: translateY(18px); }
+  .stepShots { display: none; }
+  .stepStage { display: grid; grid-column: 1 / -1; grid-row: 2; min-height: 0; place-items: center; position: relative; pointer-events: none; }
+  .stepBoard { position: absolute; inset: 4% 0; display: grid; }
+  .boardWord { grid-area: 1 / 1; align-self: center; height: 100%; max-height: 360px; opacity: 0; transition: opacity 0.7s var(--lm-ease); }
+  .boardWord[data-on], .boardOn { opacity: 1; }
+  .stepBoard:has([data-on]) .boardOn:not([data-on]) { opacity: 0; }
+  .stepDevice { position: relative; display: grid; width: min(270px, 27vh); }
+  .stagePhone { grid-area: 1 / 1; opacity: 0; transform: translateY(20px) scale(0.97); transition: opacity 0.55s var(--lm-ease), transform 0.8s var(--lm-ease); }
+  .stagePhone[data-on], .stagePhoneOn { opacity: 1; transform: none; }
+  .stepDevice:has([data-on]) .stagePhoneOn:not([data-on]) { opacity: 0; transform: translateY(20px) scale(0.97); }
+  /* the meter: a row of LEDs lighting from step to step */
+  .meter { display: grid; grid-column: 2 / 4; grid-row: 3; align-self: end; gap: 12px; }
+  .meter::before, .meterFill { grid-area: 1 / 1; height: 14px; border-radius: 4px;
+    -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 48%); mask-image: radial-gradient(circle, #000 40%, transparent 48%); -webkit-mask-size: 14px 14px; mask-size: 14px 14px; }
+  .meter::before { content: ""; background: #3a1112; }
+  .meterFill { display: block; background: var(--tt-led); transform-origin: 0 50%; transform: scaleX(0.02); }
+  .meterLabels { list-style: none; display: flex; justify-content: space-between; font: 600 11px/1 var(--lm-text); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 238, 238, 0.55); }
+}
+
+/* =====================================================================================
+   C · The control surface — the app's real panels, taken apart and annotated (blush)
+   ===================================================================================== */
+.surface { position: relative; padding: 16vh var(--lm-gutter) 14vh; background: var(--tt-blush); color: var(--tt-text); border-radius: 48px 48px 0 0; }
+.surfaceHead { display: grid; gap: 20px; max-width: 1400px; margin: 0 auto 10vh; }
+.surfaceLead { font: 400 clamp(15px, 1.1vw, 18px)/1.7 var(--lm-text); color: rgba(26, 13, 14, 0.7); max-width: 50ch; }
+.exploded { list-style: none; position: relative; display: grid; gap: clamp(26px, 4vh, 44px); max-width: 1200px; margin: 0 auto; }
+/* the spine: where the panels sit on the phone, before they were taken apart */
+.exploded::before { content: ""; position: absolute; top: -3vh; bottom: -3vh; left: 50%; width: 1px; background: linear-gradient(transparent, rgba(172, 15, 17, 0.35) 10%, rgba(172, 15, 17, 0.35) 90%, transparent); }
+.part { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4vw; }
+.partShot { position: relative; margin: 0; justify-self: end; width: min(100%, 460px); overflow: clip; border-radius: 20px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(172, 15, 17, 0.08), 0 30px 60px -36px rgba(120, 10, 12, 0.45); }
+.partShot img { display: block; width: 100%; height: auto; }
+.partNote { position: relative; display: grid; gap: 8px; justify-items: start; max-width: 36ch; }
+.partRule { position: absolute; top: 9px; right: calc(100% + 1.2vw); width: 2.6vw; height: 1px; background: var(--tt-red); }
+.partNo { font: 700 12px/1 var(--lm-display); color: var(--tt-red); }
+.partName { font: 700 clamp(20px, 1.8vw, 30px)/1.1 var(--lm-display); letter-spacing: -0.04em; }
+.partText { font: 400 clamp(14px, 1vw, 16px)/1.65 var(--lm-text); color: rgba(26, 13, 14, 0.7); }
+/* alternate parts: the panel on the right, the note on the left */
+.partRight .partShot { order: 2; justify-self: start; }
+.partRight .partNote { justify-self: end; justify-items: end; text-align: right; }
+.partRight .partRule { right: auto; left: calc(100% + 1.2vw); }
+
+/* =====================================================================================
+   D · App to hardware — the product shot, then the protocol features
+   ===================================================================================== */
+.hardware { padding: 4vh var(--lm-gutter) 16vh; background: var(--tt-blush); color: var(--tt-text); }
+.product { margin: 0 auto; max-width: 1500px; overflow: clip; border-radius: 24px; }
+.product img { display: block; width: 100%; height: auto; }
+.hardwareCopy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 22px 5vw; max-width: 1500px; margin: 8vh auto 0; }
+.hardwareCopy .kicker { grid-column: 1 / -1; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--tt-pink); font: 500 14px/1.1 var(--lm-text); color: var(--tt-red); }
+
+/* =====================================================================================
+   Close — an LED sign signing off, on black
+   ===================================================================================== */
+.close { position: relative; display: grid; gap: 10vh; padding: 14vh 0 8vh; background: var(--tt-black); }
+.closeLed { margin: 0 var(--lm-gutter); }
+.closeBody { display: grid; justify-items: center; gap: 24px; padding: 0 var(--lm-gutter); text-align: center; }
+.closeIcon { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 20px 60px -20px rgba(255, 40, 30, 0.6); }
+.closeTitle { font: 800 clamp(36px, 5.2vw, 96px)/1.02 var(--lm-display); letter-spacing: -0.05em; }
+.closeTitle > span { display: block; }
+.closeTitle > span:last-child { color: var(--tt-led); }
+.closeLine { font: 400 clamp(15px, 1.1vw, 18px)/1.6 var(--lm-text); color: rgba(247, 238, 238, 0.72); }
+.closeActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; }
+.closeFoot { margin-top: 4vh; font: 500 12px/1.4 var(--lm-text); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 238, 238, 0.55); }
+.closeFoot a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+
+/* =====================================================================================
+   Tablets and phones
+   ===================================================================================== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "device" "led" "meta"; padding-top: calc(80px + 4vh); }
+  .heroPhone { width: min(62vw, 280px); }
+  .heroSignal { left: -8%; width: 28%; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meta > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .meta > div:nth-child(n + 3) { padding-top: 14px; }
+  .stepList { grid-template-columns: minmax(0, 1fr); gap: 8vh; }
+  .surface { border-radius: 32px 32px 0 0; padding: 12vh var(--lm-gutter) 10vh; }
+  .exploded::before { left: 0; }
+  .part, .partRight { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-left: 20px; }
+  .partShot, .partRight .partShot { order: 0; justify-self: start; }
+  .partRight .partNote { justify-self: start; justify-items: start; text-align: left; }
+  .partRule, .partRight .partRule { display: none; }
+  .hardwareCopy { grid-template-columns: minmax(0, 1fr); }
+  .led_xl { height: clamp(96px, 26vw, 170px); font-size: clamp(76px, 20vw, 150px); }
+}
+@media (max-width: 560px) {
+  .meta { grid-template-columns: minmax(0, 1fr); }
+  .meta > div, .meta > div + div { padding: 12px 0; border-left: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .stepPhone { width: 46%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroLogo, .eyebrow, .titleLine > span, .intro, .actions, .heroPhone, .heroLed, .meta, .heroSignal path { animation: none; }
+  .heroSignal path { opacity: 0.7; }
+  .ledTrack { animation: none; }
+  .step, .stagePhone, .boardWord { transition: none; }
+}

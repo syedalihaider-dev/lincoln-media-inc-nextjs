@@ -1,4 +1,6 @@
 import { NEXTAPP } from "./nextapp";
+import { CREW_LEDGER_PATH } from "./crew-ledger-path";
+import { TTS_PATH, LOVE_ON_LIFE_PATH, ATHLETEOP_PATH, YESTABLE_PATH } from "./nextapp-project-paths";
 
 /*
  * NextApp's work on the homepage (Home/NextAppWork), between Canvas Digital's film strip and the Sybrid
@@ -6,12 +8,15 @@ import { NEXTAPP } from "./nextapp";
  *
  * Images: each project's own screen, as web copies (1600 px webp) in public/images/nextapp/work/ of the
  * originals in public/images/nextapp/ (untouched): tts.png → tts.webp, love-on-life.png, yes-table.png →
- * yestable.webp, athlete-opcenter.png → athleteop.webp, marhofer-2.png → marhopher-renewables.webp.
+ * yestable.webp, athlete-opcenter.png → athleteop.webp, crew-ledger.png → crew-ledger.webp.
  * Frames follow each image's own proportions, so a screen of any aspect is shown whole.
  *
  * Copy: only TTS has a description, taken from what its screenshot shows. The other four have no
  * confirmed facts yet, so nothing is said about them beyond their names. Add `kind` and `brief` when
  * the real details arrive; the layout shows them when present and closes up when not.
+ *
+ * `href`: a project with its own detail page (all five: TTS, LOVE ON LIFE, ATHLETEOP, YESTABLE and CREW LEDGER). Both
+ * showcases link it; projects without one render exactly as before.
  */
 const shot = (src, width, height, blurDataURL) => ({ src, width, height, blurDataURL });
 
@@ -26,17 +31,17 @@ export const NEXTAPP_WORK = [
   {
     slug: "tts",
     name: "TTS",
+    href: TTS_PATH,
     kind: "LED sign app",
     brief: "Connect to an LED sign over Bluetooth, type a message, pick its colours and send it — with a live preview, scroll speed and a playlist of message slots.",
     image: TTS_SHOT,
     alt: "TTS: the app's LED Sign screen on a phone beside an LED sign spelling “TTS” in red",
   },
-  { slug: "love-on-life", name: "LOVE ON LIFE", image: shot("/images/nextapp/work/love-on-life.webp", 1600, 878, "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAAsBMJQBWACFUdeU68rGAAP73/0XzFFFD3HnetaeOX4YYuPJ2upGJZi3PwrDjqNKcNqsCFcPYtVq/vVx5rjpCafoqD8AAAA=="), alt: "LOVE ON LIFE: the Events Near You screen on a phone, beside the line “Bring your community together.”" },
-  { slug: "athleteop", name: "ATHLETEOP", image: shot("/images/nextapp/work/athleteop.webp", 1600, 876, "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAkAAsBMJYwCdAEKf2gAAP74lTXPlFWuOdvwS32gKtzj7e3YFBKBHb5xX0/xpqQrb7BNQtHzT8QTGgCj0AAA"), alt: "ATHLETEOP: the daily dashboard on a phone, beside the line “Your training day, planned.”" },
-  { slug: "yestable", name: "YESTABLE", image: shot("/images/nextapp/work/yestable.webp", 1600, 878, "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAkAAsBMJYwCdAEUViea909AAP6jRmHPoAg/31X+iZBS10wg7y00KWv+ZG7rgAYPUb4jjp/UBsqtLT9g+2qfoXdpWlv3eOXpWQWksR8KrXRf0tO44AAA"), alt: "YESTABLE: the Dinner Calendar and Invitations screen on a phone, beside the line “A place at the table.”" },
-  // TEMPORARILY HIDDEN (2026-12-09) from the homepage and /nextapp: uncomment to restore. Its data, image
-  // and /nextapp copy (PAGE_DETAILS below) are kept as they are.
-  // { slug: "marhopher-renewables", name: "MARHOPHER RENEWABLES", image: shot("/images/nextapp/work/marhopher-renewables.webp", 1600, 792, "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAgAAsBMJZQCdH8AFcfYoAD+9WHBrhsPsyEuILe3ENEc3A7z5jSoAAA="), alt: "MARHOPHER RENEWABLES: a field worker's timesheet page with daily check-in, salary report, leave tracking and certifications" },
+  { slug: "love-on-life", name: "LOVE ON LIFE", href: LOVE_ON_LIFE_PATH, image: shot("/images/nextapp/work/love-on-life.webp", 1600, 878, "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAAsBMJQBWACFUdeU68rGAAP73/0XzFFFD3HnetaeOX4YYuPJ2upGJZi3PwrDjqNKcNqsCFcPYtVq/vVx5rjpCafoqD8AAAA=="), alt: "LOVE ON LIFE: the Events Near You screen on a phone, beside the line “Bring your community together.”" },
+  { slug: "athleteop", name: "ATHLETEOP", href: ATHLETEOP_PATH, image: shot("/images/nextapp/work/athleteop.webp", 1600, 876, "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAkAAsBMJYwCdAEKf2gAAP74lTXPlFWuOdvwS32gKtzj7e3YFBKBHb5xX0/xpqQrb7BNQtHzT8QTGgCj0AAA"), alt: "ATHLETEOP: the daily dashboard on a phone, beside the line “Your training day, planned.”" },
+  { slug: "yestable", name: "YESTABLE", href: YESTABLE_PATH, image: shot("/images/nextapp/work/yestable.webp", 1600, 878, "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAkAAsBMJYwCdAEUViea909AAP6jRmHPoAg/31X+iZBS10wg7y00KWv+ZG7rgAYPUb4jjp/UBsqtLT9g+2qfoXdpWlv3eOXpWQWksR8KrXRf0tO44AAA"), alt: "YESTABLE: the Dinner Calendar and Invitations screen on a phone, beside the line “A place at the table.”" },
+  // Fifth (2026-12-10): CREW LEDGER, the first project with its own page
+  { slug: "crew-ledger", name: "CREW LEDGER", href: CREW_LEDGER_PATH, image: shot("/images/nextapp/work/crew-ledger.webp", 1600, 878, "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoKAAUAA4BaJQBOgCPqHHRkAAD+4ZWyOfoHqkMfF8M0c+L2vQeOdwbsOb405Ux/wAA="), alt: "CREW LEDGER: the Projects screen on a phone, with each project's manager and progress, beside the line “Every project at a glance.”" },
 ];
 
 export const NEXTAPP_HOME = {
@@ -70,10 +75,10 @@ const PAGE_DETAILS = {
     brief: "See your practice schedule, workout and meals in one daily dashboard: today's practices and games, the day's workout from warm-up to cooldown, meals for before and after training, and a PR board.",
     features: "Calendar · Workouts · Nutrition · PR board",
   },
-  "marhopher-renewables": {
-    kind: "Workforce timesheet",
-    brief: "A timesheet portal for field workers: a daily check-in, salary at hourly, monthly and yearly rates, leave balances by type, and employment certificates — each in its own panel.",
-    features: "Daily check-in · Salary report · Leave tracking · Certifications",
+  "crew-ledger": {
+    kind: "Enterprise operations platform",
+    brief: "A multi-role operational system for renewable energy projects: field technicians check in and out for timesheets and payroll, managers assign resources and track progress with detailed reporting, and clients follow their projects in real time.",
+    features: "Four user roles · Check-in & check-out · Timesheets & payroll · Project reporting",
   },
 };
 export const NEXTAPP_PAGE_WORK = NEXTAPP_WORK.map((p) => ({ ...p, ...PAGE_DETAILS[p.slug] }));

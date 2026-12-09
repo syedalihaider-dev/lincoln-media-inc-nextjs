@@ -32,10 +32,12 @@ export default function Manifesto() {
     if (!ready) return;
     const q = gsap.utils.selector(ref);
     const mm = gsap.matchMedia();
-    mm.add(ANY_MOTION, () => {
-      // Paper rises over the corridor: a hard horizontal wipe, like a page being laid down
+    // Desktop: the chapter arrives as the hero corridor's last plate (Hero.jsx). Phones and tablets (no 3D
+    // flight there): paper rises over the corridor, a hard horizontal wipe, like a page being laid down
+    mm.add("(max-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(q("[data-panel]"), { clipPath: "polygon(0% 18%, 100% 4%, 100% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "top 20%", scrub: 0.5 } });
-
+    });
+    mm.add(ANY_MOTION, () => {
       // Running head slides in from the gutter
       gsap.from(q("[data-head] > *"), { y: 18, opacity: 0, stagger: 0.08, duration: 1, scrollTrigger: { trigger: ref.current, start: "top 70%", once: true } });
 

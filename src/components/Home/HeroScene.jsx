@@ -3,9 +3,8 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import { PLATE_WORK, LAUNCHES } from "@/data/work";
-import { SERVICES } from "@/data/services";
 import { useAdaptiveDpr } from "@/components/Common/AdaptiveDpr";
+import { platePool, PLATE_COUNT, PLATE_COUNT_COMPACT, ABOUT_INDEX } from "./heroPlates";
 
 const CYAN = new THREE.Color("#36e4d0");
 const VIOLET = new THREE.Color("#3b5bff");
@@ -15,10 +14,6 @@ const END_Z = -52;
 // The studio's own imagery as textures — the static files directly (image optimisation is off; see next.config.mjs)
 const tex = (img) => img.src;
 
-// The Canvas plates hang on the headline's side, so the two dark screens come first
-const DARK_FIRST = ["voxbook-ai", "branding-and-media"];
-const rank = (slug) => (DARK_FIRST.includes(slug) ? DARK_FIRST.indexOf(slug) : DARK_FIRST.length);
-
 /**
  * The plates: the work itself — Canvas Digital's projects and Sybrid's launches, alternating, nearest
  * first — then the studio's disciplines further down, hung in a long corridor of space.
@@ -26,16 +21,7 @@ const rank = (slug) => (DARK_FIRST.includes(slug) ? DARK_FIRST.indexOf(slug) : D
  */
 function usePlates(count) {
   return useMemo(() => {
-    const pool = [];
-    // Canvas plates take the even places (the headline's side, where dark screens keep it legible);
-    // Sybrid's launches (white-ground images) the odd places, on the orb's side
-    const canvas = [...PLATE_WORK].sort((x, y) => rank(x.slug) - rank(y.slug));
-    const n = Math.max(canvas.length, LAUNCHES.length);
-    for (let i = 0; i < n; i++) {
-      if (canvas[i]) pool.push(canvas[i].image);
-      if (LAUNCHES[i]) pool.push(LAUNCHES[i].image);
-    }
-    SERVICES.forEach((s) => pool.push(s.image));
+    const pool = platePool(); // (order and the shared list: ./heroPlates)
     const out = [];
     for (let i = 0; i < Math.min(count, pool.length); i++) {
       const side = i % 2 ? 1 : -1;
@@ -49,6 +35,8 @@ function usePlates(count) {
         ry: -side * (0.22 + r(5) * 0.28),
         rz: (r(6) - 0.5) * 0.12,
         frame: i % 3 === 0,
+        // the last plate on desktop is not a picture: it is the About chapter itself (see AboutPlate)
+        about: count === PLATE_COUNT && i === ABOUT_INDEX,
       });
     }
     return out;
@@ -92,9 +80,91 @@ function Plate({ map, p, state }) {
   );
 }
 
+/**
+ * The last plate (desktop): the real About chapter (#stories, a DOM section) hung in the corridor in
+ * place of a picture. This plate is an invisible quad of the screen's proportions that moves like the
+ * others; every frame its four corners are projected to the screen and handed to Hero.jsx
+ * (state.current.onAbout), which maps the section's first screen onto exactly that quad (a CSS
+ * matrix3d). At the end of the hero, `portal` 0→1 brings it off the wall to the centre of the lane,
+ * square to the lens, as the final scene (ABOUT_SCENE of the frame); `about` 0→1 then carries it,
+ * from the centre, to exactly fill the frame — where the section simply is its own page position.
+ */
+const ABOUT_SCENE = 0.66;
+const corners = [[-0.5, 0.5], [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]]; // TL, TR, BR, BL
+const v3 = new THREE.Vector3();
+
+function AboutPlate({ p, state }) {
+  const group = useRef();
+  const mesh = useRef();
+  const edge = useRef();
+  const { size } = useThree();
+  const h = p.w * (size.height / size.width);
+  const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.PlaneGeometry(p.w * 1.08, h * 1.08 + 0.04)), [p.w, h]);
+  const quad = useMemo(() => new Float32Array(8), []);
+
+  useFrame(({ camera, clock }) => {
+    const st = state.current;
+    const lerp = THREE.MathUtils.lerp;
+    const d = camera.position.z - p.z;
+    const fadeIn = 1 - THREE.MathUtils.smoothstep(d, 16, 34);
+    const fadeOut = THREE.MathUtils.smoothstep(d, 0.4, 2.6);
+    const m = mesh.current, g = group.current;
+    m.position.y = p.y + Math.sin(clock.elapsedTime * 0.4 + p.z) * 0.08;
+    m.rotation.y = p.ry + st.px * 0.06;
+    let o = fadeIn * fadeOut;
+
+    const { portal: k = 0, about: z = 0 } = st;
+    if (k <= 0) { g.position.set(p.x, 0, p.z); g.rotation.z = p.rz; }
+    else {
+      // the distance at which the plate exactly fills the frame, and the final scene's distance
+      const cover = (p.w / camera.aspect) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+      const scene = cover / ABOUT_SCENE;
+      // caught ahead of the camera (never passed), then brought in from the centre: size ∝ 1/distance
+      const dist = lerp(Math.max(d, scene), scene, k) * (ABOUT_SCENE / lerp(ABOUT_SCENE, 1, z));
+      g.position.set(lerp(p.x, camera.position.x, k), lerp(0, camera.position.y, k), camera.position.z - dist);
+      g.rotation.z = lerp(p.rz, camera.rotation.z, k);
+      m.position.y = lerp(m.position.y, 0, k);
+      m.rotation.y = lerp(m.rotation.y, 0, k);
+      o = Math.max(1 - THREE.MathUtils.smoothstep(dist, 16, 34), k);
+    }
+    if (edge.current) {
+      edge.current.position.y = m.position.y;
+      edge.current.rotation.y = m.rotation.y;
+      edge.current.material.opacity = o * 0.7 * (1 - k);
+    }
+
+    if (!st.onAbout) return;
+    camera.updateMatrixWorld();
+    m.updateWorldMatrix(true, false);
+    for (let i = 0; i < 4; i++) {
+      v3.set(corners[i][0] * p.w, corners[i][1] * h, 0).applyMatrix4(m.matrixWorld).project(camera);
+      quad[i * 2] = ((v3.x + 1) / 2) * size.width;
+      quad[i * 2 + 1] = ((1 - v3.y) / 2) * size.height;
+    }
+    st.onAbout(quad, o, k, z, size.width, size.height);
+  });
+
+  return (
+    <group ref={group} position={[p.x, 0, p.z]} rotation={[0, 0, p.rz]}>
+      <mesh ref={mesh} visible={false} position={[0, p.y, 0]} rotation={[0, p.ry, 0]}>
+        <planeGeometry args={[p.w, h]} />
+        <meshBasicMaterial />
+      </mesh>
+      {p.frame && (
+        <lineSegments ref={edge} geometry={edges} position={[0, p.y, 0.02]} rotation={[0, p.ry, 0]}>
+          <lineBasicMaterial color={CYAN} transparent opacity={0} />
+        </lineSegments>
+      )}
+    </group>
+  );
+}
+
 function Plates({ plates, state }) {
-  const maps = useTexture(plates.map((p) => p.url));
-  return plates.map((p, i) => <Plate key={p.url} map={maps[i]} p={p} state={state} />);
+  const pictures = plates.filter((p) => !p.about);
+  const maps = useTexture(pictures.map((p) => p.url));
+  return plates.map((p) => (p.about
+    ? <AboutPlate key="about" p={p} state={state} />
+    : <Plate key={p.url} map={maps[pictures.indexOf(p)]} p={p} state={state} />));
 }
 
 // Fine signal dust along the corridor — the same cyan/violet as the guide's orb
@@ -136,10 +206,12 @@ function Rig({ state }) {
 
 /**
  * Hero 3D layer. `state` is a ref Hero.jsx writes into:
- *   progress 0–1 (scroll through the corridor), arrive 1→0 (entrance fly-in), px/py pointer (-0.5…0.5)
+ *   progress 0–1 (scroll through the corridor), arrive 1→0 (entrance fly-in), px/py pointer (-0.5…0.5),
+ *   portal 0–1 and about 0–1 (desktop: the last plate — the About chapter — comes to the centre, then
+ *   fills the frame), onAbout(quad, opacity, portal, about, width, height): see AboutPlate
  */
 export default function HeroScene({ state, compact = false }) {
-  const plates = usePlates(compact ? 8 : 16);
+  const plates = usePlates(compact ? PLATE_COUNT_COMPACT : PLATE_COUNT);
   const wrap = useRef(null);
   const [visible, setVisible] = useState(true);
   const [dpr, monitor] = useAdaptiveDpr(compact ? 1.5 : 1.75);
