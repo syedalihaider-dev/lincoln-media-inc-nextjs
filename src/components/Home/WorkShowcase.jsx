@@ -42,7 +42,10 @@ const nameLines = (c) => {
  * a zoom as it slides in, names overlap the frames, a counter keeps place. Phones get a vertical
  * sequence: the same introduction first, then masked reveals.
  */
-export default function WorkShowcase() {
+// `part`: the homepage shows the title card ("intro", Selected work) above the Sybrid launches and the
+// Canvas Digital track ("track") after them; with no part, both together as before.
+export default function WorkShowcase({ part }) {
+  const showIntro = part !== "track", showTrack = part !== "intro";
   const ref = useRef(null);
   const { ready, scrollTo } = useSiteMotion();
   const total = CANVAS_WORK.length;
@@ -67,7 +70,7 @@ export default function WorkShowcase() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // Canvas Digital opening of the track: the logo wipes in, the copy follows, the icon fades up behind
       const brand = q("[data-brand]")[0];
-      gsap.timeline({ scrollTrigger: { trigger: brand, start: "top 70%", once: true } })
+      if (brand) gsap.timeline({ scrollTrigger: { trigger: brand, start: "top 70%", once: true } })
         .fromTo(q("[data-brand-logo]"), { clipPath: "inset(0% 100% 0% 0%)", x: -24 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 1.5, ease: "expo.inOut" })
         .from(q("[data-brand-eyebrow]"), { y: 14, opacity: 0, duration: 0.9 }, 0.15)
         .from(q("[data-brand-rule]"), { scaleX: 0, duration: 1.2, ease: "expo.inOut" }, 0.55)
@@ -76,6 +79,7 @@ export default function WorkShowcase() {
         .from(q("[data-brand-mark]"), { opacity: 0, scale: 0.94, duration: 2.2, ease: "power2.out" }, 0);
 
       // Title card: the words separate as you pass through them
+      if (!q("[data-intro]")[0]) return;
       const tl = gsap.timeline({ scrollTrigger: { trigger: q("[data-intro]")[0], start: "top top", end: "bottom top", scrub: 0.6 } });
       tl.to(q("[data-big='a']"), { xPercent: -14, ease: "none" }, 0)
         .to(q("[data-big='b']"), { xPercent: 12, ease: "none" }, 0)
@@ -85,6 +89,7 @@ export default function WorkShowcase() {
 
     mm.add(DESKTOP_MOTION, () => {
       const wrap = q("[data-pin]")[0], track = q("[data-track]")[0], bar = q("[data-bar]")[0];
+      if (!wrap) return;
       const dist = () => track.scrollWidth - innerWidth;
       const cards = q("[data-card]");
       let lefts = [];
@@ -132,8 +137,8 @@ export default function WorkShowcase() {
   }, { dependencies: [ready], scope: ref });
 
   return (
-    <section ref={ref} id="work" className={styles.section} data-chapter="Work" data-nav="work" aria-labelledby="work-title">
-      <div className={styles.intro} data-intro>
+    <section ref={ref} id={showIntro ? "work" : "canvas-work"} className={styles.section} data-chapter={showIntro ? "Work" : "Canvas Digital"} data-nav="work" {...(showIntro ? { "aria-labelledby": "work-title" } : { "aria-label": "Canvas Digital" })}>
+      {showIntro && <div className={styles.intro} data-intro>
         <VideoBackground src="/videos/smoke.mp4" mobileSrc="/videos/smoke-mobile.mp4" lazyPoster poster="/videos/smoke-poster.jpg" className={styles.smoke} tint={false} />
         <div className={styles.introInner} data-intro-inner>
           <SectionLabel index="04">Selected work</SectionLabel>
@@ -145,9 +150,9 @@ export default function WorkShowcase() {
             <span>({pad(total)})</span> Projects by Canvas Digital — AI products, a CRM and an agency website.
           </p>
         </div>
-      </div>
+      </div>}
 
-      <div className={styles.pin} data-pin>
+      {showTrack && <div className={styles.pin} data-pin>
         <div className={styles.track} data-track>
           {/* The track opens on the studio behind the work */}
           <div className={styles.brand} data-brand>
@@ -157,6 +162,7 @@ export default function WorkShowcase() {
               <span />
             </div>
             <div className={styles.brandInner} data-brand-inner>
+              <SectionLabel index="06">Canvas Digital</SectionLabel>
               <p className={styles.brandEyebrow} data-brand-eyebrow><span>Presented by</span><i aria-hidden="true" />The studio behind the work</p>
               <h3 className={styles.brandLogo} data-brand-logo>
                 <Image src="/images/canvas-digital/logo.svg" alt="Canvas Digital" width={539} height={246} sizes="(max-width: 600px) 80vw, 520px" />
@@ -209,7 +215,7 @@ export default function WorkShowcase() {
           <span className={styles.bar} data-bar><i /></span>
           <span>Scroll to browse</span>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

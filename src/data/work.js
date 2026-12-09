@@ -54,7 +54,7 @@ export const APP_WORK = [
     kind: "Workforce timesheet",
     brief: "A timesheet portal for Marhofer Renewables' field workers: a daily check-in, salary at hourly, monthly and yearly rates, leave balances by type, and employment certificates — each in its own panel.",
     features: "Daily check-in · Salary report · Leave tracking · Certifications",
-    image: shot("/images/nextapp/marhofer.png", 1920, 950, "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAQAAkA4JZwCdAEO92RQAP78pCKVMOrsIDvYgAA="),
+    image: shot("/images/nextapp/marhofer-2.png", 1920, 950, "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAQAAkA4JZwCdAEO92RQAP78pCKVMOrsIDvYgAA="),
     alt: "Marhofer Timesheet: a field worker's page with daily check-in, salary report, leave tracking and certifications",
   },
   {
@@ -78,8 +78,9 @@ export const PLATE_WORK = [
   { slug: "branding-and-media", name: "Branding & Media", kind: "Agency website", brief: "The website of a global integrated marketing and communication agency: a cinematic, type-led homepage for a studio that turns people and businesses into impactful brands.", features: "Digital growth · Brand & media · Editorial · Contact", image: brandingMedia, alt: "Branding & Media: the homepage, its name set large over a collage of film stills" },
 ];
 
-// Every Canvas Digital project, in showing order: the five, then the three newer ones
-export const CANVAS_WORK = [...PLATE_WORK, ...APP_WORK];
+// Canvas Digital's own projects (/canvas-digital's wall): the five above. TTS and Marhofer are NextApp's
+// (src/data/nextapp-work.js); APP_WORK stays only for the /case-studies rooms (src/data/case-studies.js).
+export const CANVAS_WORK = PLATE_WORK;
 
 // Every launch links to its own page on this site, never to Sybrid's external site
 export const LAUNCHES = SYBRID_LAUNCHES.map((l) => ({ name: l.name, kind: l.kind, tags: l.tags.join(" · "), href: l.path, image: l.image }));

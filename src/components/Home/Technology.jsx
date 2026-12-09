@@ -86,7 +86,7 @@ export default function Technology() {
       </div>
 
       <header className={styles.head}>
-        <SectionLabel index="07">Technology</SectionLabel>
+        <SectionLabel index="10">Technology</SectionLabel>
         <RevealText id="tech-title" className={styles.title}>
           The stack <em>behind the work.</em>
         </RevealText>

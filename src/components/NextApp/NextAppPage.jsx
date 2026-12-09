@@ -110,7 +110,7 @@ export default function NextAppPage() {
           </section>
 
           {/* ---------- Selected work — three screens, each opened by a chevron sweeping forward ---------- */}
-          {/* <section className={s.work} aria-labelledby="nx-work" data-work>
+          <section className={s.work} aria-labelledby="nx-work" data-work>
             <span className={s.workSlab} aria-hidden="true" />
             <header className={s.workHead}>
               <p className={`${s.kicker} ${s.kickerDark}`}><Chevron className={s.kickerMark} />{work.kicker}</p>
@@ -141,7 +141,7 @@ export default function NextAppPage() {
                 </li>
               ))}
             </ol>
-          </section> */}
+          </section>
 
           {/* ---------- 04 · How it works — one track, six steps ---------- */}
           <section id="process" className={s.process} aria-labelledby="nx-process" data-process>

@@ -111,7 +111,7 @@ export default function NextAppWork() {
 
       <header className={styles.head} data-head>
         <div className={styles.headMain}>
-          <SectionLabel index="04" tone="light" className={styles.label}>Selected work · NextApp</SectionLabel>
+          <SectionLabel index="07" tone="light" className={styles.label}>Selected work · NextApp</SectionLabel>
           <p className={styles.logo} data-logo>
             <Image src={logo.src} alt="NextApp" width={logo.width} height={logo.height} sizes="(max-width: 900px) 70vw, 420px" />
           </p>

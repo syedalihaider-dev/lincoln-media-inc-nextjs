@@ -14,7 +14,7 @@ const Hero = dynamic(() => import("./Hero"));
 const Manifesto = dynamic(() => import("./Manifesto"));
 const Services = dynamic(() => import("./Services"));
 const WorkShowcase = dynamic(() => import("./WorkShowcase"));
-// const NextAppWork = dynamic(() => import("./NextAppWork"));
+const NextAppWork = dynamic(() => import("./NextAppWork"));
 const Launches = dynamic(() => import("./Launches"));
 const Industries = dynamic(() => import("./Industries"));
 const Technology = dynamic(() => import("./Technology"));
@@ -228,18 +228,19 @@ export default function HomeSite() {
         <Suspense fallback={null}><HydrateGate index={1}><Hero /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={2}><Manifesto /></HydrateGate></Suspense>
         <Suspense fallback={null}><HydrateGate index={3}><Services /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={4}><WorkShowcase /></HydrateGate></Suspense>
-        {/* <Suspense fallback={null}><HydrateGate index={5}><NextAppWork /></HydrateGate></Suspense> */}
-        <Suspense fallback={null}><HydrateGate index={6}><Launches /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={7}><Industries /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={8}><Technology /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={9}><Process /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={10}><WhyLincoln /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={11}><Partners /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={12}><Clients /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={13}><CTA /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={14}><Contact /></HydrateGate></Suspense>
-        <Suspense fallback={null}><HydrateGate index={15}><Footer /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={4}><WorkShowcase part="intro" /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={5}><Launches /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={6}><WorkShowcase part="track" /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={7}><NextAppWork /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={8}><Partners /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={9}><Industries /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={10}><Technology /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={11}><Process /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={12}><WhyLincoln /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={13}><Clients /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={14}><CTA /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={15}><Contact /></HydrateGate></Suspense>
+        <Suspense fallback={null}><HydrateGate index={16}><Footer /></HydrateGate></Suspense>
         {/* the contact desk appears once the guided intro has handed over to the homepage */}
         {inSite && <Chat />}
 

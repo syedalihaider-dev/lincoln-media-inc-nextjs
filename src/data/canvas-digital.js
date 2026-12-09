@@ -79,7 +79,7 @@ export const CANVAS = {
   work: {
     kicker: "On the canvas",
     title: "Built in the studio.",
-    lead: "Eight projects by Canvas Digital — AI products, a CRM, an agency website, an LED sign app, a timesheet portal and a tire tracker — each shown whole, as its own screen shows it.",
+    lead: "Five projects by Canvas Digital — AI products for leads, content and reading, a business CRM and an agency website — each shown whole, as its own screen shows it.",
     items: CANVAS_WORK,
   },
 

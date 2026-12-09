@@ -182,7 +182,7 @@ export default function Industries() {
   return (
     <section ref={ref} id="industries" className={styles.section} data-chapter="Industries" data-nav="work" aria-labelledby="industries-title">
       <header className={styles.head}>
-        <SectionLabel index="06" tone="dark">Industries we serve</SectionLabel>
+        <SectionLabel index="09" tone="dark">Industries we serve</SectionLabel>
         <RevealText id="industries-title" className={styles.title}>
           Built for <em>your world.</em>
         </RevealText>

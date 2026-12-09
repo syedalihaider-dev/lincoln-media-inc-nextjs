@@ -4,12 +4,13 @@
 // of them, so none are shown or invented. There are no detail pages, so the projects are not links.
 // Imagery is the projects' own screenshots (public/images/canvas-digital); Sybrid's launches stay in
 // the collection index, linking to their pages under /launches.
-import { CANVAS_WORK, LAUNCHES } from "@/data/work";
+import { CANVAS_WORK, APP_WORK, LAUNCHES } from "@/data/work";
 import leadIntelligence from "@public/images/canvas-digital/work/lead-intelligence.webp";
 
 export const CS_PATH = "/case-studies";
 
-const by = Object.fromEntries(CANVAS_WORK.map((c) => [c.slug, c]));
+// the rooms draw on Canvas Digital's five and the three app projects kept here as they were (APP_WORK)
+const by = Object.fromEntries([...CANVAS_WORK, ...APP_WORK].map((c) => [c.slug, c]));
 
 // Which project each room shows — each room has its own technique (see components/CaseStudies),
 // matched to its screenshot: Lead Intelligence opens out of the hero, Branding & Media (whose screenshot

@@ -20,7 +20,7 @@ export default function Contact() {
   return (
     <section id="contact" className={styles.section} data-chapter="Contact" data-nav="contact" aria-labelledby="contact-title">
       <div className={styles.left}>
-        <SectionLabel index="13">Contact</SectionLabel>
+        <SectionLabel index="14">Contact</SectionLabel>
         <RevealText id="contact-title" className={styles.title}>
           Tell us what <em>you&apos;re building.</em>
         </RevealText>

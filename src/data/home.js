@@ -43,7 +43,7 @@ export const PROCESS = [
 export const STATS = [
   { value: 1200, suffix: "+", label: "Projects delivered" },
   { value: 850, suffix: "+", label: "Happy clients" },
-  { value: 12, suffix: "", label: "Years in the game" },
+  { value: 14, suffix: "", label: "Years in the game" },
   { value: 25, suffix: "+", label: "Countries reached" },
 ];
 
